@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang GuruSiap · denypm.app</title>
+<meta name="theme-color" content="#F3F5FA">
+<link rel="icon" type="image/svg+xml" href="img/dtc-ikon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE everyday product: aplikasi kerja guru yang rapi, tenang, dan ramah
+   IDEA dasbor guru seperti aplikasi belajar modern: banner sambutan berilustrasi, kartu putih, menu samping
+   PICTURE banner biru GuruSiap dengan ilustrasi tiga guru, kartu perangkat dengan ikon berwarna lembut
+   COLOUR latar #F3F5FA, kartu putih, tinta #17213A, biru GuruSiap #6EA8FF untuk banner, biru tegas #2F66D0 untuk tombol, warna lembut kuning/pink/ungu/tosca sebagai penanda
+   TYPE Plus Jakarta Sans 800 judul, 500/600 isi
+   LAYOUT laptop: menu samping 248px, isi tengah, panel kanan 320px; HP: satu kolom dengan menu bawah */
+:root{
+  color-scheme:light;
+  --ink:#17213A;--tinta:#17213A;--redup:#6A7390;--latar:#F3F5FA;--putih:#FFFFFF;--line:#E6EAF2;
+  --brand:#6EA8FF;--pri:#2F66D0;--pri-l:#EAF1FF;--amber:#F5B400;--merah:#D92D20;
+  --biru:#E3EEFF;--biru-l:#EEF4FF;--kuning:#FFF1C4;--kuning-l:#FFF8E1;--pink:#FFE3EC;--ungu:#ECE8FF;--tosca:#DAF5F0;--oranye:#FFE7DA;--wa:#DCF7E6;
+  --sh:0 1px 2px rgba(23,33,58,.04),0 6px 20px rgba(23,33,58,.06);--sh-h:0 2px 4px rgba(23,33,58,.06),0 12px 28px rgba(23,33,58,.10);
+  --fj:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fi:var(--fj);
+  --gut:16px;--safe-b:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:url(img/butir.webp) 0 0/400px 400px,var(--latar);background-blend-mode:multiply;color:var(--ink);font:500 15px/1.55 var(--fi);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fj);font-weight:800;margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i.s{width:15px;height:15px;stroke-width:2.4}
+
+/* kerangka */
+.layout{min-height:100vh}
+.side,.rail{display:none}
+.demo{background:var(--ink);color:#FFD66B;font-size:12px;font-weight:700;text-align:center;padding:6px 12px}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 12px 8px var(--gut);background:rgba(243,245,250,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);min-height:62px}
+.merek{display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;padding:0;text-align:left}
+.merek img{width:34px;height:34px}
+.merek b{display:block;font:800 17px/1.05 var(--fj)}
+.merek small{display:block;font-size:11px;font-weight:600;color:var(--redup)}
+.sp{flex:1}
+.back{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:700;font-size:14px;color:var(--redup);padding:8px 10px 8px 0;margin-right:2px;border-right:1px solid var(--line)}.back:hover{color:var(--pri)}
+@media(max-width:420px){.back span{display:none}}
+
+.ttl{font:700 13px var(--fj);background:var(--pri-l);color:var(--pri);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.dtitle{display:none;font:800 22px var(--fj)}
+.who{display:none;align-items:center;gap:10px;background:var(--putih);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px}
+.who img{width:34px;height:34px;border-radius:50%}
+.who b{display:block;font-size:13.5px;line-height:1.2}
+.who small{display:block;font-size:11.5px;color:var(--redup);font-weight:600}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--putih);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.ib:hover{background:var(--pri-l);color:var(--pri)}
+
+main{padding:var(--gut) 0 calc(110px + var(--safe-b))}
+.view{display:grid;gap:26px;animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.px{padding-inline:var(--gut)}
+.mx{margin-inline:var(--gut)}
+.vh{padding:4px var(--gut) 0;display:grid;gap:6px}
+.vh h1{font-size:28px}
+.vh p{color:var(--redup)}
+.dtc-h{display:flex;align-items:center;gap:10px}.dtc-h img{width:30px;height:33px;flex:none}
+.sec{display:grid;gap:12px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-inline:var(--gut)}
+.sh h2{font-size:18px}
+.sh small{display:block;font-size:13px;color:var(--redup);font-weight:500;letter-spacing:0;margin-top:2px}
+.link{border:0;background:none;font-weight:700;font-size:13.5px;color:var(--pri);cursor:pointer;padding:6px 0;min-height:36px;display:flex;align-items:center;white-space:nowrap}
+.link:hover{text-decoration:underline}
+.kartu{background:var(--putih);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:18px;display:grid;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;background:#F0F2F7;color:var(--ink)}
+.chip.k{background:#FFF1C4;color:#8A5A00}.chip.b{background:var(--pri-l);color:var(--pri)}.chip.t{background:#DAF5F0;color:#0E7C6B}.chip.p{background:#FFE3EC;color:#B4235A}.chip.u{background:#ECE8FF;color:#5B47D6}.chip.h{background:#FFE4E2;color:var(--merah)}
+.contoh{font-size:11.5px;font-weight:600;color:var(--redup)}
+
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid transparent;background:var(--ink);color:#fff;font:700 15px var(--fj);cursor:pointer;text-decoration:none;transition:background .15s,transform .08s}
+.tombol:active{transform:scale(.98)}
+.tombol:hover{background:#0C1428}
+.tombol.garis{background:var(--putih);color:var(--ink);border-color:var(--line)}
+.tombol.garis:hover{background:var(--latar)}
+.tombol.biru{background:var(--pri);color:#fff}
+.tombol.biru:hover{background:#2657B5}
+.tombol.kuning{background:var(--amber);color:var(--ink)}
+.tombol.kuning:hover{background:#E3A700}
+.tombol.wa{background:#25D366;color:#0B3D1E}
+.tombol.kecil{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px;width:auto}
+
+/* beranda */
+.hero{margin-inline:var(--gut);border-radius:22px;background:var(--brand);color:#0E1A3A;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;position:relative;box-shadow:var(--sh)}
+.hero .tx{padding:22px 20px 0;display:grid;gap:10px;align-content:center;position:relative;z-index:1}
+.hero .eb{font-size:11.5px;font-weight:800;letter-spacing:.08em;opacity:.8}
+.hero h1{font-size:clamp(24px,3.2vw,32px);max-width:16ch}
+.hero p{font-weight:600;max-width:36ch;opacity:.85}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.hero .btns .tombol{width:auto}
+.hero .tombol.putih{background:#fff;color:var(--ink)}
+.hero .tombol.putih:hover{background:#F3F5FA}
+.hero .tombol.tr{background:rgba(255,255,255,.25);color:#0E1A3A}
+.hero .art{display:block;width:100%;max-width:230px;justify-self:end;margin-top:6px;margin-bottom:-2px}
+.search{display:flex;align-items:center;gap:10px;background:var(--putih);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:0 6px 0 14px;min-height:52px;margin-inline:var(--gut);color:var(--redup)}
+.search:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px var(--pri-l)}
+.search input{flex:1;border:0;outline:0;font:500 16px var(--fi);background:transparent;min-height:48px;color:var(--ink)}
+.search .go{width:40px;height:40px;border-radius:10px;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;cursor:pointer}
+.results{display:grid;gap:2px;background:var(--putih);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--sh-h);margin-inline:var(--gut)}
+.res{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:8px;cursor:pointer;min-height:52px;color:var(--ink)}
+.res:hover{background:var(--latar)}
+.res .ri{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.res b{font-weight:700;font-size:14.5px}
+.res small{display:block;font-size:12px;color:var(--redup)}
+.empty{font-size:14px;color:var(--redup);padding:8px}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-inline:var(--gut)}
+.stat{background:var(--putih);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px;display:grid;gap:6px;align-content:start}
+.stat .lbl{font-size:12px;font-weight:700;color:var(--redup);display:flex;align-items:center;gap:6px}
+.stat .n{font:800 28px/1 var(--fj)}
+.stat .n small{font-size:13px;font-weight:600;color:var(--redup)}
+.stat .ket{font-size:12.5px;color:var(--redup)}
+.stat .act{justify-self:start;border:0;background:var(--pri-l);color:var(--pri);font-weight:700;font-size:13px;border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.stat.wide{grid-column:1/-1}
+
+.saldo{background:var(--putih);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:16px;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.saldo .lbl{font-size:12px;font-weight:700;color:var(--redup)}
+.saldo .n{font:800 40px/1 var(--fj)}
+.saldo .isi{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;border:0;cursor:pointer}
+
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-inline:var(--gut)}
+.q{display:grid;justify-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;font-size:12.5px;font-weight:700;text-align:center}
+.q span{width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+
+.club{margin-inline:var(--gut);background:linear-gradient(135deg,#17213A,#24345E);color:#fff;border-radius:20px;box-shadow:var(--sh);padding:20px;display:grid;gap:12px;position:relative;overflow:hidden}
+.club::after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(var(--brand),transparent 70%);opacity:.35}
+.club .top{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.club .dtc-t{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#6EA8FF,#2F66D0);display:grid;place-items:center}
+.club .dtc-t img{width:30px;height:33px}
+.club small{font-size:11.5px;font-weight:800;color:#FFD66B;letter-spacing:.06em}
+.club h3{font-size:21px}
+.club p{font-size:14px;color:#C8D0E4}
+.club ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;font-weight:600}
+.club li{display:flex;gap:8px;align-items:center}
+.club li .i{color:#7FE0C9}
+.club .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.club .two .tombol{flex-direction:column;gap:0;line-height:1.25;min-height:58px}
+.club .two .tombol.biru{background:var(--brand);color:#0E1A3A}
+.club .two small{font:600 12px var(--fi);color:inherit;letter-spacing:0}
+.club .u{background:none;border:0;color:#C8D0E4;font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;justify-self:start;padding:4px 0}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-inline:var(--gut)}
+.alat{position:relative;text-align:left;cursor:pointer;background:var(--putih);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:14px;display:grid;gap:12px;align-content:start;text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+.alat:hover,.tool:hover{box-shadow:var(--sh-h);transform:translateY(-2px)}
+.alat .tp{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.kotak{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.alat b{font:800 16px/1.2 var(--fj);display:block}
+.alat small{font-size:12.5px;color:var(--redup);display:block;margin-top:2px}
+.alat.lebar{grid-column:1/-1;grid-template-columns:auto 1fr auto;align-items:center}
+
+.dates{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px var(--gut) 4px}
+.dates::-webkit-scrollbar{display:none}
+.date{flex:none;width:66px;border:1px solid var(--line);background:var(--putih);border-radius:14px;padding:8px 0;display:grid;justify-items:center;cursor:pointer;color:var(--ink)}
+.date small{font-size:11px;font-weight:700;color:var(--redup)}
+.date b{font:800 22px/1.15 var(--fj)}
+.date[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.date[aria-pressed="true"] small{color:#DCE6FB}
+.live{grid-template-columns:1fr auto;align-items:center}
+.live h3{font-size:16px;margin-top:8px}
+.live .w{font-size:13px;color:var(--redup);margin-top:4px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-inline:var(--gut)}
+.tool{position:relative;border:1px solid var(--line);background:var(--putih);border-radius:16px;box-shadow:var(--sh);padding:14px 6px 12px;display:grid;justify-items:center;gap:8px;text-align:center;cursor:pointer;align-content:start;color:var(--ink);transition:box-shadow .15s,transform .15s}
+.tool b{font-size:12.5px;font-weight:700;line-height:1.3}
+.tool .gk{position:absolute;right:8px;top:8px;color:var(--redup)}
+.feat{margin-inline:var(--gut);background:linear-gradient(120deg,#FFE3EC,#ECE8FF);border-radius:20px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.feat h3{font-size:21px;margin:6px 0 12px}
+.feat .roda{width:90px;height:90px;border-radius:50%;border:4px solid #fff;box-shadow:var(--sh);background:conic-gradient(#FFD23F 0 25%,var(--brand) 0 50%,#2EC4B6 0 75%,#FF6B9A 0)}
+
+.rows{padding:4px 16px;gap:0}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-decoration:none;border:0;background:none;padding:12px 0;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.row+.row{border-top:1px solid var(--line)}
+.row .ri{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.row b{font:700 15px/1.25 var(--fj);display:block}
+.row small{font-size:12.5px;color:var(--redup)}
+.row>.i:last-child{color:var(--redup)}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:4px;margin-inline:var(--gut);background:var(--putih)}
+.seg button{border:0;background:none;border-radius:9px;padding:8px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px;color:var(--redup)}
+.seg button[aria-pressed="true"]{background:var(--pri-l);color:var(--pri)}
+.plans{display:grid;gap:14px}
+.plan .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan .ph b{font:800 18px var(--fj)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+.price strong{font:800 34px/1 var(--fj)}
+.price span{font-weight:600;color:var(--redup)}
+.plan .for{color:var(--redup);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cek{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.cek li{display:flex;gap:10px;align-items:flex-start}
+.cek li .i{margin-top:1px;flex:none;background:#DAF5F0;color:#0E7C6B;border-radius:50%;padding:3px;width:20px;height:20px;stroke-width:3}
+.plan.ex{border:2px solid var(--amber);background:linear-gradient(#FFFBEF,#fff 40%)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{font:700 12.5px var(--fj);color:var(--redup)}
+tbody tr:last-child td{border-bottom:0}
+
+.sekolah{margin-inline:var(--gut);background:linear-gradient(120deg,#DAF5F0,#E3EEFF);border-radius:20px;padding:20px;display:grid;gap:12px}
+.sekolah h3{font-size:20px}
+.sekolah p{color:#3B4663}
+.sekolah .chip{justify-self:start;background:#fff}
+.layanan{display:flex;flex-wrap:wrap;gap:8px}
+.layanan span{background:rgba(255,255,255,.8);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.sekolah .tombol{width:auto;justify-self:start}
+
+.login{text-align:center;justify-items:center;padding:24px 18px}
+.login img{width:80px;height:80px;border-radius:50%}
+.login h2{font-size:21px}
+.login p{color:var(--redup);max-width:34ch}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--putih);border:1px solid var(--line);border-radius:12px;min-height:50px;font:700 15px var(--fj);text-decoration:none;color:var(--ink)}
+.gbtn:hover{background:var(--latar)}
+.gbtn svg{width:20px;height:20px}
+.pasang{grid-template-columns:auto 1fr auto;align-items:center;background:var(--biru-l)}
+.pasang img{width:46px;height:46px}
+
+/* menu bawah (HP) */
+.menu-bawah{position:fixed;z-index:40;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + var(--safe-b))}
+.bn{border:0;background:none;border-radius:12px;display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:54px;cursor:pointer;font-size:11px;font-weight:700;color:var(--redup)}
+.bn[aria-current="page"]{color:var(--pri)}
+.bn[aria-current="page"] .i{background:var(--pri-l);border-radius:10px;padding:3px;width:40px;height:28px}
+
+/* menu samping (laptop) */
+.side{position:sticky;top:0;height:100vh;background:var(--putih);border-right:1px solid var(--line);padding:22px 16px;flex-direction:column;gap:6px}
+.side .merek{padding:0 8px 18px}
+.side .lbl{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--redup);padding:10px 12px 4px}
+.sn{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:12px;padding:10px 12px;min-height:46px;font-weight:700;font-size:14.5px;color:var(--redup);cursor:pointer;text-align:left;width:100%}
+.sn:hover{background:var(--latar);color:var(--ink)}
+.sn[aria-current="page"]{background:var(--pri);color:#fff}
+.promo{margin-top:auto;background:linear-gradient(160deg,#E3EEFF,#FFF1C4);border-radius:18px;padding:16px;display:grid;gap:8px}
+.promo img{width:44px;height:48px}
+.promo b{font:800 16px var(--fj)}
+.promo p{font-size:13px;color:#3B4663}
+.promo .tombol{min-height:42px;font-size:14px}
+
+/* panel kanan (laptop lebar) */
+.rail{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 20px;border-left:1px solid var(--line);background:var(--putih);flex-direction:column;gap:22px}
+.rail h3{font-size:16px}
+.rail .rh{display:flex;justify-content:space-between;align-items:center}
+.ritem{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border:0;background:none;width:100%;text-align:left;cursor:pointer;color:var(--ink);text-decoration:none}
+.ritem+.ritem{border-top:1px solid var(--line)}
+.ritem .dt{width:46px;height:50px;border-radius:12px;background:var(--pri-l);color:var(--pri);display:grid;place-items:center;align-content:center;line-height:1.05}
+.ritem .dt b{font:800 18px var(--fj)}
+.ritem .dt small{font-size:10.5px;font-weight:700}
+.ritem .t{font-weight:700;font-size:13.5px;line-height:1.3;display:block}
+.ritem .m{font-size:12px;color:var(--redup)}
+.ritem .ri{width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+.ritem .pill{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.rail .saldo .n{font-size:36px}
+
+/* lembar */
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(23,33,58,.45);display:grid;align-items:end;justify-items:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:url(img/butir.webp) 0 0/400px 400px,var(--latar);background-blend-mode:multiply;border-radius:24px 24px 0 0;padding:14px 18px calc(18px + var(--safe-b));display:grid;gap:14px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(30px)}}
+.shd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shd h3{font-size:20px}
+.x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--putih);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.sheet ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.menu{display:grid;gap:8px}
+.menu button,.menu a{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--putih);padding:8px 12px;border-radius:14px;font:700 15px var(--fj);cursor:pointer;text-decoration:none;text-align:left;min-height:54px;color:var(--ink)}
+.menu .ri{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.roda-wrap{position:relative;width:min(280px,72vw);aspect-ratio:1;justify-self:center}
+.roda-wrap canvas{width:100%;height:100%;transition:transform 4s cubic-bezier(.17,.67,.2,1);border-radius:50%;box-shadow:var(--sh-h)}
+.roda-wrap .pin{position:absolute;left:50%;top:-8px;translate:-50% 0;width:0;height:0;border:12px solid transparent;border-top:22px solid var(--ink);z-index:1}
+.big{font:800 72px/1 var(--fj);text-align:center;font-variant-numeric:tabular-nums}
+.out{background:var(--putih);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px}
+.out strong{font:800 26px var(--fj)}
+.in{font:500 16px var(--fi);padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--putih);color:var(--ink);min-height:48px;width:100%}
+.in:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px var(--pri-l)}
+textarea.in{min-height:110px;resize:vertical}
+.fl{display:grid;gap:6px;font-size:13.5px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips button{border:1px solid var(--line);border-radius:999px;background:var(--putih);padding:6px 14px;min-height:40px;font-weight:700;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.pv{white-space:pre-wrap;font:500 14px/1.5 var(--fi);background:#E7F8EC;border:1px solid #BFE6CB;border-radius:12px;padding:12px 14px;margin:0;color:#14361F}
+.pv-l{font-size:12px;font-weight:800;letter-spacing:.06em;color:#2E7D46;margin-bottom:-4px}
+.kf{display:grid;gap:12px}.kerr{color:#B42318;font-weight:700;font-size:14px}
+.toast{position:fixed;z-index:70;left:50%;translate:-50% 0;bottom:calc(90px + var(--safe-b));background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+
+@media(min-width:640px){
+  :root{--gut:24px}
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .hero .tx{padding:28px 0 28px 28px}
+  .hero .art{align-self:end;margin-top:0;max-width:340px}
+  .grid2{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .grid3{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat.wide{grid-column:auto}
+  .plans{grid-template-columns:1fr 1fr;padding-inline:var(--gut)}.plans .mx{margin:0}
+  .sheet-bg{align-items:center}.sheet{border-radius:24px;max-height:88vh}
+}
+@media(min-width:1024px){
+  :root{--gut:28px}
+  .layout{display:grid;grid-template-columns:248px minmax(0,1fr)}
+  .side{display:flex}
+  .menu-bawah{display:none}
+  .topbar .merek,.topbar .ttl,#btn-menu{display:none}
+  .dtitle{display:block}
+  .who{display:flex}
+  .topbar{padding-inline:var(--gut);min-height:70px}
+  main{padding-bottom:48px}
+  .toast{bottom:28px}
+}
+@media(min-width:1280px){
+  .layout{grid-template-columns:248px minmax(0,1fr) 320px}
+  .rail{display:flex}
+  .m-only{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" aria-label="Menu samping">
+    <button class="merek" data-go="beranda" aria-label="GuruSiap, beranda"><img src="img/logo-umum.svg" alt=""><span><b>GuruSiap</b><small>by denypm.id</small></span></button>
+    <span class="lbl">MENU</span>
+    <div id="sidenav" style="display:grid;gap:4px"></div>
+    <div class="promo"><img src="img/dtc-biru.svg" alt="Logo DTC"><b>Digital Teacher Club</b><p>Kredit tiap bulan, live 2× sebulan, dan semua alat kelas.</p><button class="tombol biru" data-go="komunitas" data-to="paket">Lihat paket</button></div>
+  </aside>
+  <div class="mainwrap">
+    <div class="demo">Versi awal · isi bertanda "contoh" hanya ilustrasi</div>
+    <header class="topbar">
+      <a class="back" href="index.html" aria-label="Kembali ke halaman utama"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Utama</span></a>
+      <button class="merek" id="home-btn" aria-label="GuruSiap, beranda"><img src="img/logo-umum.svg" alt=""><span><b>GuruSiap</b><small>by denypm.id</small></span></button>
+      <span class="dtitle" id="dtitle">Beranda</span>
+      <span class="sp"></span>
+      <span class="ttl" id="ttl" hidden></span>
+      <button class="ib" id="btn-cari" aria-label="Cari"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <button class="ib" id="btn-menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="who"><img src="img/avatar-umum.svg" alt=""><span><b>Bapak/Ibu Guru</b><small>Gratis · contoh</small></span></div>
+    </header>
+    <main id="app"></main>
+  </div>
+  <aside class="rail" id="rail" aria-label="Ringkasan"></aside>
+</div>
+<nav class="menu-bawah" aria-label="Navigasi utama" id="nav"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ================= UBAH ISI DI SINI SAJA ================= */
+const APP = "https://gurusiap.pages.dev";          // GuruSiap Umum (situs terpisah)
+const APP_JSIT = "https://gurusiap-terpadu.pages.dev"; // GuruSiap Terpadu untuk JSIT (situs terpisah)
+const DATA = {
+  whatsapp: "6285895732319", tiktok: "https://www.tiktok.com/@denypm.id", pengguna: "823",
+  saldoContoh: 12,
+  // Alat AI yang sudah ada di GuruSiap (harga kredit sesuai aplikasi)
+  perangkat: [
+    { id: "langkah1", nama: "CP–TP–ATP", ket: "Bedah CP jadi TP, ATP & JP", kredit: "1 kredit", warna: "var(--kuning)", ik: "daftar", path: "/langkah-1" },
+    { id: "modul", nama: "Modul Ajar", ket: "Pembelajaran Mendalam", kredit: "1 kredit", warna: "var(--biru)", ik: "buku", path: "/modul-ajar" },
+    { id: "kktp", nama: "KKTP", ket: "Rubrik 4 skala semua TP", kredit: "1 kredit", warna: "var(--pink)", ik: "target", path: "/kktp" },
+    { id: "asesmen", nama: "Asesmen", ket: "Soal, kisi-kisi, kunci", kredit: "2 kredit", warna: "var(--ungu)", ik: "soal", path: "/asesmen" },
+    { id: "rapor", nama: "Deskripsi Rapor", ket: "Centang indikator, deskripsi langsung jadi", kredit: "1 kredit / 10 siswa", warna: "var(--tosca)", ik: "cek", path: "/rapor", lebar: true },
+  ],
+  // Paket kredit sekali beli (bawaan aplikasi; bisa diubah admin)
+  paketKredit: [{ nama: "30 kredit", harga: 49000 }, { nama: "100 kredit", harga: 149000 }],
+  // USULAN langganan member
+  paket: [
+    { id: "premium", nama: "Premium", bulan: 35000, tahun: 350000, kredit: 20, untuk: "Untuk guru yang ingin rutin menyusun perangkat ajar.", poin: ["20 kredit setiap bulan", "Live praktik 2× sebulan + rekamannya", "Semua alat kelas member", "1 template sistem administrasi per bulan", "Grup WhatsApp member"] },
+    { id: "eksklusif", nama: "Eksklusif", bulan: 69000, tahun: 690000, kredit: 50, untuk: "Untuk guru penggerak dan wakasek kurikulum.", poin: ["50 kredit setiap bulan", "Arsip semua rekaman live", "Semua template sistem administrasi", "Klinik otomasi 1× sebulan bersama Deny", "Prioritas bantuan · kuota 30 orang"] },
+  ],
+  banding: [["Kredit gratis akun baru", 1, 1, 1], ["Alat kelas gratis", 1, 1, 1], ["Grup info WhatsApp", 1, 1, 1], ["Kredit bulanan", 0, "20", "50"], ["Live praktik 2× sebulan", 0, 1, 1], ["Alat kelas member", 0, 1, 1], ["Template sistem", 0, "1/bln", "Semua"], ["Arsip semua rekaman", 0, 0, 1], ["Klinik otomasi", 0, 0, 1]],
+  // CONTOH jadwal live: 2× sebulan
+  live: [
+    { hari: "Sab", tgl: 19, bln: "Des", judul: "Modul Ajar Pembelajaran Mendalam dalam 15 menit", jenis: "AI untuk mengajar", jam: "19.30 WIB · 60 menit", akses: "Member" },
+    { hari: "Sab", tgl: 2, bln: "Jan", judul: "Rekap nilai otomatis dari Google Form", jenis: "Otomasi administrasi", jam: "19.30 WIB · 60 menit", akses: "Gratis" },
+    { hari: "Sab", tgl: 16, bln: "Jan", judul: "Soal HOTS + kisi-kisi dengan GuruSiap", jenis: "AI untuk mengajar", jam: "19.30 WIB · 60 menit", akses: "Member" },
+  ],
+  rekaman: [
+    { judul: "Bedah CP jadi ATP tanpa pusing", durasi: "58 menit" },
+    { judul: "Absensi kelas otomatis ke WhatsApp orang tua", durasi: "64 menit" },
+    { judul: "Deskripsi rapor 30 siswa dalam 5 menit", durasi: "41 menit" },
+  ],
+  layananSekolah: ["Workflow automation", "Web app & SaaS", "Payment & membership", "Website & landing page", "Dashboard & reporting", "Chatbot"],
+};
+/* ========================================================= */
+
+const IK = {
+  home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  alat: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13v7M13 16.5h7"/>',
+  kom: '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M15 15c2.5 0 4.5 1.5 5 4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  daftar: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+  buku: '<path d="M12 6c-2.5-1.5-5.5-2-9-1.5v14c3.5-.5 6.5 0 9 1.5 2.5-1.5 5.5-2 9-1.5v-14c-3.5-.5-6.5 0-9 1.5z"/><path d="M12 6v14"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',
+  soal: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  cek: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+  roda: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8"/>',
+  grup: '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c.5-3 2.5-5 5-5s4.5 2 5 5M12 20c.5-3 2.5-5 5-5s4.5 2 5 5"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+  dadu: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/>',
+  skor: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
+  hadir: '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 13l2.5 2.5L16 10"/>',
+  kuis: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>',
+  lkpd: '<path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h2"/>',
+  denah: '<rect x="3" y="4" width="5" height="4" rx="1"/><rect x="10" y="4" width="5" height="4" rx="1"/><rect x="3" y="11" width="5" height="4" rx="1"/><rect x="10" y="11" width="5" height="4" rx="1"/><path d="M19 4v16M3 19h12"/>',
+  refleksi: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  kunci: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  ai: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  kanan: '<path d="M9 6l6 6-6 6"/>',
+  luar: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  bintang: '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+  chat: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>',
+  sekolah: '<path d="M3 10l9-6 9 6M5 10v10h14V10M9 20v-5h6v5"/>',
+  unduh: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  riwayat: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+  dompet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/>',
+  cari: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+};
+const ic = (k, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IK[k] || ""}</svg>`;
+const TABS = [["beranda", "Beranda", "home"], ["perangkat", "Perangkat", "doc"], ["kelas", "Alat Kelas", "alat"], ["komunitas", "Komunitas", "kom"], ["profil", "Profil", "user"]];
+const ALAT = [
+  { id: "roda", nama: "Roda Putar Nama", ik: "roda", w: "var(--kuning)", free: true },
+  { id: "grup", nama: "Pembagi Kelompok", ik: "grup", w: "var(--biru)", free: true },
+  { id: "timer", nama: "Timer Kelas", ik: "timer", w: "var(--pink)", free: true },
+  { id: "angka", nama: "Pengacak No. Absen", ik: "dadu", w: "var(--tosca)", free: true },
+  { id: "skor", nama: "Papan Skor Kelompok", ik: "skor", w: "var(--oranye)" },
+  { id: "hadir", nama: "Absensi Cepat", ik: "hadir", w: "var(--biru)" },
+  { id: "denah", nama: "Denah Duduk", ik: "denah", w: "var(--kuning)" },
+  { id: "kuis", nama: "Kuis Cepat", ik: "kuis", w: "var(--ungu)", ai: true },
+  { id: "lkpd", nama: "LKPD Kilat", ik: "lkpd", w: "var(--pink)", ai: true },
+  { id: "refleksi", nama: "Lembar Refleksi", ik: "refleksi", w: "var(--tosca)", ai: true },
+];
+const WHEEL = ["#9CC3FF", "#FFD66B", "#FFA3BF", "#7FDCCB", "#B9AEFF", "#FFB48F"];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const wa = t => `https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(t)}`;
+const ext = (u, inner, cls = "") => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`;
+const nFree = ALAT.filter(a => a.free).length;
+const susunPesan = d => [`Halo Kak Deny, saya ${d.nama}${d.jabatan ? ` (${d.jabatan})` : ""}${d.lembaga ? ` dari ${d.lembaga}` : ""}.`, "", `Kebutuhan: ${d.jenis}`, d.jumlah ? `Jumlah guru/staf: ${d.jumlah}` : "", "", "Masalah yang ingin dituntaskan:", d.detail, "", "(dikirim dari formulir denypm.id)"].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
+let toastT, periode = "bulan";
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2400); };
+
+/* ---------- komponen ---------- */
+const sh = (j, go, sub = "") => `<div class="sh"><h2>${j}${sub ? `<small>${sub}</small>` : ""}</h2>${go ? `<button class="link" data-go="${go}">Lihat semua</button>` : ""}</div>`;
+const kartuPerangkat = p => `<button class="alat${p.lebar ? " lebar" : ""}" data-dok="${p.id}">${p.lebar ? `<span class="kotak" style="background:${p.warna}">${ic(p.ik)}</span><span><b>${esc(p.nama)}</b><small>${esc(p.ket)}</small></span><span class="chip b">${esc(p.kredit)}</span>` : `<span class="tp"><span class="kotak" style="background:${p.warna}">${ic(p.ik)}</span><span class="chip b">${esc(p.kredit)}</span></span><span><b>${esc(p.nama)}</b><small>${esc(p.ket)}</small></span>`}</button>`;
+const kartuAlat = a => `<button class="tool" data-tool="${a.id}">${a.free ? "" : `<span class="gk">${ic("kunci", "s")}</span>`}<span class="kotak" style="background:${a.w}">${ic(a.ik)}</span><b>${esc(a.nama)}</b>${a.free ? `<span class="chip t">Gratis</span>` : a.ai ? `<span class="chip u">${ic("ai", "s")}AI</span>` : `<span class="chip">Member</span>`}</button>`;
+const akses = a => `<span class="chip ${a === "Gratis" ? "t" : a === "Eksklusif" ? "k" : "b"}">${a}</span>`;
+const liveIsi = i => { const l = DATA.live[i]; return `<div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip h">● LIVE</span>${akses(l.akses)}<span class="contoh">contoh</span></div><h3>${esc(l.judul)}</h3><p class="w">${esc(l.jenis)} · ${l.hari}, ${l.tgl} ${l.bln} · ${esc(l.jam)}</p></div>${ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), "Ikut", "tombol kecil biru")}`; };
+const jadwal = () => `<div class="dates" role="group" aria-label="Tanggal live">${DATA.live.map((l, i) => `<button class="date" data-date="${i}" aria-pressed="${i === 0}"><small>${l.hari}</small><b>${l.tgl}</b><small>${l.bln}</small></button>`).join("")}</div><div class="kartu live mx">${liveIsi(0)}</div>`;
+const kartuKlub = () => `<section class="club"><div class="top"><span class="dtc-t"><img src="img/dtc-putih.svg" alt="Logo DTC"></span><div><small>SOLUSI GURU DIGITAL</small><h3>Digital Teacher Club</h3></div></div>
+  <p>Kredit bulanan, live praktik, alat kelas, dan template sistem administrasi untuk guru yang ingin mengajar lebih tenang.</p>
+  <ul>${["Kredit masuk otomatis tiap bulan", "Live praktik 2× sebulan", "Template sistem administrasi"].map(x => `<li>${ic("cek", "s")}${x}</li>`).join("")}</ul>
+  <div class="two"><button class="tombol biru" data-go="komunitas" data-to="paket">Premium<small>${rp(DATA.paket[0].bulan)}/bln</small></button><button class="tombol kuning" data-go="komunitas" data-to="paket">Eksklusif<small>${rp(DATA.paket[1].bulan)}/bln</small></button></div>
+  <button class="u" data-go="komunitas">Gabung grup info gratis dulu</button></section>`;
+const kartuSekolah = () => `<section class="sekolah"><span class="chip">Untuk sekolah, bimbel &amp; lembaga</span><h3>Butuh sistem yang bekerja otomatis?</h3><p>GuruSiap untuk semua guru di sekolahmu, atau sistem khusus yang dirancang Deny sesuai kebutuhan.</p>
+  <div class="layanan">${DATA.layananSekolah.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+  <button class="tombol" data-go="sekolah" data-to="konsul">${ic("chat")}Isi formulir konsultasi</button></section>`;
+
+const V = {};
+V.beranda = () => `
+  <section class="hero"><div class="tx"><span class="eb">KURIKULUM MERDEKA · PEMBELAJARAN MENDALAM</span><h1>Selamat datang, Bapak/Ibu Guru</h1><p>Perangkat ajar jadi dalam hitungan menit, siap diunduh Word dan PDF.</p>
+    <div class="btns"><button class="tombol putih" data-dok="modul">${ic("buku", "s")}Buat Modul Ajar</button><button class="tombol tr" data-go="komunitas" data-to="paket">Jadi member</button></div></div>
+    <img class="art" src="img/grup-umum.svg" alt=""></section>
+  <label class="search">${ic("cari")}<input id="q" type="search" placeholder="Cari perangkat, alat kelas, live…" autocomplete="off" aria-label="Cari"><button class="go" type="button" data-go="perangkat" aria-label="Buka perangkat">${ic("kanan")}</button></label>
+  <div class="results" id="res" hidden></div>
+  <div class="stats">
+    <div class="stat"><span class="lbl">${ic("dompet", "s")}Saldo kredit</span><span class="n">${DATA.saldoContoh} <small>kredit</small></span><button class="act" data-sheet="kredit">${ic("plus", "s")}Isi kredit</button></div>
+    <div class="stat"><span class="lbl">${ic("bintang", "s")}Status</span><span class="n" style="font-size:22px">Gratis</span><button class="act" data-go="komunitas" data-to="paket">Jadi member</button></div>
+    <div class="stat wide"><span class="lbl">${ic("cal", "s")}Live berikutnya</span><span class="n" style="font-size:22px">${DATA.live[0].hari}, ${DATA.live[0].tgl} ${DATA.live[0].bln}</span><span class="ket">${esc(DATA.live[0].judul)}</span></div>
+  </div>
+  <section class="sec">${sh("Buat perangkat ajar", "perangkat", "Sesuai Kurikulum Merdeka, lengkap dengan kop sekolah")}<div class="grid2">${DATA.perangkat.map(kartuPerangkat).join("")}</div></section>
+  <section class="sec">${sh("Alat kelas", "kelas", `${nFree} gratis, siap ditampilkan di proyektor`)}<div class="grid3">${ALAT.slice(0, 6).map(kartuAlat).join("")}</div></section>
+  ${kartuKlub()}
+  <section class="sec m-only">${sh("Jadwal live terdekat", "komunitas")}${jadwal()}</section>
+  ${kartuSekolah()}`;
+
+V.perangkat = () => `
+  <div class="vh"><h1>Perangkat ajar</h1><p>Dibuat di situs GuruSiap Umum atau GuruSiap Terpadu (JSIT). Kamu akan dialihkan ke sana.</p></div>
+  <div class="grid2">${DATA.perangkat.map(kartuPerangkat).join("")}</div>
+  <section class="kartu mx rows">
+    <button class="row" data-sheet="kredit"><span class="ri" style="background:var(--kuning)">${ic("dompet")}</span><span><b>Isi kredit</b><small>${DATA.paketKredit.map(p => `${p.nama} ${rp(p.harga)}`).join(" · ")}</small></span>${ic("kanan")}</button>
+    ${ext(APP + "/profil", `<span class="ri" style="background:var(--biru)">${ic("sekolah")}</span><span><b>Profil Sekolah</b><small>Kop, logo, dan tanda tangan otomatis masuk dokumen</small></span>${ic("luar")}`, "row")}
+    ${ext(APP + "/tutorial", `<span class="ri" style="background:var(--pink)">${ic("video")}</span><span><b>Tutorial video</b><small>Cara memakai tiap alat</small></span>${ic("luar")}`, "row")}
+  </section>`;
+
+V.kelas = () => `
+  <div class="vh"><h1>Alat kelas</h1><p>${ALAT.length} alat untuk ditampilkan di proyektor. ${nFree} gratis untuk semua guru.</p></div>
+  <section class="feat"><div><span class="chip">Paling sering dipakai</span><h3>Roda Putar Nama</h3><button class="tombol kecil" data-tool="roda">Buka alat</button></div><span class="roda" aria-hidden="true"></span></section>
+  <section class="sec">${sh("Gratis", "")}<div class="grid3">${ALAT.filter(a => a.free).map(kartuAlat).join("")}</div></section>
+  <section class="sec">${sh("Member &amp; AI", "", "Terbuka otomatis setelah jadi member")}<div class="grid3">${ALAT.filter(a => !a.free).map(kartuAlat).join("")}</div></section>`;
+
+V.komunitas = () => `
+  <div class="vh"><h1 class="dtc-h"><img src="img/dtc-biru.svg" alt="">Digital Teacher Club</h1><p>Grup info, live praktik, rekaman, dan paket member.</p></div>
+  <section class="kartu mx rows">
+    ${ext(wa("Halo Kak Deny, saya mau gabung grup info GuruSiap (gratis)."), `<span class="ri" style="background:var(--wa)">${ic("chat")}</span><span><b>Grup info gratis</b><small>Jadwal live, alat baru, dan pengumuman</small></span>${ic("luar")}`, "row")}
+    <button class="row" data-scroll="paket"><span class="ri" style="background:var(--kuning)">${ic("bintang")}</span><span><b>Paket member</b><small>Benefit dan perbandingan</small></span>${ic("kanan")}</button>
+  </section>
+  <section class="sec" id="live-k">${sh("Live praktik 2× sebulan", "", "AI untuk mengajar · otomasi administrasi")}${jadwal()}</section>
+  <section class="sec">${sh("Rekaman live", "", "Khusus member")}<div class="kartu mx rows">${DATA.rekaman.map(r => `<button class="row" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu);color:#5B47D6">${ic("play")}</span><span><b>${esc(r.judul)}</b><small>${esc(r.durasi)} · contoh</small></span>${ic("kunci")}</button>`).join("")}</div></section>
+  <section class="sec" id="paket">${sh("Pilih paket member", "", "Usulan harga, bisa diubah dari panel admin")}
+    <div class="seg" role="group" aria-label="Periode"><button data-per="bulan" aria-pressed="${periode === "bulan"}">Bulanan</button><button data-per="tahun" aria-pressed="${periode === "tahun"}">Tahunan · hemat 2 bln</button></div>
+    <div class="plans">${DATA.paket.map(p => `<section class="kartu plan mx${p.id === "eksklusif" ? " ex" : ""}"><div class="ph"><b>${esc(p.nama)}</b>${p.id === "eksklusif" ? `<span class="chip k">${ic("bintang", "s")}Paling lengkap</span>` : `<span class="chip b">Populer</span>`}</div>
+      <div class="price"><strong>${rp(p[periode])}</strong><span>/${periode}</span></div><p class="for">${esc(p.untuk)}</p>
+      <ul class="cek">${p.poin.map(x => `<li>${ic("cek")}${esc(x)}</li>`).join("")}</ul>
+      <button class="tombol ${p.id === "eksklusif" ? "kuning" : "biru"}" data-bayar="${p.id}">Gabung ${esc(p.nama)}</button></section>`).join("")}</div>
+    <section class="kartu mx"><h3 style="font-size:17px">Perbandingan paket</h3><div class="tbl"><table><thead><tr><th>Fitur</th><th>Gratis</th><th>Premium</th><th>Eksklusif</th></tr></thead><tbody>${DATA.banding.map(r => `<tr><td>${esc(r[0])}</td>${r.slice(1).map(v => `<td>${v === 1 ? "✓" : v === 0 ? "–" : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
+  </section>
+  ${kartuSekolah()}`;
+
+V.profil = () => `
+  <div class="vh"><h1>Profil</h1><p>Akun, kredit, langganan, dan bantuan.</p></div>
+  <section class="kartu login mx"><img src="img/avatar-umum.svg" alt=""><h2>Masuk ke GuruSiap</h2><p>Akun baru langsung dapat kredit gratis. Masuk dengan Google atau email.</p>
+    ${ext(APP + "/masuk", `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.7 9.3 5.9 12 5.9z"/></svg>Masuk dengan Google`, "gbtn")}
+    <p style="font-size:12.5px">Tombol ini membuka GuruSiap yang asli.</p></section>
+  <section class="kartu pasang mx"><img src="img/logo-umum.svg" alt=""><div><b style="font:700 16px var(--fj)">Pasang aplikasi</b><br><small style="font-weight:600;color:var(--redup)">Buka dari layar utama HP</small></div><button class="tombol kecil" id="btn-pasang">${ic("unduh", "s")}Pasang</button></section>
+  <section class="kartu mx rows">
+    <button class="row" data-sheet="kredit"><span class="ri" style="background:var(--kuning)">${ic("dompet")}</span><span><b>Kredit &amp; langganan</b><small>Saldo ${DATA.saldoContoh} kredit · status Gratis (contoh)</small></span>${ic("kanan")}</button>
+    ${ext(APP + "/riwayat", `<span class="ri" style="background:var(--biru)">${ic("riwayat")}</span><span><b>Riwayat dokumen</b><small>Dokumen yang pernah dibuat</small></span>${ic("luar")}`, "row")}
+    ${ext(APP + "/profil", `<span class="ri" style="background:var(--tosca)">${ic("sekolah")}</span><span><b>Profil Sekolah</b><small>Kop, logo, tanda tangan</small></span>${ic("luar")}`, "row")}
+    ${ext(DATA.tiktok, `<span class="ri" style="background:var(--pink)">${ic("chat")}</span><span><b>Bantuan</b><small>TikTok @denypm.id atau WhatsApp admin</small></span>${ic("luar")}`, "row")}
+  </section>
+  <p class="px" style="font-size:13px;color:var(--redup);font-weight:600">GuruSiap by denypm.id · dipakai ${DATA.pengguna} guru di Indonesia.</p>`;
+
+V.sekolah = () => `
+  <div class="vh"><h1>Untuk sekolah &amp; lembaga</h1><p>Satu langganan untuk semua guru, atau sistem khusus yang bekerja otomatis.</p></div>
+  <section class="kartu mx"><span class="chip b" style="justify-self:start">GuruSiap Sekolah</span><h3 style="font-size:20px">Semua guru di sekolahmu memakai GuruSiap</h3>
+    <ul class="cek">${["Satu tagihan untuk sekolah, kuota kredit dibagi ke guru", "Kop & logo sekolah seragam di semua dokumen", "Pelatihan daring untuk seluruh guru", "Laporan pemakaian untuk kepala sekolah"].map(x => `<li>${ic("cek")}${x}</li>`).join("")}</ul>
+    <p class="contoh">Harga per sekolah dibicarakan sesuai jumlah guru.</p>
+    <button class="tombol biru" data-scroll="konsul">Tanya paket sekolah</button></section>
+  <section class="kartu mx" id="konsul"><span class="chip t" style="justify-self:start">${ic("chat", "s")}Konsultasi gratis</span><h3 style="font-size:20px">Ceritakan kebutuhan sekolah atau lembagamu</h3><p style="color:var(--redup)">Isi formulir, pesan WhatsApp langsung tersusun rapi. Tinggal kirim.</p>
+    <form class="kf" id="kf" novalidate>
+      <label class="fl" for="k-nama">Nama<input class="in" id="k-nama" name="nama" autocomplete="name"></label>
+      <div class="two"><label class="fl" for="k-jabatan">Jabatan<select class="in" id="k-jabatan" name="jabatan"><option value="">Pilih</option>${["Guru", "Kepala sekolah", "Waka kurikulum", "Pengurus yayasan", "Pemilik usaha / bimbel", "Lainnya"].map(x => `<option>${x}</option>`).join("")}</select></label><label class="fl" for="k-jumlah">Jumlah guru<input class="in" id="k-jumlah" name="jumlah" inputmode="numeric" placeholder="25"></label></div>
+      <label class="fl" for="k-lembaga">Sekolah / lembaga<input class="in" id="k-lembaga" name="lembaga" autocomplete="organization"></label>
+      <label class="fl" for="k-jenis">Kebutuhan<select class="in" id="k-jenis" name="jenis">${["GuruSiap untuk sekolah", ...DATA.layananSekolah, "Belum tahu, ingin konsultasi"].map(x => `<option>${esc(x)}</option>`).join("")}</select></label>
+      <label class="fl" for="k-detail">Masalah yang ingin dituntaskan<textarea class="in" id="k-detail" name="detail" placeholder="Contoh: 30 guru menyusun modul ajar sendiri-sendiri, formatnya tidak seragam."></textarea></label>
+      <p class="kerr" id="k-err" hidden>Nama dan masalahnya diisi dulu ya.</p>
+      <button class="tombol" type="submit">Susun pesan</button>
+      <p class="pv-l" id="k-pvl" hidden>PESAN YANG AKAN TERKIRIM</p><pre class="pv" id="k-pv" hidden></pre>
+      <a class="tombol wa" id="k-go" hidden target="_blank" rel="noopener">${ic("chat")}Kirim lewat WhatsApp</a>
+    </form></section>`;
+
+/* ---------- pencarian ---------- */
+const INDEX = [
+  ...DATA.perangkat.map(p => ({ t: p.nama, k: "Perangkat AI", ik: p.ik, dok: p.id, s: `${p.nama} ${p.ket} perangkat ai` })),
+  ...ALAT.map(a => ({ t: a.nama, k: "Alat kelas", ik: a.ik, tool: a.id, s: `${a.nama} alat kelas ${a.ai ? "ai" : ""}` })),
+  ...DATA.live.map(l => ({ t: l.judul, k: "Live", ik: "cal", go: "komunitas", to: "live-k", s: `${l.judul} ${l.jenis} live` })),
+  { t: "Paket member", k: "Komunitas", ik: "bintang", go: "komunitas", to: "paket", s: "member premium eksklusif langganan harga komunitas" },
+  { t: "Isi kredit", k: "Kredit", ik: "dompet", sheet: "kredit", s: "kredit isi beli saldo bayar" },
+  { t: "GuruSiap untuk sekolah", k: "Sekolah", ik: "sekolah", go: "sekolah", s: "sekolah lembaga bimbel sistem otomasi website dashboard chatbot" },
+];
+function cari(q) {
+  const r = $("#res"); q = q.trim().toLowerCase();
+  if (!q) { r.hidden = true; r.innerHTML = ""; return; }
+  const hit = INDEX.filter(x => x.s.toLowerCase().includes(q)).slice(0, 6);
+  r.hidden = false;
+  r.innerHTML = hit.length ? hit.map((x, i) => `<button class="res" data-hit="${i}"><span class="ri" style="background:var(--biru-l)">${ic(x.ik)}</span><span><b>${esc(x.t)}</b><small>${esc(x.k)}</small></span>${ic("kanan")}</button>`).join("") : `<p class="empty">Tidak ada hasil untuk "${esc(q)}". Coba "modul", "timer", atau "rapor".</p>`;
+  r.querySelectorAll("[data-hit]").forEach(b => b.addEventListener("click", () => {
+    const x = hit[+b.dataset.hit];
+    if (x.tool) return bukaAlat(x.tool);
+    if (x.dok) return bukaDok(x.dok);
+    if (x.sheet) return sheetKredit();
+    buka(x.go, { to: x.to });
+  }));
+}
+
+/* ---------- navigasi ---------- */
+const JUDUL = { beranda: "", perangkat: "Perangkat", kelas: "Alat Kelas", komunitas: "Komunitas", profil: "Profil", sekolah: "Untuk Sekolah" };
+let cur = null, pendingInstall = null;
+$("#nav").innerHTML = TABS.map(([id, l, k]) => `<button class="bn" data-nav="${id}">${ic(k)}${l}</button>`).join("");
+$("#sidenav").innerHTML = [...TABS.slice(0, 4), ["sekolah", "Untuk Sekolah", "sekolah"], TABS[4]].map(([id, l, k]) => `<button class="sn" data-nav="${id}">${ic(k)}${l}</button>`).join("");
+function buka(tab, opt = {}) {
+  if (!V[tab]) tab = "beranda";
+  if (location.hash.slice(1) !== tab) history.pushState(null, "", "#" + tab);
+  render(tab, opt);
+}
+function render(tab, opt = {}) {
+  if (!V[tab]) tab = "beranda";
+  cur = tab;
+  $("#app").innerHTML = `<div class="view">${V[tab]()}</div>`;
+  const t = $("#ttl"); t.hidden = !JUDUL[tab]; t.textContent = JUDUL[tab];
+  document.querySelectorAll("[data-nav]").forEach(b => b.dataset.nav === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  $("#dtitle").textContent = JUDUL[tab] || "Beranda";
+  wire($("#app"));
+  scrollTo(0, 0);
+  if (opt.to) { const el = $("#" + opt.to); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - 76); }
+  if (opt.focus) $("#q")?.focus();
+}
+function wire(root) {
+  root.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { tutup(); buka(b.dataset.go, { to: b.dataset.to }); }));
+  root.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => bukaAlat(b.dataset.tool)));
+  root.querySelectorAll("[data-dok]").forEach(b => b.addEventListener("click", () => bukaDok(b.dataset.dok)));
+  root.querySelectorAll("[data-sheet=kredit]").forEach(b => b.addEventListener("click", sheetKredit));
+  root.querySelectorAll("[data-kunci]").forEach(b => b.addEventListener("click", () => kunci(b.dataset.kunci)));
+  root.querySelectorAll("[data-bayar]").forEach(b => b.addEventListener("click", () => bayar(b.dataset.bayar)));
+  root.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("click", () => { const el = root.querySelector("#" + b.dataset.scroll); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: "smooth" }); }));
+  root.querySelectorAll("[data-date]").forEach(b => b.addEventListener("click", () => {
+    b.parentElement.querySelectorAll("[data-date]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    b.parentElement.nextElementSibling.innerHTML = liveIsi(+b.dataset.date);
+  }));
+  root.querySelectorAll("[data-per]").forEach(b => b.addEventListener("click", () => { periode = b.dataset.per; const y = scrollY; render("komunitas"); scrollTo(0, y); }));
+  const q = root.querySelector("#q"); if (q) q.addEventListener("input", () => cari(q.value));
+  root.querySelector("#btn-pasang")?.addEventListener("click", pasang);
+  root.querySelector("#kf")?.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, String(v).trim()]));
+    const f = e.target;
+    if (!d.nama || !d.detail) { f.querySelector("#k-err").hidden = false; return; }
+    f.querySelector("#k-err").hidden = true;
+    const t = susunPesan(d); f.querySelector("#k-pv").textContent = t; f.querySelector("#k-pv").hidden = f.querySelector("#k-pvl").hidden = false;
+    const go = f.querySelector("#k-go"); go.href = wa(t); go.hidden = false; go.focus();
+  });
+}
+document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => { tutup(); b.dataset.nav === cur ? scrollTo({ top: 0, behavior: "smooth" }) : buka(b.dataset.nav); }));
+wire(document.querySelector(".side"));
+/* panel kanan di laptop lebar */
+$("#rail").innerHTML = `<section class="saldo"><div><div class="lbl">SALDO KREDIT · CONTOH</div><div class="n">${DATA.saldoContoh}</div></div><button class="isi" data-sheet="kredit">${ic("plus", "s")}Isi</button></section>
+  <section><div class="rh"><h3>Live terdekat</h3><button class="link" data-go="komunitas" data-to="live-k">Lihat semua</button></div>
+    ${DATA.live.map(l => ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), `<span class="dt"><b>${l.tgl}</b><small>${l.bln}</small></span><span><span class="t">${esc(l.judul)}</span><span class="m">${l.hari} · ${esc(l.jam.split(" · ")[0])} · ${l.akses}</span></span><span class="pill">Ikut</span>`, "ritem")).join("")}</section>
+  <section><div class="rh"><h3>Rekaman terbaru</h3><span class="chip u">Member</span></div>
+    ${DATA.rekaman.map(r => `<button class="ritem" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu)">${ic("play")}</span><span><span class="t">${esc(r.judul)}</span><span class="m">${esc(r.durasi)} · contoh</span></span>${ic("kunci", "s")}</button>`).join("")}</section>
+  <section class="kartu" style="background:var(--latar);box-shadow:none"><b>Untuk sekolah &amp; lembaga</b><p style="font-size:13.5px;color:var(--redup)">GuruSiap untuk semua guru, atau sistem khusus yang bekerja otomatis.</p><button class="tombol garis kecil" data-go="sekolah">Lihat</button></section>`;
+wire($("#rail"));
+$("#home-btn").addEventListener("click", () => buka("beranda"));
+$("#btn-menu").addEventListener("click", menu);
+$("#btn-cari").addEventListener("click", () => { if (cur === "beranda") { scrollTo(0, 0); $("#q").focus(); } else buka("beranda", { focus: true }); });
+addEventListener("popstate", () => render(location.hash.slice(1) || "beranda"));
+
+/* ---------- lembar bawah ---------- */
+let sheetEl = null, timerT;
+function tutup() { sheetEl?.remove(); sheetEl = null; clearInterval(timerT); }
+function sheet(judul, html, onOpen) {
+  tutup();
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(judul)}"><div class="shd"><h3>${esc(judul)}</h3><button class="x" data-close aria-label="Tutup">${ic("x")}</button></div>${html}</div>`;
+  bg.addEventListener("click", e => { if (e.target === bg || e.target.closest("[data-close]")) tutup(); });
+  document.body.append(bg); sheetEl = bg;
+  wire(bg); onOpen?.(bg);
+  bg.querySelector("[data-close]").focus();
+}
+addEventListener("keydown", e => { if (e.key === "Escape") tutup(); });
+function menu() {
+  const it = [["beranda", "Beranda", "home", "var(--biru)"], ["perangkat", "Perangkat ajar", "doc", "var(--kuning)"], ["kelas", "Alat kelas", "alat", "var(--pink)"], ["komunitas", "Komunitas & member", "kom", "var(--tosca)"], ["sekolah", "Untuk sekolah", "sekolah", "var(--ungu)"], ["profil", "Profil", "user", "var(--oranye)"]];
+  sheet("Menu", `<div class="menu">${it.map(([id, l, k, w]) => `<button data-go="${id}"><span class="ri" style="background:${w}">${ic(k)}</span>${l}</button>`).join("")}${ext(APP, `<span class="ri" style="background:var(--putih)">${ic("luar")}</span>GuruSiap Umum`)}${ext(APP_JSIT, `<span class="ri" style="background:var(--putih)">${ic("luar")}</span>GuruSiap Terpadu (JSIT)`)}</div>`);
+}
+function bukaDok(id) {
+  const p = DATA.perangkat.find(x => x.id === id);
+  sheet(p.nama, `<div class="kartu" style="background:${p.warna}"><span class="kotak" style="background:#fff">${ic(p.ik)}</span><b style="font:700 18px var(--fj)">${esc(p.ket)}</b><span class="chip" style="justify-self:start">${esc(p.kredit)}</span></div>
+    <p style="font-weight:600">Perangkat ajar dibuat di situs GuruSiap. Pilih versi sesuai sekolahmu, kamu akan dialihkan ke sana.</p>
+    ${ext(APP + p.path, `GuruSiap Umum ${ic("luar", "s")}`, "tombol")}${ext(APP_JSIT + p.path, `GuruSiap Terpadu · JSIT ${ic("luar", "s")}`, "tombol garis")}<button class="tombol garis" data-go="komunitas" data-to="paket">Hemat kredit dengan member</button>`);
+}
+function sheetKredit() {
+  sheet("Kredit & langganan", `<div class="saldo" style="margin:0"><div><div class="lbl">SALDO KREDIT · CONTOH</div><div class="n">${DATA.saldoContoh}</div></div></div>
+    <h3 style="font-size:17px">Beli kredit sekali bayar</h3>
+    <div class="kartu rows">${DATA.paketKredit.map(p => ext(APP + "/kredit", `<span class="ri" style="background:var(--kuning)">${ic("dompet")}</span><span><b>${esc(p.nama)}</b><small>${rp(p.harga)} · QRIS, e-wallet, VA</small></span>${ic("luar")}`, "row")).join("")}</div>
+    <h3 style="font-size:17px">Atau langganan, kredit masuk tiap bulan</h3>
+    <div class="kartu rows">${DATA.paket.map(p => `<button class="row" data-bayar="${p.id}"><span class="ri" style="background:${p.id === "eksklusif" ? "var(--kuning)" : "var(--biru)"}">${ic("bintang")}</span><span><b>${esc(p.nama)} · ${p.kredit} kredit/bln</b><small>${rp(p.bulan)}/bulan · usulan</small></span>${ic("kanan")}</button>`).join("")}</div>`);
+}
+function bayar(id) {
+  const p = DATA.paket.find(x => x.id === id);
+  sheet(`Gabung ${p.nama}`, `<div class="kartu"><div class="price"><strong>${rp(p[periode])}</strong><span>/${periode}</span></div><ul class="cek">${p.poin.map(x => `<li>${ic("cek")}${esc(x)}</li>`).join("")}</ul></div>
+    <ol><li>Pilih metode: QRIS, e-wallet, atau virtual account</li><li>Bayar lewat payment gateway yang sudah terpasang di GuruSiap</li><li>Status member dan ${p.kredit} kredit masuk otomatis, tanpa menunggu admin</li></ol>
+    <button class="tombol ${id === "eksklusif" ? "kuning" : "biru"}" data-demo>Lanjut bayar</button>`, bg => bg.querySelector("[data-demo]").addEventListener("click", () => toast("Demo: pembayaran aktif setelah fitur member dipasang")));
+}
+function kunci(nama) { sheet(nama, `<p style="font-weight:600">${esc(nama)} khusus member. Di versi asli, terbuka otomatis setelah langganan aktif.</p><button class="tombol kuning" data-go="komunitas" data-to="paket">Lihat paket member</button>`); }
+function pasang() {
+  if (pendingInstall) { pendingInstall.prompt(); pendingInstall = null; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  sheet("Pasang aplikasi", ios ? `<ol><li>Ketuk tombol <b>Bagikan</b> di Safari</li><li>Pilih <b>Tambahkan ke Layar Utama</b></li><li>Ketuk <b>Tambah</b></li></ol>` : `<p style="font-weight:600">Di versi asli, tombol ini membuka jendela <b>Pasang aplikasi</b> bawaan Chrome, lalu ikon GuruSiap muncul di layar utama HP.</p><p class="contoh">Halaman ini demo, jadi pemasangan belum aktif.</p>`);
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); pendingInstall = e; });
+
+/* ---------- alat kelas yang berfungsi ---------- */
+const namaContoh = "Aisyah\nBima\nCitra\nDimas\nEka\nFarhan\nGita\nHana";
+const daftar = v => v.split(/\n|,/).map(s => s.trim()).filter(Boolean);
+function bukaAlat(id) {
+  const a = ALAT.find(x => x.id === id);
+  if (!a.free) return kunci(a.nama);
+  if (id === "roda") sheet(a.nama, `<div class="roda-wrap"><span class="pin"></span><canvas id="wh" width="560" height="560"></canvas></div><div class="out" id="who" aria-live="polite">Ketuk Putar untuk memilih satu siswa.</div><button class="tombol" id="spin">Putar</button><label class="fl" for="nm">Nama siswa, satu per baris<textarea class="in" id="nm">${namaContoh}</textarea></label>`, roda);
+  if (id === "grup") sheet(a.nama, `<label class="fl" for="nm">Nama siswa<textarea class="in" id="nm">${namaContoh}</textarea></label><div class="two"><label class="fl" for="jml">Jumlah kelompok<input class="in" id="jml" type="number" min="2" value="3"></label><button class="tombol" id="bagi" style="align-self:end">Bagi acak</button></div><div class="out" id="hasil" aria-live="polite">Hasil muncul di sini.</div>`, grup);
+  if (id === "timer") sheet(a.nama, `<div class="big" id="tm" aria-live="polite">05:00</div><div class="chips">${[1, 3, 5, 10, 15].map(m => `<button data-m="${m}" aria-pressed="${m === 5}">${m} menit</button>`).join("")}</div><div class="two"><button class="tombol" id="go">Mulai</button><button class="tombol garis" id="rs">Ulang</button></div>`, timer);
+  if (id === "angka") sheet(a.nama, `<div class="two"><label class="fl" for="dari">Dari nomor<input class="in" id="dari" type="number" value="1"></label><label class="fl" for="sampai">Sampai nomor<input class="in" id="sampai" type="number" value="32"></label></div><div class="big" id="hasilAngka" aria-live="polite">?</div><button class="tombol" id="acak">Acak nomor</button><p class="contoh" id="sudah"></p>`, angka);
+}
+function roda(root) {
+  const c = root.querySelector("#wh"), ctx = c.getContext("2d"), ta = root.querySelector("#nm"); let rot = 0;
+  const draw = () => {
+    const n = daftar(ta.value), k = n.length || 1, r = 270; ctx.clearRect(0, 0, 560, 560);
+    n.forEach((s, i) => {
+      const a0 = i / k * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / k * 2 * Math.PI - Math.PI / 2;
+      ctx.beginPath(); ctx.moveTo(280, 280); ctx.arc(280, 280, r, a0, a1); ctx.closePath(); ctx.fillStyle = WHEEL[i % 6]; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.stroke();
+      ctx.save(); ctx.translate(280, 280); ctx.rotate((a0 + a1) / 2); ctx.fillStyle = "#111"; ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif"; ctx.textAlign = "right"; ctx.fillText(s.slice(0, 14), r - 20, 9); ctx.restore();
+    });
+    ctx.beginPath(); ctx.arc(280, 280, 28, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = "#17213A"; ctx.stroke();
+  };
+  draw(); ta.addEventListener("input", draw);
+  root.querySelector("#spin").addEventListener("click", () => {
+    const n = daftar(ta.value); if (n.length < 2) return toast("Isi minimal 2 nama");
+    const i = Math.floor(Math.random() * n.length), seg = 360 / n.length;
+    rot = rot - (rot % 360) + 360 * 5 + (360 - (i * seg + seg / 2));
+    c.style.transform = `rotate(${rot}deg)`;
+    root.querySelector("#who").textContent = "Memutar…";
+    setTimeout(() => { root.querySelector("#who").innerHTML = `Terpilih<strong>${esc(n[i])}</strong>`; }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 4000);
+  });
+}
+function grup(root) {
+  root.querySelector("#bagi").addEventListener("click", () => {
+    const n = daftar(root.querySelector("#nm").value).sort(() => Math.random() - .5), k = Math.max(2, +root.querySelector("#jml").value || 2);
+    const g = Array.from({ length: k }, () => []); n.forEach((s, i) => g[i % k].push(s));
+    root.querySelector("#hasil").innerHTML = g.map((x, i) => `<div><b>Kelompok ${i + 1}</b> · ${x.map(esc).join(", ") || "-"}</div>`).join("");
+  });
+}
+function timer(root) {
+  let awal = 300, sisa = 300, jalan = false; const tm = root.querySelector("#tm"), go = root.querySelector("#go");
+  const show = () => tm.textContent = `${String(Math.floor(sisa / 60)).padStart(2, "0")}:${String(sisa % 60).padStart(2, "0")}`;
+  const stop = () => { clearInterval(timerT); jalan = false; go.textContent = "Mulai"; };
+  root.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => { stop(); root.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b)); awal = sisa = b.dataset.m * 60; show(); }));
+  go.addEventListener("click", () => { if (jalan) return stop(); jalan = true; go.textContent = "Jeda"; timerT = setInterval(() => { sisa--; show(); if (sisa <= 0) { stop(); tm.textContent = "Selesai!"; sisa = awal; } }, 1000); });
+  root.querySelector("#rs").addEventListener("click", () => { stop(); sisa = awal; show(); });
+}
+function angka(root) {
+  let sudah = [];
+  root.querySelector("#acak").addEventListener("click", () => {
+    const a = Math.round(+root.querySelector("#dari").value), b = Math.round(+root.querySelector("#sampai").value);
+    if (!(b > a)) return toast("Nomor akhir harus lebih besar");
+    const sisa = []; for (let x = a; x <= b; x++) if (!sudah.includes(x)) sisa.push(x);
+    if (!sisa.length) { sudah = []; root.querySelector("#sudah").textContent = "Semua nomor sudah keluar. Diulang dari awal."; return; }
+    const n = sisa[Math.floor(Math.random() * sisa.length)]; sudah.push(n);
+    root.querySelector("#hasilAngka").textContent = n;
+    root.querySelector("#sudah").textContent = `Sudah keluar: ${sudah.join(", ")}`;
+  });
+}
+
+render(location.hash.slice(1) || "beranda");
+}
+</script>
+</body>
+</html>
