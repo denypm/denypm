@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poin kedisiplinan siswa</title>
+<meta name="claude:search" content="Demo aplikasi poin pelanggaran dan kedisiplinan siswa untuk waka kesiswaan. Guru mencatat pelanggaran, poin terjumlah otomatis, siswa yang melewati ambang masuk daftar tindak lanjut, dan surat peringatan serta pesan WhatsApp orang tua dibuat otomatis. Tampilan biru dan putih dengan rekap per kelas dan per jenis pelanggaran, mirip buku kasus atau sistem informasi BK sekolah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5fa,#0c1222);--card:light-dark(#fff,#151d33);--ink:light-dark(#17213a,#e8ecf7);--mut:light-dark(#5d6683,#9aa4c2);
+--line:light-dark(#e3e8f2,#263052);--blue:#2f66d0;--band:light-dark(#2f66d0,#16306a);--soft:light-dark(#eaf1ff,#1b2a52);
+--red:light-dark(#d92d3a,#ff6b74);--amb:light-dark(#b86e00,#ffb547);--ok:light-dark(#1d8a4e,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;padding-block:28px 72px}
+header .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:6px 0 8px;font-weight:800}
+header p{margin:0;opacity:.88;max-width:62ch}
+.tag{display:inline-block;background:#ffffff26;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:#ffffff1f;border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+.kpi span{font-size:14px;opacity:.9}
+.kpi.hot{background:#fff;color:#c4202d}
+main{margin-top:-52px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 1px 2px #0000000f,0 8px 24px #17213a12}
+h2{font-size:21px;margin:0 0 4px;line-height:1.2}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input,select,textarea,button{font:inherit;font-size:16px}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+:focus-visible{outline:3px solid #6ea8ff;outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+button{min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--blue)}
+:root[data-theme=dark] button,:root:not([data-theme=light]) button{color:light-dark(#2f66d0,#9cc0ff)}
+button.pri{background:var(--blue);color:#fff;width:100%;margin-top:16px}
+.preview{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px}
+.preview b{font-size:16px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;position:relative;margin-top:8px}
+.meter i{display:block;height:100%;border-radius:99px}
+.queue{display:flex;flex-direction:column;gap:10px}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.q .lv{font-weight:800;font-size:13px;border-radius:8px;padding:6px 8px;color:#fff;text-align:center;min-width:52px}
+.q .nm{font-weight:700}
+.q small{display:block;color:var(--mut);font-size:13px}
+.q.done{opacity:.55}
+.empty{color:var(--mut);text-align:center;padding:24px;border:1.5px dashed var(--line);border-radius:14px}
+section.sec{margin-top:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1 1 220px;width:auto}.tools select{flex:0 1 160px;width:auto}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar div{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.bar b{text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.rules{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.rules span{font-size:13px;border-radius:8px;padding:6px 10px;background:var(--soft)}
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0b1328a8}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.db{padding:20px}
+.letter{background:#fff;color:#111;border:1px solid #d9dde6;border-radius:6px;padding:28px clamp(16px,4vw,40px);font:15px/1.6 "Times New Roman",serif}
+.letter .kop{text-align:center;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:16px}
+.letter .kop b{font-size:18px;display:block}
+.letter table{width:auto}.letter table td{border:0;padding:1px 8px 1px 0;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#25d366;color:#06301a;font-weight:700;text-decoration:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17213a;color:#fff;padding:12px 16px;border-radius:12px;display:none;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:9;box-shadow:0 8px 24px #0005}
+#toast button{min-height:36px;background:#ffffff26;color:#fff}
+footer{color:var(--mut);font-size:13px;padding-block:28px}
+.hist{list-style:none;padding:0;margin:0}.hist li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:860px){.grid,.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media print{header,main>.grid,section.sec,footer{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <span class="tag">Demo · Waka Kesiswaan</span>
+    <h1>Poin kedisiplinan siswa</h1>
+    <p>Guru piket mencatat pelanggaran dari HP, poin terjumlah otomatis, dan siswa yang melewati ambang langsung muncul di daftar tindak lanjut lengkap dengan surat dan pesan untuk orang tua.</p>
+   </div>
+   <button id="reset" style="background:#ffffff26;color:#fff">Reset data demo</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <div class="grid">
+   <form class="card" id="f">
+    <h2>Catat pelanggaran</h2>
+    <p class="sub">Dipakai guru piket, wali kelas, atau guru mapel.</p>
+    <div class="row2">
+     <div><label for="fk">Kelas</label><select id="fk"></select></div>
+     <div><label for="fd">Tanggal</label><input type="date" id="fd"></div>
+    </div>
+    <label for="fs">Nama siswa</label><select id="fs"></select>
+    <label for="fj">Jenis pelanggaran</label><select id="fj"></select>
+    <label for="fc">Keterangan (opsional)</label><textarea id="fc" placeholder="Misal: datang pukul 07.25"></textarea>
+    <label for="fg">Dicatat oleh</label><input id="fg" value="Guru piket">
+    <div class="preview" id="pv"></div>
+    <button class="pri" type="submit">Simpan pelanggaran</button>
+   </form>
+
+   <div class="card">
+    <h2>Perlu tindak lanjut</h2>
+    <p class="sub">Muncul otomatis saat poin siswa melewati ambang tata tertib.</p>
+    <div class="rules" id="rules"></div>
+    <div class="queue" id="queue" style="margin-top:14px"></div>
+   </div>
+  </div>
+
+  <section class="sec card">
+   <h2>Daftar siswa</h2>
+   <p class="sub">Klik nama untuk melihat riwayat dan membuat surat.</p>
+   <div class="tools">
+    <input id="q" type="search" placeholder="Cari nama atau NIS">
+    <select id="qk"></select>
+    <select id="qs"><option value="">Semua status</option><option value="0">Aman</option><option value="1">Pembinaan</option><option value="2">SP1</option><option value="3">SP2</option><option value="4">SP3</option></select>
+   </div>
+   <div class="scroll"><table class="stack"><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Poin</th><th>Status</th><th>Terakhir</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <section class="sec two">
+   <div class="card"><h2 id="h-jenis">Pelanggaran terbanyak</h2><p class="sub">Jumlah kejadian bulan ini.</p><div class="bars" id="bj"></div></div>
+   <div class="card"><h2 id="h-kelas">Poin per kelas</h2><p class="sub">Total poin seluruh siswa per kelas.</p><div class="bars" id="bk"></div></div>
+  </section>
+
+  <section class="sec card">
+   <h2>Catatan terbaru</h2>
+   <p class="sub">Salah input? Hapus dari sini.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Tanggal</th><th>Siswa</th><th>Pelanggaran</th><th>Poin</th><th>Pencatat</th><th></th></tr></thead><tbody id="tl"></tbody></table></div>
+  </section>
+ </div>
+</main>
+<footer class="band"><div class="wrap">Semua nama, NIS, dan nomor HP di demo ini adalah contoh. Data tersimpan di browser ini saja. Versi sekolah bisa disambungkan ke Google Sheets dan WhatsApp sekolah.</div></footer>
+
+<dialog id="dlg"><div class="dh"><b id="dt"></b><button id="dx" type="button">Tutup</button></div><div class="db" id="dbody"></div></dialog>
+<div id="toast"><span id="tm"></span><button id="tu" type="button">Batal</button></div>
+
+<script>
+{
+const SEKOLAH={nama:"SMA Negeri Contoh",alamat:"Jl. Pendidikan No. 1, Kota Contoh",waka:"Waka Kesiswaan",kepsek:"Kepala Sekolah"};
+const JENIS=[["Terlambat masuk sekolah",5],["Tidak memakai atribut lengkap",5],["Rambut tidak sesuai aturan",10],["Tidak mengerjakan piket kelas",5],["Membawa HP saat jam pelajaran tanpa izin",15],["Keluar kelas tanpa izin",10],["Membolos",25],["Berkata kasar atau tidak sopan",15],["Merusak fasilitas sekolah",30],["Merokok di lingkungan sekolah",50],["Berkelahi",75]];
+const LV=[{p:0,n:"Aman",c:"var(--ok)"},{p:25,n:"Pembinaan",c:"#2f66d0",t:"Pembinaan oleh wali kelas"},{p:50,n:"SP1",c:"#b86e00",t:"Surat Peringatan 1 dan panggilan orang tua"},{p:75,n:"SP2",c:"#d9534f",t:"Surat Peringatan 2 dan konseling BK"},{p:100,n:"SP3",c:"#a3122a",t:"Surat Peringatan 3, rapat tim disiplin"}];
+const KELAS=["X-1","X-2","XI IPA 1","XI IPS 1","XII IPA 2"];
+const NAMA=["Aditya Pratama","Bunga Lestari","Cahyo Nugroho","Dinda Ayu","Eko Saputra","Fajar Ramadhan","Gita Permata","Hendra Wijaya","Indah Sari","Joko Susilo","Kirana Putri","Lukman Hakim","Maya Anggraini","Nanda Kurniawan","Oki Firmansyah","Putri Maharani","Rizky Maulana","Salsa Nabila","Taufik Hidayat","Umi Kalsum","Vino Ardiansyah","Wulan Dari","Yoga Pratama","Zahra Aulia","Bayu Setiawan","Citra Dewi","Dimas Arya","Fitri Handayani","Galih Prakoso","Hana Safitri"];
+const KEY="poinkedisiplinan.v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const tglID=s=>{const[y,m,d]=s.split("-").map(Number);return d+" "+BLN[m-1]+" "+y};
+const tglPendek=s=>{const[y,m,d]=s.split("-").map(Number);return d+" "+BLN[m-1].slice(0,3)};
+
+function seed(){
+ const siswa=NAMA.map((n,i)=>({id:i+1,nis:String(24101+i*7),nama:n,kelas:KELAS[i%KELAS.length],ortu:"Orang tua "+n.split(" ")[0],hp:"0812555"+String(1000+i*37).slice(-4)}));
+ const log=[];let id=1;const base=new Date();
+ const add=(sid,j,ago,g)=>{const d=new Date(base);d.setDate(d.getDate()-ago);log.push({id:id++,sid,j,tgl:ymd(d),ket:"",g:g||"Guru piket"})};
+ // pola realistis: beberapa siswa sering terlambat, sedikit kasus berat
+ [[3,[0,0,0,0,6,4]],[8,[0,4,6,9]],[11,[6,2,0,0,0]],[16,[0,0,0,0,0,0,0,4]],[5,[1,0,0]],[21,[9]],[13,[0,0,5]],[1,[0]],[19,[2,4]],[26,[7,0,0,0]],[24,[10]],[7,[6,0]]].forEach(([sid,js],k)=>js.forEach((j,x)=>add(sid,j,3+((k*5+x*4)%34),x%3?"Wali kelas":"Guru piket")));
+ log.sort((a,b)=>a.tgl<b.tgl?-1:1);
+ return {siswa,log,done:{},next:id};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.siswa)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const poin=sid=>S.log.filter(l=>l.sid===sid).reduce((a,l)=>a+JENIS[l.j][1],0);
+const lvIdx=p=>LV.reduce((a,l,i)=>p>=l.p?i:a,0);
+const sis=sid=>S.siswa.find(s=>s.id===sid);
+const pillLv=i=>`<span class="pill" style="background:${LV[i].c};color:#fff">${LV[i].n}</span>`;
+
+const fk=$("#fk"),fs=$("#fs"),fj=$("#fj"),fd=$("#fd"),qk=$("#qk");
+fk.innerHTML=KELAS.map(k=>`<option>${k}</option>`).join("");
+qk.innerHTML=`<option value="">Semua kelas</option>`+KELAS.map(k=>`<option>${k}</option>`).join("");
+fj.innerHTML=JENIS.map((j,i)=>`<option value="${i}">${esc(j[0])} (${j[1]} poin)</option>`).join("");
+fd.value=today();
+$("#rules").innerHTML=LV.slice(1).map(l=>`<span><b style="color:${l.c}">${l.p}+</b> ${l.t}</span>`).join("");
+function fillSiswa(){fs.innerHTML=S.siswa.filter(s=>s.kelas===fk.value).map(s=>`<option value="${s.id}">${esc(s.nama)}</option>`).join("")}
+
+function preview(){
+ const s=sis(+fs.value);if(!s){$("#pv").textContent="";return}
+ const now=poin(s.id),add=JENIS[+fj.value][1],after=now+add,a=lvIdx(now),b=lvIdx(after);
+ const pct=Math.min(after,100);
+ $("#pv").innerHTML=`Poin ${esc(s.nama.split(" ")[0])}: <b>${now}</b> → <b>${after}</b> ${pillLv(b)}
+ <div class="meter"><i style="width:${pct}%;background:${LV[b].c}"></i></div>
+ ${b>a?`<div style="margin-top:8px;color:var(--red);font-weight:700">Melewati ambang: ${esc(LV[b].t)}. Akan masuk daftar tindak lanjut.</div>`:`<div style="margin-top:6px;color:var(--mut)">${b<4?`${LV[b+1].p-after} poin lagi menuju ${LV[b+1].n}`:"Sudah di tingkat tertinggi"}</div>`}`;
+}
+
+function kpis(){
+ const bulan=today().slice(0,7);
+ const lb=S.log.filter(l=>l.tgl.startsWith(bulan));
+ const tl=queueItems().filter(x=>!x.done).length;
+ const sp=S.siswa.filter(s=>lvIdx(poin(s.id))>=2).length;
+ $("#kpis").innerHTML=[[lb.length,"pelanggaran bulan ini"],[lb.reduce((a,l)=>a+JENIS[l.j][1],0),"poin bulan ini"],[sp,"siswa status SP"],[tl,"menunggu tindak lanjut",1]].map(([v,t,h])=>`<div class="kpi${h&&v?" hot":""}"><b>${v}</b><span>${t}</span></div>`).join("");
+}
+
+function queueItems(){
+ const out=[];
+ S.siswa.forEach(s=>{const k=lvIdx(poin(s.id));if(k){const key=s.id+"-"+k;out.push({s,k,key,done:!!S.done[key]})}});
+ return out.sort((a,b)=>a.done-b.done||b.k-a.k||poin(b.s.id)-poin(a.s.id));
+}
+function queue(){
+ const it=queueItems();
+ $("#queue").innerHTML=it.length?it.map(x=>`<div class="q${x.done?" done":""}"><span class="lv" style="background:${LV[x.k].c}">${LV[x.k].n}</span>
+ <div><span class="nm">${esc(x.s.nama)}</span><small>${esc(x.s.kelas)} · ${poin(x.s.id)} poin · ${esc(LV[x.k].t)}${x.done?" · selesai":""}</small></div>
+ <button type="button" data-open="${x.s.id}" data-k="${x.k}">${x.done?"Lihat":"Buat surat"}</button></div>`).join(""):`<div class="empty">Belum ada siswa yang melewati ambang.</div>`;
+}
+
+function table(){
+ const q=$("#q").value.trim().toLowerCase(),k=qk.value,st=$("#qs").value;
+ const rows=S.siswa.map(s=>({s,p:poin(s.id),last:S.log.filter(l=>l.sid===s.id).map(l=>l.tgl).sort().pop()}))
+  .filter(r=>(!q||r.s.nama.toLowerCase().includes(q)||r.s.nis.includes(q))&&(!k||r.s.kelas===k)&&(st===""||lvIdx(r.p)===+st))
+  .sort((a,b)=>b.p-a.p||a.s.nama.localeCompare(b.s.nama));
+ $("#tb").innerHTML=rows.length?rows.map(r=>`<tr class="click" data-open="${r.s.id}" tabindex="0"><td>${esc(r.s.nis)}</td><td><b>${esc(r.s.nama)}</b></td><td>${esc(r.s.kelas)}</td><td><b>${r.p}</b></td><td>${pillLv(lvIdx(r.p))}</td><td>${r.last?tglPendek(r.last):"–"}</td></tr>`).join(""):`<tr><td colspan="6" style="color:var(--mut)">Tidak ada siswa yang cocok.</td></tr>`;
+}
+
+function bars(){
+ const bulan=today().slice(0,7),lb=S.log.filter(l=>l.tgl.startsWith(bulan));
+ const cj=JENIS.map((j,i)=>[j[0],lb.filter(l=>l.j===i).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const mj=Math.max(1,...cj.map(x=>x[1]));
+ $("#bj").innerHTML=cj.length?cj.map(([n,v])=>`<div class="bar"><span title="${esc(n)}">${esc(n)}</span><div><i style="width:${v/mj*100}%"></i></div><b>${v}</b></div>`).join(""):`<div class="empty">Belum ada catatan bulan ini.</div>`;
+ if(cj.length)$("#h-jenis").textContent=cj[0][0]+" paling sering bulan ini";
+ const ck=KELAS.map(k=>[k,S.siswa.filter(s=>s.kelas===k).reduce((a,s)=>a+poin(s.id),0)]).sort((a,b)=>b[1]-a[1]);
+ const mk=Math.max(1,...ck.map(x=>x[1]));
+ $("#bk").innerHTML=ck.map(([n,v],i)=>`<div class="bar"><span>${esc(n)}</span><div><i style="width:${v/mk*100}%;${i?"":"background:var(--red)"}"></i></div><b>${v}</b></div>`).join("");
+ $("#h-kelas").textContent=ck[0][0]+" mengumpulkan poin terbanyak";
+}
+
+function recent(){
+ $("#tl").innerHTML=S.log.slice().reverse().slice(0,10).map(l=>{const s=sis(l.sid);return `<tr><td>${tglPendek(l.tgl)}</td><td><b>${esc(s.nama)}</b> <span style="color:var(--mut)">${esc(s.kelas)}</span></td><td>${esc(JENIS[l.j][0])}${l.ket?`<br><small style="color:var(--mut)">${esc(l.ket)}</small>`:""}</td><td>${JENIS[l.j][1]}</td><td>${esc(l.g)}</td><td><button type="button" data-del="${l.id}">Hapus</button></td></tr>`}).join("");
+}
+
+function render(){kpis();queue();table();bars();recent();preview();save()}
+
+let undo=null,tt;
+function toast(msg,fn){$("#tm").textContent=msg;undo=fn;$("#tu").style.display=fn?"":"none";$("#toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("#toast").style.display="none",6000)}
+$("#tu").addEventListener("click",()=>{if(undo){undo();undo=null;render()}$("#toast").style.display="none"});
+
+$("#f").addEventListener("submit",e=>{
+ e.preventDefault();const sid=+fs.value;if(!sid)return;
+ const before=lvIdx(poin(sid));
+ const rec={id:S.next++,sid,j:+fj.value,tgl:fd.value||today(),ket:$("#fc").value.trim(),g:$("#fg").value.trim()||"Guru"};
+ S.log.push(rec);S.log.sort((a,b)=>a.tgl<b.tgl?-1:a.tgl>b.tgl?1:a.id-b.id);
+ const after=lvIdx(poin(sid)),s=sis(sid);
+ $("#fc").value="";
+ render();
+ toast(after>before?`${s.nama} kini ${LV[after].n}. Ditambahkan ke tindak lanjut.`:`Tersimpan: ${s.nama}, +${JENIS[rec.j][1]} poin.`,()=>{S.log=S.log.filter(l=>l.id!==rec.id)});
+});
+fk.addEventListener("change",()=>{fillSiswa();preview()});
+fs.addEventListener("change",preview);fj.addEventListener("change",preview);
+["#q","#qk","#qs"].forEach(s=>$(s).addEventListener("input",table));
+
+document.addEventListener("click",e=>{
+ const d=e.target.closest("[data-del]");
+ if(d){const id=+d.dataset.del,rec=S.log.find(l=>l.id===id);S.log=S.log.filter(l=>l.id!==id);render();toast("Catatan dihapus.",()=>{S.log.push(rec);S.log.sort((a,b)=>a.tgl<b.tgl?-1:1)});return}
+ const o=e.target.closest("[data-open]");
+ if(o)openSiswa(+o.dataset.open,o.dataset.k?+o.dataset.k:null);
+});
+$("#tb").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.open)openSiswa(+e.target.dataset.open)});
+
+$("#reset").addEventListener("click",()=>{const old=S;S=seed();render();toast("Data demo dikembalikan ke awal.",()=>{S=old})});
+
+const dlg=$("#dlg");
+$("#dx").addEventListener("click",()=>dlg.close());
+
+function suratText(s,k){
+ const p=poin(s.id),L=LV[k],logs=S.log.filter(l=>l.sid===s.id);
+ const no=`${pad(s.id)}/${L.n}/KES/${new Date().getFullYear()}`;
+ return {no,html:`<div class="letter" id="surat">
+ <div class="kop"><b>${esc(SEKOLAH.nama.toUpperCase())}</b>${esc(SEKOLAH.alamat)}</div>
+ <table><tr><td>Nomor</td><td>: ${esc(no)}</td></tr><tr><td>Perihal</td><td>: <b>${k>=2?"Surat Peringatan "+(k-1)+" dan ":""}Panggilan Orang Tua/Wali</b></td></tr></table>
+ <p>Kepada Yth.<br>${esc(s.ortu)}<br>di tempat</p>
+ <p>Dengan hormat, kami sampaikan bahwa putra/putri Bapak/Ibu:</p>
+ <table><tr><td>Nama</td><td>: ${esc(s.nama)}</td></tr><tr><td>NIS</td><td>: ${esc(s.nis)}</td></tr><tr><td>Kelas</td><td>: ${esc(s.kelas)}</td></tr></table>
+ <p>telah mengumpulkan <b>${p} poin pelanggaran</b> tata tertib sekolah, dengan rincian:</p>
+ <ol>${logs.map(l=>`<li>${tglID(l.tgl)}: ${esc(JENIS[l.j][0])} (${JENIS[l.j][1]} poin)</li>`).join("")}</ol>
+ <p>Sesuai tata tertib, siswa tersebut berada pada tahap <b>${esc(L.t)}</b>. Kami mengharap kehadiran Bapak/Ibu di sekolah untuk berdiskusi bersama wali kelas dan guru BK pada:</p>
+ <table><tr><td>Hari, tanggal</td><td>: ${esc(tglID(nextDay()))}</td></tr><tr><td>Pukul</td><td>: 09.00 WIB</td></tr><tr><td>Tempat</td><td>: Ruang BK</td></tr></table>
+ <p>Atas perhatian dan kerja samanya kami ucapkan terima kasih.</p>
+ <p style="margin-top:24px;margin-left:auto;width:max-content">Kota Contoh, ${tglID(today())}<br>${esc(SEKOLAH.waka)}<br><br><br>______________________</p>
+ </div>`};
+}
+function nextDay(){const d=new Date();d.setDate(d.getDate()+3);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return ymd(d)}
+function waText(s,k){const p=poin(s.id);return `Assalamu'alaikum, Bapak/Ibu ${s.ortu}.\n\nKami dari ${SEKOLAH.nama} menginformasikan bahwa ananda ${s.nama} (${s.kelas}) telah mencapai ${p} poin pelanggaran tata tertib dan memasuki tahap: ${LV[k].t}.\n\nMohon kehadiran Bapak/Ibu di Ruang BK pada ${tglID(nextDay())} pukul 09.00 WIB. Surat resmi akan dibawa ananda.\n\nTerima kasih.\n${SEKOLAH.waka}`}
+
+function openSiswa(sid,k){
+ const s=sis(sid),p=poin(sid),cur=lvIdx(p);if(k==null)k=cur;
+ const logs=S.log.filter(l=>l.sid===sid).slice().reverse();
+ $("#dt").textContent=s.nama+" · "+s.kelas;
+ let h=`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div style="font-size:40px;font-weight:800;line-height:1">${p}</div><div>poin · ${pillLv(cur)}<div class="meter" style="width:220px"><i style="width:${Math.min(p,100)}%;background:${LV[cur].c}"></i></div></div></div>
+ <h2 style="margin-top:18px">Riwayat</h2>${logs.length?`<ul class="hist">${logs.map(l=>`<li><span>${tglPendek(l.tgl)} · ${esc(JENIS[l.j][0])}<br><small style="color:var(--mut)">${esc(l.g)}${l.ket?" · "+esc(l.ket):""}</small></span><b>+${JENIS[l.j][1]}</b></li>`).join("")}</ul>`:`<p class="sub">Belum ada pelanggaran tercatat.</p>`}`;
+ if(k>=1){
+  const t=suratText(s,k),key=sid+"-"+k;
+  const wa=waText(s,k);
+  h+=`<h2 style="margin-top:22px">Surat ${esc(LV[k].n)}, dibuat otomatis</h2><p class="sub">Nomor ${esc(t.no)} · Kirim ke ${esc(s.ortu)}, HP ${esc(s.hp)}</p>${t.html}
+  <div class="acts"><button type="button" id="cpS">Salin teks surat</button><button type="button" id="cpW">Salin pesan WA</button><a href="https://wa.me/?text=${encodeURIComponent(wa)}" target="_blank" rel="noopener">Buka WhatsApp</a>
+  <button type="button" id="mk" style="${S.done[key]?"":"background:var(--blue);color:#fff"}">${S.done[key]?"Tandai belum selesai":"Tandai sudah ditindaklanjuti"}</button></div>`;
+  $("#dbody").innerHTML=h;
+  const copy=(txt,btn)=>{navigator.clipboard.writeText(txt).then(()=>btn.textContent="Tersalin",()=>btn.textContent="Gagal menyalin")};
+  $("#cpS").addEventListener("click",e=>copy($("#surat").innerText,e.currentTarget));
+  $("#cpW").addEventListener("click",e=>copy(wa,e.currentTarget));
+  $("#mk").addEventListener("click",()=>{if(S.done[key])delete S.done[key];else S.done[key]=Date.now();render();dlg.close()});
+ }else{$("#dbody").innerHTML=h+`<p class="sub" style="margin-top:16px">Surat dibuat otomatis setelah poin mencapai ${LV[1].p}.</p>`}
+ if(!dlg.open)dlg.showModal();dlg.querySelector(".db").scrollTop=0;
+}
+
+fillSiswa();fs.value="9";if(!fs.value)fs.selectedIndex=0;fj.value="0";
+render();
+}
+</script>
+</body>
+</html>
