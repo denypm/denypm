@@ -328,6 +328,73 @@ textarea.in{min-height:110px;resize:vertical}
 .hero h1{text-decoration:underline;text-decoration-color:#FFC83D;text-decoration-thickness:6px;text-underline-offset:6px;text-decoration-skip-ink:none;color:#14325E}
 .hero .art{max-width:280px}
 @media(min-width:900px){.hero .art{max-width:380px}}
+
+/* ---- alat kelas ---- */
+.sheet{overflow-x:clip}.sheet.alat-sheet{max-width:640px}
+.sheet:fullscreen{max-width:none;width:100vw;height:100vh;max-height:none;border-radius:0;padding:24px max(24px,5vw);align-content:start;font-size:20px}
+.sheet:fullscreen .big{font-size:min(20vw,34vh)}
+.sheet:fullscreen .papan-teks{font-size:min(9vw,14vh)}
+.sheet:fullscreen .kanvas{height:70vh}
+.sheet:fullscreen .roda-wrap{width:min(62vh,80vw)}
+.shd{display:flex;align-items:center;gap:6px}.shd h3{margin-right:auto}
+.big.kecil{font-size:clamp(34px,10vw,64px);letter-spacing:.04em;overflow-wrap:anywhere}
+.big.mepet{color:#E5484D}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .3s linear}
+.bar.tinggi{height:28px}.bar.tinggi i{transition:none}
+.bar span{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.cekbox{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;min-height:44px}
+.cekbox input{width:20px;height:20px}
+.meter{display:grid;gap:10px;text-align:center}.wajah{font-size:72px;line-height:1}.sts{font-weight:800;font-size:20px;margin:0}
+.lampu{display:flex;justify-content:center;gap:16px;background:#17213A;border-radius:24px;padding:16px;justify-self:center}
+.lampu button{border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.lampu i{display:block;width:clamp(64px,16vw,120px);aspect-ratio:1;border-radius:50%;opacity:.25;transition:opacity .2s,box-shadow .2s}
+.lampu .merah{background:#E5484D}.lampu .kuning{background:#F5B400}.lampu .hijau{background:#30A46C}
+.lampu [aria-pressed="true"] i{opacity:1;box-shadow:0 0 30px currentColor}
+.lampu [aria-pressed="true"] .merah{color:#E5484D}.lampu [aria-pressed="true"] .kuning{color:#F5B400}.lampu [aria-pressed="true"] .hijau{color:#30A46C}
+.papan-teks{font:800 clamp(28px,7vw,48px)/1.2 var(--fj);text-align:center;background:var(--putih);border:1px solid var(--line);border-radius:18px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.papan-teks[data-w=merah]{color:#C62828}.papan-teks[data-w=kuning]{color:#9A6B00}.papan-teks[data-w=hijau]{color:#1E7B4A}
+.papan-sub{text-align:center;font-weight:700;color:var(--redup);margin:0}
+.grid-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tombol.besar{min-height:72px;flex-direction:column;gap:4px;font-size:15px}.tombol.besar span{font-size:26px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.cd div{background:var(--putih);border:1px solid var(--line);border-radius:16px;padding:12px 4px;display:grid}
+.cd b{font:800 clamp(28px,8vw,56px)/1 var(--fj);font-variant-numeric:tabular-nums}.cd span{font-size:13px;font-weight:700;color:var(--redup)}
+ol.urut,ol.lap{margin:0;padding-left:28px;display:grid;gap:6px;max-height:40vh;overflow:auto}
+ol.urut li{font-weight:700;font-size:17px;padding:6px 10px;border-radius:10px}
+ol.urut li.kini{background:var(--pri);color:#fff;font-size:22px}ol.urut li.lewat{opacity:.45;text-decoration:line-through}
+ol.lap li{font-variant-numeric:tabular-nums;font-weight:700}
+.denah{display:grid;gap:8px}
+.denah span{background:var(--putih);border:2px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.dadu{display:flex;justify-content:center;gap:12px;font-size:clamp(90px,24vw,150px);line-height:1;color:var(--ink)}
+.koin{justify-self:center;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE79A,#F5B400 60%,#C98A00);border:6px solid #E0A100;display:grid;place-items:center;font:800 24px var(--fj);color:#5A3E00;box-shadow:var(--sh-h)}
+.koin.putar{animation:koin .6s ease-out}@keyframes koin{50%{transform:rotateY(900deg) scale(1.15)}to{transform:rotateY(1800deg)}}
+.hadir{display:grid;gap:6px;max-height:44vh;overflow:auto}
+.hadir>div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--putih);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font-weight:700}
+.hsia{display:flex;gap:4px}.hsia button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--putih);font-weight:800;cursor:pointer}
+.hsia button[aria-pressed="true"]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.hsia button[data-k=A][aria-pressed="true"]{background:#E5484D;border-color:#E5484D}
+.skor{display:grid;gap:8px}
+.skor>div{display:grid;grid-template-columns:minmax(0,1fr) 44px 64px 44px 44px 36px;gap:6px;align-items:center;background:var(--putih);border:1px solid var(--line);border-radius:14px;padding:8px}
+.skor b{font:800 30px var(--fj);text-align:center;font-variant-numeric:tabular-nums}
+.skor .juara{border:2px solid #F5B400;background:#FFF8E1}
+.ikb{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--latar);font-weight:800;cursor:pointer}.ikb.x{color:var(--redup);background:none;border:0}
+.komp{display:grid;gap:8px}
+.komp>div{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:6px;align-items:end}
+.komp label{display:grid;font-size:12px;font-weight:700;gap:2px}
+.statg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.statg div{background:var(--latar);border-radius:12px;padding:8px 2px;display:grid}.statg b{font:800 22px var(--fj)}.statg span{font-size:12px;color:var(--redup);font-weight:700}
+.poll{display:grid;gap:8px}
+.poll button{position:relative;overflow:hidden;display:flex;justify-content:space-between;gap:10px;min-height:56px;padding:0 16px;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--putih);cursor:pointer;font-size:17px;color:var(--ink)}
+.poll .pl{position:absolute;inset:0 auto 0 0;background:var(--biru);transition:width .3s}.poll b,.poll button>span:last-child{position:relative;font-weight:800}
+.kartu-balik{min-height:200px;border-radius:20px;border:2px solid var(--line);background:var(--putih);display:grid;place-items:center;gap:6px;padding:20px;cursor:pointer;color:var(--ink);text-align:center}
+.kartu-balik span{font:800 clamp(24px,6vw,40px)/1.25 var(--fj);overflow-wrap:anywhere}.kartu-balik small{color:var(--redup);font-weight:700}
+.kartu-balik.balik{background:#E9F7EF;border-color:#30A46C}
+.kanvas{width:100%;height:min(52vh,420px);border-radius:16px;border:1px solid var(--line);background:#fff;touch-action:none;cursor:crosshair}
+#wr button{min-width:44px}#wr i{display:block;width:20px;height:20px;border-radius:50%}
+a.tool{text-decoration:none}
+.sumber{font-size:12.5px;color:var(--redup);padding:8px var(--gut) 0;margin:0}
+@media(max-width:480px){.skor>div{grid-template-columns:minmax(0,1fr) 40px 52px 40px 40px;}.skor .ikb.x{display:none}.komp>div{grid-template-columns:minmax(0,1fr) 72px 72px}.statg b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -396,6 +463,24 @@ const DATA = {
 /* ========================================================= */
 
 const IK = {
+  penuh: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  suara: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  papan: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l4-4 4 4M7 13l3-3 2 2 4-4"/>',
+  stopwatch: '<circle cx="12" cy="14" r="7"/><path d="M12 14V10M10 3h4M12 3v4M18 7l1.5-1.5"/>',
+  lampu: '<rect x="8" y="2" width="8" height="20" rx="4"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/>',
+  instruksi: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bel: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  antre: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/>',
+  dadu2: '<rect x="3" y="8" width="12" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/><circle cx="7" cy="12" r=".8"/><circle cx="11" cy="16" r=".8"/>',
+  koin: '<ellipse cx="12" cy="12" rx="8" ry="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.6-1 1.4-2.5 1.4-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/>',
+  nilai: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M14 12h2M8 16h3M14 16h2"/>',
+  olah: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  polling: '<path d="M4 6h10M4 12h16M4 18h7"/>',
+  kartu: '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/>',
+  huruf: '<path d="M4 18L8 6l4 12M5.5 14h5M15 6h3a2.5 2.5 0 0 1 0 5h-3zM15 11h3.5a3.5 3.5 0 0 1 0 7H15z"/>',
+  tambah: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h3M9.5 6.5v3M13 9h3M8 15.5l3 3M11 15.5l-3 3M13 16h3M13 18h3"/>',
+  atom: '<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.2"/>',
   home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
   doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
   alat: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13v7M13 16.5h7"/>',
@@ -436,16 +521,44 @@ const IK = {
 const ic = (k, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IK[k] || ""}</svg>`;
 const TABS = [["beranda", "Beranda", "home"], ["perangkat", "Perangkat", "doc"], ["kelas", "Alat Kelas", "alat"], ["komunitas", "Komunitas", "kom"], ["profil", "Profil", "user"]];
 const ALAT = [
-  { id: "roda", nama: "Roda Putar Nama", ik: "roda", w: "var(--kuning)", free: true },
-  { id: "grup", nama: "Pembagi Kelompok", ik: "grup", w: "var(--biru)", free: true },
-  { id: "timer", nama: "Timer Kelas", ik: "timer", w: "var(--pink)", free: true },
-  { id: "angka", nama: "Pengacak No. Absen", ik: "dadu", w: "var(--tosca)", free: true },
-  { id: "skor", nama: "Papan Skor Kelompok", ik: "skor", w: "var(--oranye)" },
-  { id: "hadir", nama: "Absensi Cepat", ik: "hadir", w: "var(--biru)" },
-  { id: "denah", nama: "Denah Duduk", ik: "denah", w: "var(--kuning)" },
-  { id: "kuis", nama: "Kuis Cepat", ik: "kuis", w: "var(--ungu)", ai: true },
-  { id: "lkpd", nama: "LKPD Kilat", ik: "lkpd", w: "var(--pink)", ai: true },
-  { id: "refleksi", nama: "Lembar Refleksi", ik: "refleksi", w: "var(--tosca)", ai: true },
+  { id: "roda", nama: "Roda Putar Nama", ik: "roda", w: "var(--kuning)", free: true, k: "acak", ket: "Pilih siswa secara acak" },
+  { id: "grup", nama: "Pembagi Kelompok", ik: "grup", w: "var(--biru)", free: true, k: "acak", ket: "Bagi kelas jadi kelompok acak" },
+  { id: "timer", nama: "Timer Kelas", ik: "timer", w: "var(--pink)", free: true, k: "kelola", ket: "Hitung mundur dengan bunyi" },
+  { id: "suara", nama: "Pengukur Suara", ik: "suara", w: "var(--tosca)", free: true, k: "kelola", ket: "Tahu kapan kelas terlalu ramai" },
+  { id: "papan", nama: "Papan Tulis", ik: "papan", w: "var(--ungu)", free: true, k: "main", ket: "Coret-coret di layar proyektor" },
+  { id: "angka", nama: "Pengacak No. Absen", ik: "dadu", w: "var(--tosca)", free: true, k: "acak", ket: "Nomor tidak keluar dua kali" },
+  { id: "stopwatch", nama: "Stopwatch", ik: "stopwatch", w: "var(--biru)", free: true, k: "kelola", ket: "Ukur waktu, catat putaran" },
+  { id: "lampu", nama: "Lampu Kerja", ik: "lampu", w: "var(--oranye)", free: true, k: "kelola", ket: "Merah diam, kuning bisik, hijau diskusi" },
+  { id: "instruksi", nama: "Papan Instruksi", ik: "instruksi", w: "var(--kuning)", free: true, k: "kelola", ket: "Perintah kerja huruf besar" },
+  { id: "jam", nama: "Jam Kelas", ik: "jam", w: "var(--pink)", free: true, k: "kelola", ket: "Jam besar dan tanggal hari ini" },
+  { id: "bel", nama: "Bel & Efek Suara", ik: "bel", w: "var(--ungu)", free: true, k: "kelola", ket: "Bel, benar, salah, tepuk tangan" },
+  { id: "hitung", nama: "Hitung Mundur Acara", ik: "cal", w: "var(--tosca)", free: true, k: "kelola", ket: "Berapa hari lagi ujian" },
+  { id: "antre", nama: "Urutan Giliran", ik: "antre", w: "var(--oranye)", free: true, k: "acak", ket: "Urutan presentasi yang adil" },
+  { id: "denah", nama: "Denah Duduk Acak", ik: "denah", w: "var(--kuning)", free: true, k: "acak", ket: "Atur ulang tempat duduk" },
+  { id: "dadu", nama: "Dadu", ik: "dadu2", w: "var(--biru)", free: true, k: "acak", ket: "1 sampai 3 dadu" },
+  { id: "koin", nama: "Lempar Koin", ik: "koin", w: "var(--kuning)", free: true, k: "acak", ket: "Angka atau gambar" },
+  { id: "hadir", nama: "Absensi Cepat", ik: "hadir", w: "var(--biru)", free: true, k: "nilai", ket: "H, S, I, A lalu salin rekap" },
+  { id: "skor", nama: "Papan Skor Kelompok", ik: "skor", w: "var(--oranye)", free: true, k: "nilai", ket: "Skor tersimpan otomatis" },
+  { id: "rapor", nama: "Kalkulator Nilai Akhir", ik: "nilai", w: "var(--tosca)", free: true, k: "nilai", ket: "Bobot, KKTP, dan predikat" },
+  { id: "olah", nama: "Analisis Nilai Kelas", ik: "olah", w: "var(--pink)", free: true, k: "nilai", ket: "Rata-rata, tuntas, remedial" },
+  { id: "polling", nama: "Polling Kelas", ik: "polling", w: "var(--ungu)", free: true, k: "main", ket: "Hitung pilihan siswa" },
+  { id: "kartu", nama: "Kartu Soal", ik: "kartu", w: "var(--biru)", free: true, k: "main", ket: "Pertanyaan, ketuk untuk jawaban" },
+  { id: "huruf", nama: "Acak Kata", ik: "huruf", w: "var(--kuning)", free: true, k: "main", ket: "Tebak kata dari huruf acak" },
+  { id: "hitungcepat", nama: "Hitung Cepat", ik: "tambah", w: "var(--tosca)", free: true, k: "main", ket: "Latihan + − × ÷" },
+  { id: "kuis", nama: "Kuis Cepat", ik: "kuis", w: "var(--ungu)", ai: true, k: "ai" },
+  { id: "lkpd", nama: "LKPD Kilat", ik: "lkpd", w: "var(--pink)", ai: true, k: "ai" },
+  { id: "refleksi", nama: "Lembar Refleksi", ik: "refleksi", w: "var(--tosca)", ai: true, k: "ai" },
+];
+const KAT_ALAT = [["kelola", "Kelola kelas", "Waktu, suara, dan perintah kerja"], ["acak", "Acak & giliran", "Adil untuk semua siswa"], ["nilai", "Nilai & administrasi", "Hemat waktu rekap"], ["main", "Permainan & latihan", "Bikin kelas lebih hidup"]];
+/* Simulasi PhET Interactive Simulations, University of Colorado Boulder (CC BY 4.0). Dibuka di situs PhET. */
+const PHET = [
+  ["forces-and-motion-basics", "Gaya dan Gerak", "IPA · Fisika"], ["circuit-construction-kit-dc", "Rangkaian Listrik DC", "IPA · Fisika"],
+  ["energy-skate-park-basics", "Energi Taman Skate", "IPA · Fisika"], ["wave-on-a-string", "Gelombang pada Tali", "IPA · Fisika"],
+  ["gravity-and-orbits", "Gravitasi dan Orbit", "IPA · Antariksa"], ["geometric-optics-basics", "Optik Geometri", "IPA · Fisika"],
+  ["states-of-matter-basics", "Wujud Zat", "IPA · Kimia"], ["build-an-atom", "Membangun Atom", "IPA · Kimia"],
+  ["ph-scale-basics", "Skala pH", "IPA · Kimia"], ["density", "Massa Jenis", "IPA · Fisika"],
+  ["natural-selection", "Seleksi Alam", "IPA · Biologi"], ["fractions-intro", "Pengenalan Pecahan", "Matematika"],
+  ["area-builder", "Membangun Luas", "Matematika"], ["balancing-act", "Keseimbangan", "Matematika · Fisika"],
 ];
 const WHEEL = ["#9CC3FF", "#FFD66B", "#FFA3BF", "#7FDCCB", "#B9AEFF", "#FFB48F"];
 
@@ -503,9 +616,10 @@ V.perangkat = () => `
   </section>`;
 
 V.kelas = () => `
-  <div class="vh"><h1>Alat kelas</h1><p>${ALAT.length} alat untuk ditampilkan di proyektor. ${nFree} gratis untuk semua guru.</p></div>
+  <div class="vh"><h1>Alat kelas</h1><p>${ALAT.length} alat untuk ditampilkan di proyektor. ${nFree} gratis untuk semua guru, tanpa daftar.</p></div>
   <section class="feat"><div><span class="chip">Paling sering dipakai</span><h3>Roda Putar Nama</h3><button class="tombol kecil" data-tool="roda">Buka alat</button></div><span class="roda" aria-hidden="true"></span></section>
-  <section class="sec">${sh("Gratis", "")}<div class="grid3">${ALAT.filter(a => a.free).map(kartuAlat).join("")}</div></section>
+  ${KAT_ALAT.map(([k, j, sub]) => `<section class="sec">${sh(j, "", sub)}<div class="grid3">${ALAT.filter(a => a.k === k).map(kartuAlat).join("")}</div></section>`).join("")}
+  <section class="sec">${sh("Simulasi sains PhET", "", "Gratis dari University of Colorado, bisa berbahasa Indonesia")}<div class="grid3">${PHET.map(([slug, n, m]) => ext(`https://phet.colorado.edu/en/simulations/${slug}`, `<span class="kotak" style="background:var(--tosca)">${ic("atom")}</span><b>${esc(n)}</b><span class="chip t">${esc(m)}</span>`, "tool")).join("")}</div><p class="sumber">Simulasi oleh PhET Interactive Simulations, University of Colorado Boulder, lisensi CC BY 4.0. Dibuka di situs PhET.</p></section>
   <section class="sec">${sh("Member &amp; AI", "", "Terbuka otomatis setelah jadi member")}<div class="grid3">${ALAT.filter(a => !a.free).map(kartuAlat).join("")}</div></section>`;
 
 V.komunitas = () => `
@@ -562,7 +676,7 @@ V.sekolah = () => `
 /* ---------- pencarian ---------- */
 const INDEX = [
   ...DATA.perangkat.map(p => ({ t: p.nama, k: "Perangkat AI", ik: p.ik, dok: p.id, s: `${p.nama} ${p.ket} perangkat ai` })),
-  ...ALAT.map(a => ({ t: a.nama, k: "Alat kelas", ik: a.ik, tool: a.id, s: `${a.nama} alat kelas ${a.ai ? "ai" : ""}` })),
+  ...ALAT.map(a => ({ t: a.nama, k: "Alat kelas", ik: a.ik, tool: a.id, s: `${a.nama} ${a.ket || ""} alat kelas ${a.ai ? "ai" : ""}` })),
   ...DATA.live.map(l => ({ t: l.judul, k: "Live", ik: "cal", go: "komunitas", to: "live-k", s: `${l.judul} ${l.jenis} live` })),
   { t: "Paket member", k: "Komunitas", ik: "bintang", go: "komunitas", to: "paket", s: "member premium eksklusif langganan harga komunitas" },
   { t: "Isi kredit", k: "Kredit", ik: "dompet", sheet: "kredit", s: "kredit isi beli saldo bayar" },
@@ -646,12 +760,18 @@ $("#btn-cari").addEventListener("click", () => { if (cur === "beranda") { scroll
 addEventListener("popstate", () => render(location.hash.slice(1) || "beranda"));
 
 /* ---------- lembar bawah ---------- */
-let sheetEl = null, timerT;
-function tutup() { sheetEl?.remove(); sheetEl = null; clearInterval(timerT); }
-function sheet(judul, html, onOpen) {
+let sheetEl = null, timerT, BERSIH = [];
+const nanti = f => BERSIH.push(f);
+function tutup() { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); sheetEl?.remove(); sheetEl = null; clearInterval(timerT); BERSIH.splice(0).forEach(f => { try { f(); } catch {} }); }
+function sheet(judul, html, onOpen, opt = {}) {
   tutup();
   const bg = document.createElement("div"); bg.className = "sheet-bg";
-  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(judul)}"><div class="shd"><h3>${esc(judul)}</h3><button class="x" data-close aria-label="Tutup">${ic("x")}</button></div>${html}</div>`;
+  bg.innerHTML = `<div class="sheet${opt.alat ? " alat-sheet" : ""}" role="dialog" aria-modal="true" aria-label="${esc(judul)}"><div class="shd"><h3>${esc(judul)}</h3>${opt.alat ? `<button class="x" data-penuh aria-label="Layar penuh" title="Layar penuh">${ic("penuh")}</button>` : ""}<button class="x" data-close aria-label="Tutup">${ic("x")}</button></div>${html}</div>`;
+  bg.querySelector("[data-penuh]")?.addEventListener("click", () => {
+    const el = bg.querySelector(".sheet");
+    if (document.fullscreenElement) return document.exitFullscreen();
+    (el.requestFullscreen?.() || Promise.reject()).catch(() => toast("Layar penuh tidak didukung di perangkat ini. Putar HP ke posisi mendatar."));
+  });
   bg.addEventListener("click", e => { if (e.target === bg || e.target.closest("[data-close]")) tutup(); });
   document.body.append(bg); sheetEl = bg;
   wire(bg); onOpen?.(bg);
@@ -692,16 +812,80 @@ addEventListener("beforeinstallprompt", e => { e.preventDefault(); pendingInstal
 /* ---------- alat kelas yang berfungsi ---------- */
 const namaContoh = "Aisyah\nBima\nCitra\nDimas\nEka\nFarhan\nGita\nHana";
 const daftar = v => v.split(/\n|,/).map(s => s.trim()).filter(Boolean);
+const simpan = (k, v) => { try { localStorage.setItem("gs-" + k, JSON.stringify(v)); } catch {} };
+const ambil = (k, d) => { try { const v = localStorage.getItem("gs-" + k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const namaKelas = () => ambil("nama", namaContoh);
+const taNama = (label = "Nama siswa, satu per baris") => `<label class="fl" for="nm">${label}<textarea class="in" id="nm" data-nama>${esc(namaKelas())}</textarea></label>`;
+const acak = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dua = n => String(n).padStart(2, "0");
+const salin = async t => { try { await navigator.clipboard.writeText(t); toast("Tersalin"); } catch { toast("Gagal menyalin, salin manual ya"); } };
+let AC;
+function nada(f, dur = .3, tipe = "sine", t0 = 0, vol = .25) {
+  try {
+    AC ??= new (window.AudioContext || window.webkitAudioContext)(); AC.resume?.();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0;
+    o.type = tipe; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + .05);
+  } catch {}
+}
+function derau(dur = .08, t0 = 0, vol = .4) {
+  try {
+    AC ??= new (window.AudioContext || window.webkitAudioContext)();
+    const n = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = buf; g.gain.value = vol; s.connect(g).connect(AC.destination); s.start(AC.currentTime + t0);
+  } catch {}
+}
+const BUNYI = {
+  bel: () => { nada(784, 1.2, "sine", 0, .3); nada(659, 1.4, "sine", .45, .3); },
+  benar: () => { nada(660, .18, "triangle"); nada(880, .18, "triangle", .14); nada(1320, .35, "triangle", .28); },
+  salah: () => { nada(180, .45, "sawtooth", 0, .18); nada(150, .5, "sawtooth", .2, .18); },
+  tepuk: () => { for (let i = 0; i < 26; i++) derau(.05, i * .07 + Math.random() * .04, .25); },
+  drum: () => { for (let i = 0; i < 30; i++) derau(.04, i * .05, .12 + i * .008); nada(523, .6, "triangle", 1.55, .3); },
+  selesai: () => { [0, .25, .5].forEach(t => nada(880, .2, "square", t, .12)); },
+  tik: () => nada(1200, .03, "square", 0, .05),
+};
+
 function bukaAlat(id) {
   const a = ALAT.find(x => x.id === id);
   if (!a.free) return kunci(a.nama);
-  if (id === "roda") sheet(a.nama, `<div class="roda-wrap"><span class="pin"></span><canvas id="wh" width="560" height="560"></canvas></div><div class="out" id="who" aria-live="polite">Ketuk Putar untuk memilih satu siswa.</div><button class="tombol" id="spin">Putar</button><label class="fl" for="nm">Nama siswa, satu per baris<textarea class="in" id="nm">${namaContoh}</textarea></label>`, roda);
-  if (id === "grup") sheet(a.nama, `<label class="fl" for="nm">Nama siswa<textarea class="in" id="nm">${namaContoh}</textarea></label><div class="two"><label class="fl" for="jml">Jumlah kelompok<input class="in" id="jml" type="number" min="2" value="3"></label><button class="tombol" id="bagi" style="align-self:end">Bagi acak</button></div><div class="out" id="hasil" aria-live="polite">Hasil muncul di sini.</div>`, grup);
-  if (id === "timer") sheet(a.nama, `<div class="big" id="tm" aria-live="polite">05:00</div><div class="chips">${[1, 3, 5, 10, 15].map(m => `<button data-m="${m}" aria-pressed="${m === 5}">${m} menit</button>`).join("")}</div><div class="two"><button class="tombol" id="go">Mulai</button><button class="tombol garis" id="rs">Ulang</button></div>`, timer);
-  if (id === "angka") sheet(a.nama, `<div class="two"><label class="fl" for="dari">Dari nomor<input class="in" id="dari" type="number" value="1"></label><label class="fl" for="sampai">Sampai nomor<input class="in" id="sampai" type="number" value="32"></label></div><div class="big" id="hasilAngka" aria-live="polite">?</div><button class="tombol" id="acak">Acak nomor</button><p class="contoh" id="sudah"></p>`, angka);
+  const f = ALAT_UI[id]; if (!f) return;
+  const [html, init] = f();
+  sheet(a.nama, html, root => {
+    root.querySelectorAll("[data-nama]").forEach(t => t.addEventListener("input", () => simpan("nama", t.value)));
+    init?.(root);
+  }, { alat: true });
 }
+
+const ALAT_UI = {
+  roda: () => [`<div class="roda-wrap"><span class="pin"></span><canvas id="wh" width="560" height="560"></canvas></div><div class="out" id="who" aria-live="polite">Ketuk Putar untuk memilih satu siswa.</div><div class="two"><button class="tombol" id="spin">Putar</button><label class="cekbox"><input type="checkbox" id="buang"> Hapus nama terpilih</label></div>${taNama()}`, roda],
+  grup: () => [`${taNama()}<div class="two"><label class="fl" for="jml">Jumlah kelompok<input class="in" id="jml" type="number" min="2" value="3"></label><button class="tombol" id="bagi" style="align-self:end">Bagi acak</button></div><div class="out" id="hasil" aria-live="polite">Hasil muncul di sini.</div>`, grup],
+  timer: () => [`<div class="big" id="tm" aria-live="polite">05:00</div><div class="bar"><i id="tmbar" style="width:100%"></i></div><div class="chips">${[1, 3, 5, 10, 15, 30].map(m => `<button data-m="${m}" aria-pressed="${m === 5}">${m} menit</button>`).join("")}</div><div class="two"><label class="fl" for="mm">Atur sendiri (menit)<input class="in" id="mm" type="number" min="1" max="180" value="5"></label><label class="cekbox" style="align-self:end"><input type="checkbox" id="bunyi" checked> Bunyi saat selesai</label></div><div class="two"><button class="tombol" id="go">Mulai</button><button class="tombol garis" id="rs">Ulang</button></div>`, timer],
+  angka: () => [`<div class="two"><label class="fl" for="dari">Dari nomor<input class="in" id="dari" type="number" value="1"></label><label class="fl" for="sampai">Sampai nomor<input class="in" id="sampai" type="number" value="32"></label></div><div class="big" id="hasilAngka" aria-live="polite">?</div><button class="tombol" id="acak">Acak nomor</button><p class="contoh" id="sudah"></p>`, angka],
+  stopwatch: () => [`<div class="big" id="sw" aria-live="off">00:00.0</div><div class="two"><button class="tombol" id="go">Mulai</button><button class="tombol garis" id="lap">Putaran</button></div><button class="tombol garis" id="rs">Ulang</button><ol class="lap" id="laps"></ol>`, stopwatch],
+  suara: () => [`<div class="meter"><div class="wajah" id="wajah" aria-live="polite">🙂</div><div class="bar tinggi"><i id="lvl" style="width:0"></i><span id="garis" style="left:70%"></span></div><p class="sts" id="sts">Nyalakan mikrofon untuk mulai mengukur.</p></div><label class="fl" for="batas">Batas ramai: <span id="bv">70</span><input id="batas" type="range" min="20" max="95" value="70"></label><button class="tombol" id="mic">Nyalakan mikrofon</button><p class="contoh">Suara tidak direkam dan tidak dikirim ke mana pun, hanya diukur di perangkat ini.</p>`, suara],
+  lampu: () => [`<div class="lampu" role="group" aria-label="Lampu kerja">${[["merah", "Diam, dengarkan"], ["kuning", "Berbisik pelan"], ["hijau", "Boleh berdiskusi"]].map(([w, t]) => `<button data-l="${w}" aria-pressed="false" aria-label="${t}"><i class="${w}"></i></button>`).join("")}</div><div class="papan-teks" id="lt" aria-live="polite">Pilih lampu</div>`, lampu],
+  instruksi: () => [`<div class="chips">${["Kerjakan mandiri", "Diskusi kelompok", "Baca dengan tenang", "Kumpulkan tugas", "Siapkan alat tulis", "Istirahat"].map(t => `<button data-t="${t}">${t}</button>`).join("")}</div><label class="fl" for="it">Tulis instruksi<textarea class="in" id="it" rows="3">${esc(ambil("instruksi", "Kerjakan halaman 24 nomor 1–5"))}</textarea></label><div class="papan-teks" id="itv"></div>`, instruksi],
+  jam: () => [`<div class="big" id="jm">--:--</div><p class="papan-sub" id="tg"></p>`, jam],
+  bel: () => [`<div class="grid-b">${[["bel", "Bel", "🔔"], ["benar", "Benar", "✅"], ["salah", "Salah", "❌"], ["tepuk", "Tepuk tangan", "👏"], ["drum", "Drum", "🥁"], ["selesai", "Waktu habis", "⏰"]].map(([k, t, e]) => `<button class="tombol garis besar" data-b="${k}"><span aria-hidden="true">${e}</span>${t}</button>`).join("")}</div><p class="contoh">Pastikan volume perangkat atau speaker kelas menyala.</p>`, root => root.querySelectorAll("[data-b]").forEach(b => b.addEventListener("click", () => BUNYI[b.dataset.b]()))],
+  hitung: () => { const d = ambil("acara", { n: "Sumatif Akhir Semester", t: "" }); return [`<div class="two"><label class="fl" for="an">Nama acara<input class="in" id="an" value="${esc(d.n)}"></label><label class="fl" for="at">Tanggal &amp; jam<input class="in" id="at" type="datetime-local" value="${esc(d.t)}"></label></div><p class="papan-sub" id="anv"></p><div class="cd" id="cd"></div>`, hitung]; },
+  antre: () => [`${taNama()}<button class="tombol" id="urut">Acak urutan</button><ol class="urut" id="ur"></ol><button class="tombol garis" id="lanjut" hidden>Giliran berikutnya</button>`, antre],
+  denah: () => [`${taNama()}<div class="two"><label class="fl" for="kol">Jumlah kolom meja<input class="in" id="kol" type="number" min="2" max="8" value="4"></label><button class="tombol" id="dn" style="align-self:end">Acak tempat duduk</button></div><div class="papan-sub">Depan kelas · meja guru</div><div class="denah" id="dh"></div>`, denah],
+  dadu: () => [`<div class="chips">${[1, 2, 3].map(n => `<button data-n="${n}" aria-pressed="${n === 1}">${n} dadu</button>`).join("")}</div><div class="dadu" id="dd" aria-live="polite"><span>⚀</span></div><p class="papan-sub" id="dj"></p><button class="tombol" id="kocok">Lempar dadu</button>`, dadu],
+  koin: () => [`<div class="koin" id="kn" aria-live="polite">?</div><p class="papan-sub" id="kh">Angka 0 · Gambar 0</p><button class="tombol" id="lempar">Lempar koin</button>`, koin],
+  hadir: () => [`${taNama()}<div id="hl" class="hadir"></div><div class="out" id="hr"></div><button class="tombol" id="hs">Salin rekap</button>`, hadir],
+  skor: () => [`<div id="sk" class="skor"></div><div class="two"><button class="tombol garis" id="tb">Tambah kelompok</button><button class="tombol garis" id="nol">Nolkan skor</button></div>`, skor],
+  rapor: () => [`<p class="contoh">Isi bobot dan nilai tiap komponen. Bobot boleh diubah sesuai kebijakan sekolah.</p><div id="kp" class="komp"></div><label class="fl" for="kktp">KKTP<input class="in" id="kktp" type="number" value="75" min="0" max="100"></label><div class="out" id="rh"></div>`, rapor],
+  olah: () => [`<label class="fl" for="nv">Nama dan nilai, satu siswa per baris<textarea class="in" id="nv" rows="7">${esc(ambil("nilai", "Aisyah, 88\nBima, 72\nCitra, 95\nDimas, 64\nEka, 80\nFarhan, 77\nGita, 69\nHana, 90"))}</textarea></label><label class="fl" for="kktp">KKTP<input class="in" id="kktp" type="number" value="75"></label><div class="out" id="oh"></div><button class="tombol" id="os">Salin hasil</button>`, olah],
+  polling: () => [`<label class="fl" for="po">Pilihan, satu per baris<textarea class="in" id="po" rows="4">${esc(ambil("polling", "A\nB\nC\nD"))}</textarea></label><div id="pv" class="poll"></div><button class="tombol garis" id="pr">Mulai ulang</button>`, polling],
+  kartu: () => [`<label class="fl" for="kq">Soal | jawaban, satu per baris<textarea class="in" id="kq" rows="4">${esc(ambil("kartu", "7 × 8 | 56\nPlanet terbesar di tata surya | Jupiter\nSinonim kata cerdas | pandai\nRumus luas persegi | sisi × sisi"))}</textarea></label><button class="kartu-balik" id="kb" aria-live="polite"></button><div class="two"><button class="tombol garis" id="kp">Sebelumnya</button><button class="tombol" id="kn2">Berikutnya</button></div><button class="tombol garis" id="ka">Acak urutan</button>`, kartu],
+  huruf: () => [`<label class="fl" for="kw">Daftar kata, satu per baris<textarea class="in" id="kw" rows="4">${esc(ambil("kata", "fotosintesis\ndemokrasi\nekosistem\npecahan\ngotong royong"))}</textarea></label><div class="big kecil" id="ka2" aria-live="polite">?</div><p class="papan-sub" id="kj"></p><div class="two"><button class="tombol garis" id="lihat">Lihat jawaban</button><button class="tombol" id="next">Kata berikutnya</button></div>`, huruf],
+  hitungcepat: () => [`<div class="chips" id="op">${["+", "−", "×", "÷"].map((o, i) => `<button data-o="${o}" aria-pressed="${i < 2}">${o}</button>`).join("")}</div><div class="chips" id="lv">${[["1", "Satuan"], ["2", "Puluhan"], ["3", "Ratusan"]].map(([v, t], i) => `<button data-v="${v}" aria-pressed="${i === 0}">${t}</button>`).join("")}</div><div class="big kecil" id="sq" aria-live="polite">?</div><p class="papan-sub" id="sj"></p><div class="two"><button class="tombol garis" id="lihat">Lihat jawaban</button><button class="tombol" id="next">Soal berikutnya</button></div>`, hitungcepat],
+  papan: () => [`<div class="chips" id="wr">${["#14325E", "#D93025", "#2F66D0", "#1E8E3E", "#F5B400"].map((c, i) => `<button data-c="${c}" aria-pressed="${i === 0}" aria-label="Warna ${c}"><i style="background:${c}"></i></button>`).join("")}<button data-c="hapus" aria-pressed="false">Penghapus</button></div><canvas class="kanvas" id="cv"></canvas><div class="two"><label class="fl" for="tb2">Tebal garis<input id="tb2" type="range" min="2" max="24" value="5"></label><button class="tombol garis" id="bersih">Hapus semua</button></div>`, papan],
+};
+
 function roda(root) {
-  const c = root.querySelector("#wh"), ctx = c.getContext("2d"), ta = root.querySelector("#nm"); let rot = 0;
+  const c = root.querySelector("#wh"), ctx = c.getContext("2d"), ta = root.querySelector("#nm"); let rot = 0, putar = false;
   const draw = () => {
     const n = daftar(ta.value), k = n.length || 1, r = 270; ctx.clearRect(0, 0, 560, 560);
     n.forEach((s, i) => {
@@ -713,27 +897,35 @@ function roda(root) {
   };
   draw(); ta.addEventListener("input", draw);
   root.querySelector("#spin").addEventListener("click", () => {
-    const n = daftar(ta.value); if (n.length < 2) return toast("Isi minimal 2 nama");
-    const i = Math.floor(Math.random() * n.length), seg = 360 / n.length;
-    rot = rot - (rot % 360) + 360 * 5 + (360 - (i * seg + seg / 2));
-    c.style.transform = `rotate(${rot}deg)`;
-    root.querySelector("#who").textContent = "Memutar…";
-    setTimeout(() => { root.querySelector("#who").innerHTML = `Terpilih<strong>${esc(n[i])}</strong>`; }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 4000);
+    const n = daftar(ta.value); if (n.length < 2) return toast("Isi minimal 2 nama"); if (putar) return;
+    const i = Math.floor(Math.random() * n.length), seg = 360 / n.length, cepat = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    rot = rot - (rot % 360) + 360 * 5 + (360 - (i * seg + seg / 2)); putar = true;
+    c.style.transform = `rotate(${rot}deg)`; root.querySelector("#who").textContent = "Memutar…";
+    setTimeout(() => {
+      putar = false; root.querySelector("#who").innerHTML = `Terpilih<strong>${esc(n[i])}</strong>`; BUNYI.benar();
+      if (root.querySelector("#buang").checked) { n.splice(i, 1); ta.value = n.join("\n"); c.style.transition = "none"; rot = 0; c.style.transform = "rotate(0deg)"; draw(); c.offsetWidth; c.style.transition = ""; }
+    }, cepat ? 0 : 4000);
   });
 }
 function grup(root) {
   root.querySelector("#bagi").addEventListener("click", () => {
-    const n = daftar(root.querySelector("#nm").value).sort(() => Math.random() - .5), k = Math.max(2, +root.querySelector("#jml").value || 2);
+    const n = acak(daftar(root.querySelector("#nm").value)), k = Math.max(2, +root.querySelector("#jml").value || 2);
     const g = Array.from({ length: k }, () => []); n.forEach((s, i) => g[i % k].push(s));
     root.querySelector("#hasil").innerHTML = g.map((x, i) => `<div><b>Kelompok ${i + 1}</b> · ${x.map(esc).join(", ") || "-"}</div>`).join("");
   });
 }
 function timer(root) {
-  let awal = 300, sisa = 300, jalan = false; const tm = root.querySelector("#tm"), go = root.querySelector("#go");
-  const show = () => tm.textContent = `${String(Math.floor(sisa / 60)).padStart(2, "0")}:${String(sisa % 60).padStart(2, "0")}`;
-  const stop = () => { clearInterval(timerT); jalan = false; go.textContent = "Mulai"; };
-  root.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => { stop(); root.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b)); awal = sisa = b.dataset.m * 60; show(); }));
-  go.addEventListener("click", () => { if (jalan) return stop(); jalan = true; go.textContent = "Jeda"; timerT = setInterval(() => { sisa--; show(); if (sisa <= 0) { stop(); tm.textContent = "Selesai!"; sisa = awal; } }, 1000); });
+  let awal = 300, sisa = 300, jalan = false, t; const tm = root.querySelector("#tm"), go = root.querySelector("#go"), bar = root.querySelector("#tmbar");
+  const show = () => { tm.textContent = `${dua(Math.floor(sisa / 60))}:${dua(sisa % 60)}`; bar.style.width = `${sisa / awal * 100}%`; tm.classList.toggle("mepet", jalan && sisa <= 10); };
+  const stop = () => { clearInterval(t); jalan = false; go.textContent = "Mulai"; };
+  const atur = m => { stop(); awal = sisa = Math.max(1, Math.min(180, m)) * 60; show(); };
+  nanti(stop);
+  root.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => { root.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b)); root.querySelector("#mm").value = b.dataset.m; atur(+b.dataset.m); }));
+  root.querySelector("#mm").addEventListener("change", e => { root.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === e.target.value)); atur(+e.target.value || 1); });
+  go.addEventListener("click", () => {
+    if (jalan) return stop(); jalan = true; go.textContent = "Jeda";
+    t = setInterval(() => { sisa--; show(); if (sisa <= 0) { stop(); tm.textContent = "Selesai!"; if (root.querySelector("#bunyi").checked) BUNYI.selesai(); sisa = awal; bar.style.width = "0"; } }, 1000);
+  });
   root.querySelector("#rs").addEventListener("click", () => { stop(); sisa = awal; show(); });
 }
 function angka(root) {
@@ -747,6 +939,233 @@ function angka(root) {
     root.querySelector("#hasilAngka").textContent = n;
     root.querySelector("#sudah").textContent = `Sudah keluar: ${sudah.join(", ")}`;
   });
+}
+function stopwatch(root) {
+  let mulai = 0, lalu = 0, jalan = false, raf; const sw = root.querySelector("#sw"), go = root.querySelector("#go");
+  const waktu = () => lalu + (jalan ? performance.now() - mulai : 0);
+  const fmt = ms => `${dua(Math.floor(ms / 60000))}:${dua(Math.floor(ms / 1000) % 60)}.${Math.floor(ms / 100) % 10}`;
+  const loop = () => { sw.textContent = fmt(waktu()); raf = requestAnimationFrame(loop); };
+  nanti(() => cancelAnimationFrame(raf));
+  go.addEventListener("click", () => {
+    if (jalan) { lalu = waktu(); jalan = false; cancelAnimationFrame(raf); go.textContent = "Lanjut"; sw.textContent = fmt(lalu); }
+    else { mulai = performance.now(); jalan = true; go.textContent = "Jeda"; loop(); }
+  });
+  root.querySelector("#lap").addEventListener("click", () => { if (!waktu()) return; const li = document.createElement("li"); li.textContent = fmt(waktu()); root.querySelector("#laps").prepend(li); });
+  root.querySelector("#rs").addEventListener("click", () => { jalan = false; lalu = 0; cancelAnimationFrame(raf); go.textContent = "Mulai"; sw.textContent = fmt(0); root.querySelector("#laps").innerHTML = ""; });
+}
+function suara(root) {
+  let stream, ctx, raf; const lvl = root.querySelector("#lvl"), sts = root.querySelector("#sts"), wajah = root.querySelector("#wajah"), batas = root.querySelector("#batas");
+  const matikan = () => { cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); stream = ctx = null; };
+  nanti(matikan);
+  batas.addEventListener("input", () => { root.querySelector("#bv").textContent = batas.value; root.querySelector("#garis").style.left = batas.value + "%"; });
+  root.querySelector("#mic").addEventListener("click", async e => {
+    if (stream) { matikan(); e.target.textContent = "Nyalakan mikrofon"; sts.textContent = "Mikrofon dimatikan."; lvl.style.width = 0; return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(an);
+      const d = new Float32Array(an.fftSize); let hal = 0; e.target.textContent = "Matikan mikrofon";
+      const loop = () => {
+        an.getFloatTimeDomainData(d); let s = 0; for (const x of d) s += x * x;
+        const db = 20 * Math.log10(Math.sqrt(s / d.length) || 1e-6), v = Math.max(0, Math.min(100, (db + 60) * 1.8));
+        hal = hal * .85 + v * .15; lvl.style.width = hal + "%";
+        const ramai = hal > +batas.value, sedang = hal > batas.value * .7;
+        lvl.style.background = ramai ? "#E5484D" : sedang ? "#F5B400" : "#30A46C";
+        wajah.textContent = ramai ? "😣" : sedang ? "😐" : "🙂"; sts.textContent = ramai ? "Terlalu ramai! Kecilkan suara." : sedang ? "Mulai ramai…" : "Tenang, bagus!";
+        raf = requestAnimationFrame(loop);
+      };
+      loop();
+    } catch { stream = null; sts.textContent = "Mikrofon tidak bisa dibuka. Izinkan akses mikrofon di browser lalu coba lagi."; }
+  });
+}
+function lampu(root) {
+  const teks = { merah: "Diam, dengarkan", kuning: "Berbisik pelan", hijau: "Boleh berdiskusi" };
+  root.querySelectorAll("[data-l]").forEach(b => b.addEventListener("click", () => {
+    root.querySelectorAll("[data-l]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const lt = root.querySelector("#lt"); lt.textContent = teks[b.dataset.l]; lt.dataset.w = b.dataset.l;
+  }));
+}
+function instruksi(root) {
+  const it = root.querySelector("#it"), v = root.querySelector("#itv");
+  const upd = () => { v.textContent = it.value || "…"; simpan("instruksi", it.value); };
+  upd(); it.addEventListener("input", upd);
+  root.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { it.value = b.dataset.t; upd(); }));
+}
+function jam(root) {
+  const upd = () => { const d = new Date(); root.querySelector("#jm").textContent = `${dua(d.getHours())}:${dua(d.getMinutes())}:${dua(d.getSeconds())}`; root.querySelector("#tg").textContent = d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); };
+  upd(); const t = setInterval(upd, 1000); nanti(() => clearInterval(t));
+}
+function hitung(root) {
+  const an = root.querySelector("#an"), at = root.querySelector("#at"), cd = root.querySelector("#cd");
+  if (!at.value) { const d = new Date(Date.now() + 14 * 864e5); d.setHours(7, 30, 0, 0); at.value = `${d.getFullYear()}-${dua(d.getMonth() + 1)}-${dua(d.getDate())}T07:30`; }
+  const upd = () => {
+    simpan("acara", { n: an.value, t: at.value }); root.querySelector("#anv").textContent = an.value;
+    const ms = new Date(at.value) - Date.now();
+    if (isNaN(ms)) { cd.innerHTML = ""; return; }
+    if (ms <= 0) { cd.innerHTML = `<div><b>Sudah tiba!</b></div>`; return; }
+    const s = Math.floor(ms / 1000); cd.innerHTML = [[Math.floor(s / 86400), "hari"], [Math.floor(s / 3600) % 24, "jam"], [Math.floor(s / 60) % 60, "menit"], [s % 60, "detik"]].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  };
+  upd(); an.addEventListener("input", upd); at.addEventListener("input", upd);
+  const t = setInterval(upd, 1000); nanti(() => clearInterval(t));
+}
+function antre(root) {
+  let urut = [], ke = -1; const ol = root.querySelector("#ur"), lanjut = root.querySelector("#lanjut");
+  const tampil = () => { ol.innerHTML = urut.map((n, i) => `<li class="${i === ke ? "kini" : i < ke ? "lewat" : ""}">${esc(n)}</li>`).join(""); ol.querySelector(".kini")?.scrollIntoView({ block: "nearest" }); };
+  root.querySelector("#urut").addEventListener("click", () => { urut = acak(daftar(root.querySelector("#nm").value)); if (!urut.length) return toast("Isi nama dulu"); ke = 0; lanjut.hidden = false; tampil(); });
+  lanjut.addEventListener("click", () => { if (ke < urut.length - 1) { ke++; tampil(); BUNYI.tik(); } else toast("Semua sudah mendapat giliran"); });
+}
+function denah(root) {
+  root.querySelector("#dn").addEventListener("click", () => {
+    const n = acak(daftar(root.querySelector("#nm").value)), k = Math.max(2, Math.min(8, +root.querySelector("#kol").value || 4)), dh = root.querySelector("#dh");
+    if (!n.length) return toast("Isi nama dulu");
+    dh.style.gridTemplateColumns = `repeat(${k},minmax(0,1fr))`; dh.innerHTML = n.map(s => `<span>${esc(s)}</span>`).join("");
+  });
+}
+function dadu(root) {
+  let jml = 1; const muka = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"], dd = root.querySelector("#dd");
+  root.querySelectorAll("[data-n]").forEach(b => b.addEventListener("click", () => { root.querySelectorAll("[data-n]").forEach(x => x.setAttribute("aria-pressed", x === b)); jml = +b.dataset.n; dd.innerHTML = "<span>⚀</span>".repeat(jml); root.querySelector("#dj").textContent = ""; }));
+  root.querySelector("#kocok").addEventListener("click", () => {
+    let i = 0; const t = setInterval(() => {
+      const h = Array.from({ length: jml }, () => Math.floor(Math.random() * 6)); dd.innerHTML = h.map(x => `<span>${muka[x]}</span>`).join(""); BUNYI.tik();
+      if (++i > 9) { clearInterval(t); root.querySelector("#dj").textContent = jml > 1 ? `Jumlah ${h.reduce((a, x) => a + x + 1, 0)}` : `Angka ${h[0] + 1}`; }
+    }, 70); nanti(() => clearInterval(t));
+  });
+}
+function koin(root) {
+  const h = { Angka: 0, Gambar: 0 }, kn = root.querySelector("#kn");
+  root.querySelector("#lempar").addEventListener("click", () => {
+    kn.classList.remove("putar"); kn.offsetWidth; kn.classList.add("putar"); kn.textContent = "…";
+    setTimeout(() => { const s = Math.random() < .5 ? "Angka" : "Gambar"; h[s]++; kn.textContent = s; root.querySelector("#kh").textContent = `Angka ${h.Angka} · Gambar ${h.Gambar}`; }, 600);
+  });
+}
+function hadir(root) {
+  const st = {}, hl = root.querySelector("#hl"), ta = root.querySelector("#nm"), L = { H: "Hadir", S: "Sakit", I: "Izin", A: "Alpa" };
+  const rekap = () => {
+    const n = daftar(ta.value), c = { H: 0, S: 0, I: 0, A: 0 }; n.forEach(x => c[st[x] || "H"]++);
+    const absen = n.filter(x => (st[x] || "H") !== "H").map(x => `${x} (${L[st[x]]})`);
+    return { c, absen, teks: `Rekap kehadiran ${new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}\nHadir ${c.H} · Sakit ${c.S} · Izin ${c.I} · Alpa ${c.A}\n${absen.length ? "Tidak hadir: " + absen.join(", ") : "Semua hadir"}` };
+  };
+  const tampil = () => {
+    hl.innerHTML = daftar(ta.value).map((x, i) => `<div><span>${i + 1}. ${esc(x)}</span><span class="hsia">${"HSIA".split("").map(k => `<button data-i="${i}" data-k="${k}" aria-pressed="${(st[x] || "H") === k}" aria-label="${esc(x)} ${L[k]}">${k}</button>`).join("")}</span></div>`).join("");
+    const r = rekap(); root.querySelector("#hr").innerHTML = `<b>Hadir ${r.c.H} · Sakit ${r.c.S} · Izin ${r.c.I} · Alpa ${r.c.A}</b><span>${r.absen.length ? "Tidak hadir: " + esc(r.absen.join(", ")) : "Semua hadir"}</span>`;
+  };
+  hl.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; st[daftar(ta.value)[b.dataset.i]] = b.dataset.k; tampil(); });
+  ta.addEventListener("input", tampil); tampil();
+  root.querySelector("#hs").addEventListener("click", () => salin(rekap().teks));
+}
+function skor(root) {
+  let d = ambil("skor", [1, 2, 3, 4].map(i => ({ n: `Kelompok ${i}`, s: 0 })));
+  const sk = root.querySelector("#sk");
+  const tampil = () => {
+    simpan("skor", d); const maks = Math.max(...d.map(x => x.s), 1);
+    sk.innerHTML = d.map((x, i) => `<div class="${x.s === maks && x.s > 0 ? "juara" : ""}"><input class="in" data-n="${i}" value="${esc(x.n)}" aria-label="Nama kelompok"><button class="ikb" data-d="${i}" data-v="-1" aria-label="Kurangi">−</button><b>${x.s}</b><button class="ikb" data-d="${i}" data-v="1" aria-label="Tambah 1">+1</button><button class="ikb" data-d="${i}" data-v="5" aria-label="Tambah 5">+5</button><button class="ikb x" data-h="${i}" aria-label="Hapus kelompok">✕</button></div>`).join("");
+  };
+  sk.addEventListener("click", e => {
+    const b = e.target.closest("[data-d]"); if (b) { d[b.dataset.d].s += +b.dataset.v; if (+b.dataset.v > 0) BUNYI.tik(); tampil(); }
+    const h = e.target.closest("[data-h]"); if (h && d.length > 1) { d.splice(h.dataset.h, 1); tampil(); }
+  });
+  sk.addEventListener("change", e => { if (e.target.dataset.n) { d[e.target.dataset.n].n = e.target.value; simpan("skor", d); } });
+  root.querySelector("#tb").addEventListener("click", () => { d.push({ n: `Kelompok ${d.length + 1}`, s: 0 }); tampil(); });
+  root.querySelector("#nol").addEventListener("click", () => { d.forEach(x => x.s = 0); tampil(); });
+  tampil();
+}
+function predikat(n, kktp) {
+  if (n < kktp) return "D";
+  const r = (100 - kktp) / 3;
+  return n >= 100 - r ? "A" : n >= 100 - 2 * r ? "B" : "C";
+}
+function rapor(root) {
+  let k = ambil("komp", [{ n: "Formatif / tugas", b: 30, v: 85 }, { n: "Sumatif lingkup materi", b: 30, v: 80 }, { n: "Sumatif tengah semester", b: 20, v: 78 }, { n: "Sumatif akhir semester", b: 20, v: 82 }]);
+  const kp = root.querySelector("#kp");
+  const tampil = () => { kp.innerHTML = k.map((x, i) => `<div><input class="in" data-i="${i}" data-f="n" value="${esc(x.n)}" aria-label="Komponen"><label>Bobot %<input class="in" data-i="${i}" data-f="b" type="number" value="${x.b}"></label><label>Nilai<input class="in" data-i="${i}" data-f="v" type="number" value="${x.v}"></label></div>`).join("") + `<button class="tombol garis" id="tk" type="button">+ Tambah komponen</button>`; hitungR(); };
+  const hitungR = () => {
+    simpan("komp", k); const tb = k.reduce((a, x) => a + (+x.b || 0), 0), kktp = +root.querySelector("#kktp").value || 0;
+    const na = tb ? k.reduce((a, x) => a + (+x.b || 0) * (+x.v || 0), 0) / tb : 0, p = predikat(na, kktp);
+    root.querySelector("#rh").innerHTML = `<b style="font-size:28px">${na.toFixed(1).replace(".", ",")}</b><span>Predikat <b>${p}</b> · ${na >= kktp ? "Tuntas" : "Belum tuntas, perlu remedial"}</span>${tb !== 100 ? `<span class="contoh">Total bobot ${tb}%. Nilai tetap dihitung proporsional.</span>` : ""}`;
+  };
+  kp.addEventListener("input", e => { const t = e.target; if (t.dataset.f) { k[t.dataset.i][t.dataset.f] = t.dataset.f === "n" ? t.value : +t.value; hitungR(); } });
+  kp.addEventListener("click", e => { if (e.target.id === "tk") { k.push({ n: "Komponen baru", b: 10, v: 0 }); tampil(); } });
+  root.querySelector("#kktp").addEventListener("input", hitungR); tampil();
+}
+function olah(root) {
+  let teks = "";
+  const upd = () => {
+    const nv = root.querySelector("#nv").value; simpan("nilai", nv); const kktp = +root.querySelector("#kktp").value || 0;
+    const d = nv.split("\n").map(l => { const m = l.match(/^(.*?)[,;\t ]+(\d+(?:[.,]\d+)?)\s*$/) || l.match(/^()(\d+(?:[.,]\d+)?)$/); return m ? { n: m[1].trim() || "-", v: +m[2].replace(",", ".") } : null; }).filter(Boolean);
+    const oh = root.querySelector("#oh"); if (!d.length) { oh.textContent = "Belum ada nilai."; teks = ""; return; }
+    const v = d.map(x => x.v).sort((a, b) => a - b), rata = v.reduce((a, b) => a + b, 0) / v.length, med = v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+    const hi = d.reduce((a, b) => b.v > a.v ? b : a), lo = d.reduce((a, b) => b.v < a.v ? b : a), rem = d.filter(x => x.v < kktp), f = x => x.toFixed(1).replace(".", ",");
+    teks = `Analisis nilai (${d.length} siswa, KKTP ${kktp})\nRata-rata ${f(rata)} · Median ${f(med)}\nTertinggi ${hi.v} (${hi.n}) · Terendah ${lo.v} (${lo.n})\nTuntas ${d.length - rem.length} siswa (${Math.round((d.length - rem.length) / d.length * 100)}%)\nRemedial: ${rem.length ? rem.map(x => `${x.n} (${x.v})`).join(", ") : "tidak ada"}`;
+    oh.innerHTML = `<div class="statg"><div><b>${f(rata)}</b><span>Rata-rata</span></div><div><b>${Math.round((d.length - rem.length) / d.length * 100)}%</b><span>Tuntas</span></div><div><b>${hi.v}</b><span>Tertinggi</span></div><div><b>${lo.v}</b><span>Terendah</span></div></div><span>Median ${f(med)} · ${d.length} siswa</span><span><b>Remedial:</b> ${rem.length ? esc(rem.map(x => `${x.n} (${x.v})`).join(", ")) : "tidak ada"}</span>`;
+  };
+  root.querySelector("#nv").addEventListener("input", upd); root.querySelector("#kktp").addEventListener("input", upd); upd();
+  root.querySelector("#os").addEventListener("click", () => teks && salin(teks));
+}
+function polling(root) {
+  let c = {}; const po = root.querySelector("#po"), pv = root.querySelector("#pv");
+  const tampil = () => {
+    simpan("polling", po.value); const o = daftar(po.value), tot = o.reduce((a, x) => a + (c[x] || 0), 0);
+    pv.innerHTML = o.map((x, i) => `<button data-o="${i}"><span class="pl" style="width:${tot ? (c[x] || 0) / tot * 100 : 0}%"></span><b>${esc(x)}</b><span>${c[x] || 0} · ${tot ? Math.round((c[x] || 0) / tot * 100) : 0}%</span></button>`).join("") + `<p class="contoh">Ketuk pilihan setiap kali ada siswa memilih. Total ${tot} suara.</p>`;
+  };
+  pv.addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; const x = daftar(po.value)[b.dataset.o]; c[x] = (c[x] || 0) + 1; BUNYI.tik(); tampil(); });
+  po.addEventListener("input", tampil); root.querySelector("#pr").addEventListener("click", () => { c = {}; tampil(); }); tampil();
+}
+function kartu(root) {
+  let d = [], i = 0, balik = false; const kq = root.querySelector("#kq"), kb = root.querySelector("#kb");
+  const baca = () => { simpan("kartu", kq.value); d = kq.value.split("\n").map(l => l.split("|").map(s => s.trim())).filter(x => x[0]); i = Math.min(i, Math.max(0, d.length - 1)); };
+  const tampil = () => { if (!d.length) { kb.textContent = "Isi soal dulu"; return; } const [q, a = "-"] = d[i]; kb.classList.toggle("balik", balik); kb.innerHTML = `<small>${balik ? "Jawaban" : `Soal ${i + 1} dari ${d.length}`}</small><span>${esc(balik ? a : q)}</span><small>${balik ? "" : "Ketuk untuk melihat jawaban"}</small>`; };
+  kb.addEventListener("click", () => { balik = !balik; tampil(); });
+  root.querySelector("#kn2").addEventListener("click", () => { i = (i + 1) % (d.length || 1); balik = false; tampil(); });
+  root.querySelector("#kp").addEventListener("click", () => { i = (i - 1 + (d.length || 1)) % (d.length || 1); balik = false; tampil(); });
+  root.querySelector("#ka").addEventListener("click", () => { d = acak(d); i = 0; balik = false; tampil(); });
+  kq.addEventListener("input", () => { baca(); tampil(); }); baca(); tampil();
+}
+function huruf(root) {
+  let kata = "", sisa = []; const kw = root.querySelector("#kw");
+  const kacau = w => { let s; let n = 0; do { s = w.split(" ").map(x => acak(x.split("")).join("")).join("  "); } while (s.replace(/ +/g, " ") === w && ++n < 10); return s.toUpperCase(); };
+  const next = () => {
+    simpan("kata", kw.value); if (!sisa.length) sisa = acak(daftar(kw.value)); if (!sisa.length) return toast("Isi daftar kata dulu");
+    kata = sisa.pop(); root.querySelector("#ka2").textContent = kacau(kata); root.querySelector("#kj").textContent = `${kata.replace(/ /g, "").length} huruf`;
+  };
+  root.querySelector("#next").addEventListener("click", next);
+  root.querySelector("#lihat").addEventListener("click", () => { if (kata) { root.querySelector("#kj").textContent = kata.toUpperCase(); BUNYI.benar(); } });
+  kw.addEventListener("input", () => sisa = []); next();
+}
+function hitungcepat(root) {
+  let jwb = null;
+  const pilih = (sel, multi) => root.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    if (multi) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); if (!root.querySelector(`${sel}[aria-pressed="true"]`)) b.setAttribute("aria-pressed", "true"); }
+    else root.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", x === b));
+    soal();
+  }));
+  const r = n => Math.floor(Math.random() * n);
+  const soal = () => {
+    const ops = [...root.querySelectorAll('[data-o][aria-pressed="true"]')].map(b => b.dataset.o), lv = +root.querySelector('[data-v][aria-pressed="true"]').dataset.v;
+    const maks = [0, 10, 100, 1000][lv], o = ops[r(ops.length)]; let a = r(maks) + 1, b = r(maks) + 1, q;
+    if (o === "+") { q = `${a} + ${b}`; jwb = a + b; }
+    if (o === "−") { if (b > a) [a, b] = [b, a]; q = `${a} − ${b}`; jwb = a - b; }
+    if (o === "×") { b = r(lv === 1 ? 10 : lv === 2 ? 12 : 20) + 1; q = `${a} × ${b}`; jwb = a * b; }
+    if (o === "÷") { b = r(lv === 1 ? 9 : 12) + 2; const h = r(lv === 1 ? 10 : maks / 10) + 1; q = `${b * h} ÷ ${b}`; jwb = h; }
+    root.querySelector("#sq").textContent = q + " = ?"; root.querySelector("#sj").textContent = "";
+  };
+  pilih("[data-o]", true); pilih("[data-v]", false);
+  root.querySelector("#next").addEventListener("click", soal);
+  root.querySelector("#lihat").addEventListener("click", () => { root.querySelector("#sj").textContent = `Jawaban: ${jwb}`; BUNYI.benar(); });
+  soal();
+}
+function papan(root) {
+  const cv = root.querySelector("#cv"), cx = cv.getContext("2d"); let warna = "#14325E", gambar = false, px, py, img;
+  const ukur = () => { const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1; if (!r.width) return; img = cv.width ? cx.getImageData(0, 0, cv.width, cv.height) : null; cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = "#fff"; cx.fillRect(0, 0, r.width, r.height); if (img) cx.putImageData(img, 0, 0); };
+  const ro = new ResizeObserver(ukur); ro.observe(cv); nanti(() => ro.disconnect());
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointerdown", e => { gambar = true; cv.setPointerCapture(e.pointerId); [px, py] = pos(e); });
+  cv.addEventListener("pointermove", e => {
+    if (!gambar) return; const [x, y] = pos(e); const t = +root.querySelector("#tb2").value;
+    cx.strokeStyle = warna === "hapus" ? "#fff" : warna; cx.lineWidth = warna === "hapus" ? t * 4 : t; cx.lineCap = cx.lineJoin = "round";
+    cx.beginPath(); cx.moveTo(px, py); cx.lineTo(x, y); cx.stroke(); px = x; py = y;
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => cv.addEventListener(ev, () => gambar = false));
+  root.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { warna = b.dataset.c; root.querySelectorAll("[data-c]").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
+  root.querySelector("#bersih").addEventListener("click", () => { const r = cv.getBoundingClientRect(); cx.fillStyle = "#fff"; cx.fillRect(0, 0, r.width, r.height); });
 }
 
 /* Isi dari panel admin (/admin). Kalau gagal dimuat, isi bawaan DATA yang dipakai. */
