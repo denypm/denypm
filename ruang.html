@@ -351,11 +351,12 @@ textarea.in{min-height:110px;resize:vertical}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-{
+(async () => {
 /* ================= UBAH ISI DI SINI SAJA ================= */
 const APP = "https://gurusiap.pages.dev";          // GuruSiap Umum (situs terpisah)
 const APP_JSIT = "https://gurusiap-terpadu.pages.dev"; // GuruSiap Terpadu untuk JSIT (situs terpisah)
 const DATA = {
+  grupInfo: "", // link undangan grup WhatsApp; kosong = chat WA ke Deny
   whatsapp: "6285895732319", tiktok: "https://www.tiktok.com/@denypm.id", pengguna: "823",
   saldoContoh: 12,
   // Alat AI yang sudah ada di GuruSiap (harga kredit sesuai aplikasi)
@@ -460,7 +461,7 @@ const kartuAlat = a => `<button class="tool" data-tool="${a.id}">${a.free ? "" :
 const akses = a => `<span class="chip ${a === "Gratis" ? "t" : a === "Eksklusif" ? "k" : "b"}">${a}</span>`;
 const liveIsi = i => { const l = DATA.live[i]; return `<div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip h">● LIVE</span>${akses(l.akses)}<span class="contoh">contoh</span></div><h3>${esc(l.judul)}</h3><p class="w">${esc(l.jenis)} · ${l.hari}, ${l.tgl} ${l.bln} · ${esc(l.jam)}</p></div>${ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), "Ikut", "tombol kecil biru")}`; };
 const jadwal = () => `<div class="dates" role="group" aria-label="Tanggal live">${DATA.live.map((l, i) => `<button class="date" data-date="${i}" aria-pressed="${i === 0}"><small>${l.hari}</small><b>${l.tgl}</b><small>${l.bln}</small></button>`).join("")}</div><div class="kartu live mx">${liveIsi(0)}</div>`;
-const kartuKlub = () => `<section class="club"><div class="top"><span class="dtc-t"><img src="img/dtc-putih.svg" alt="Logo DTC"></span><div><small>SOLUSI GURU DIGITAL</small><h3>Digital Teacher Club</h3></div></div>
+const kartuKlub = () => `<section class="club" data-edit="paket"><div class="top"><span class="dtc-t"><img src="img/dtc-putih.svg" alt="Logo DTC"></span><div><small>SOLUSI GURU DIGITAL</small><h3>Digital Teacher Club</h3></div></div>
   <p>Kredit bulanan, live praktik, alat kelas, dan template sistem administrasi untuk guru yang ingin mengajar lebih tenang.</p>
   <ul>${["Kredit masuk otomatis tiap bulan", "Live praktik 2× sebulan", "Template sistem administrasi"].map(x => `<li>${ic("cek", "s")}${x}</li>`).join("")}</ul>
   <div class="two"><button class="tombol biru" data-go="komunitas" data-to="paket">Premium<small>${rp(DATA.paket[0].bulan)}/bln</small></button><button class="tombol kuning" data-go="komunitas" data-to="paket">Eksklusif<small>${rp(DATA.paket[1].bulan)}/bln</small></button></div>
@@ -505,12 +506,12 @@ V.kelas = () => `
 V.komunitas = () => `
   <div class="vh"><h1 class="dtc-h"><img src="img/dtc-biru.svg" alt="">Digital Teacher Club</h1><p>Grup info, live praktik, rekaman, dan paket member.</p></div>
   <section class="kartu mx rows">
-    ${ext(wa("Halo Kak Deny, saya mau gabung grup info GuruSiap (gratis)."), `<span class="ri" style="background:var(--wa)">${ic("chat")}</span><span><b>Grup info gratis</b><small>Jadwal live, alat baru, dan pengumuman</small></span>${ic("luar")}`, "row")}
+    ${ext(DATA.grupInfo || wa("Halo Kak Deny, saya mau gabung grup info GuruSiap (gratis)."), `<span class="ri" style="background:var(--wa)">${ic("chat")}</span><span><b>Grup info gratis</b><small>Jadwal live, alat baru, dan pengumuman</small></span>${ic("luar")}`, "row")}
     <button class="row" data-scroll="paket"><span class="ri" style="background:var(--kuning)">${ic("bintang")}</span><span><b>Paket member</b><small>Benefit dan perbandingan</small></span>${ic("kanan")}</button>
   </section>
-  <section class="sec" id="live-k">${sh("Live praktik 2× sebulan", "", "AI untuk mengajar · otomasi administrasi")}${jadwal()}</section>
-  <section class="sec">${sh("Rekaman live", "", "Khusus member")}<div class="kartu mx rows">${DATA.rekaman.map(r => `<button class="row" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu);color:#5B47D6">${ic("play")}</span><span><b>${esc(r.judul)}</b><small>${esc(r.durasi)} · contoh</small></span>${ic("kunci")}</button>`).join("")}</div></section>
-  <section class="sec" id="paket">${sh("Pilih paket member", "", "Usulan harga, bisa diubah dari panel admin")}
+  <section class="sec" id="live-k" data-edit="live">${sh("Live praktik 2× sebulan", "", "AI untuk mengajar · otomasi administrasi")}${jadwal()}</section>
+  <section class="sec" data-edit="rekaman">${sh("Rekaman live", "", "Khusus member")}<div class="kartu mx rows">${DATA.rekaman.map(r => `<button class="row" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu);color:#5B47D6">${ic("play")}</span><span><b>${esc(r.judul)}</b><small>${esc(r.durasi)} · contoh</small></span>${ic("kunci")}</button>`).join("")}</div></section>
+  <section class="sec" id="paket" data-edit="paket">${sh("Pilih paket member", "", "Pilih paket yang paling pas")}
     <div class="seg" role="group" aria-label="Periode"><button data-per="bulan" aria-pressed="${periode === "bulan"}">Bulanan</button><button data-per="tahun" aria-pressed="${periode === "tahun"}">Tahunan · hemat 2 bln</button></div>
     <div class="plans">${DATA.paket.map(p => `<section class="kartu plan mx${p.id === "eksklusif" ? " ex" : ""}"><div class="ph"><b>${esc(p.nama)}</b>${p.id === "eksklusif" ? `<span class="chip k">${ic("bintang", "s")}Paling lengkap</span>` : `<span class="chip b">Populer</span>`}</div>
       <div class="price"><strong>${rp(p[periode])}</strong><span>/${periode}</span></div><p class="for">${esc(p.untuk)}</p>
@@ -743,8 +744,21 @@ function angka(root) {
   });
 }
 
+/* Isi dari panel admin (/admin). Kalau gagal dimuat, isi bawaan DATA yang dipakai. */
+try {
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 2500);
+  const r = await fetch("/api/konten", { signal: ctl.signal });
+  const K = r.ok ? await r.json() : {};
+  if (K.umum?.whatsapp) DATA.whatsapp = K.umum.whatsapp;
+  if (K.umum?.pengguna) DATA.pengguna = K.umum.pengguna;
+  if (K.umum?.grupInfo) DATA.grupInfo = K.umum.grupInfo;
+  for (const k of ["paket", "paketKredit", "live", "rekaman"]) if (Array.isArray(K[k]) && K[k].length) DATA[k] = K[k];
+  const baris = DATA.banding.find(b => b[0] === "Kredit bulanan");
+  if (baris) DATA.paket.forEach((p, i) => { if (i < 2) baris[i + 2] = String(p.kredit); });
+} catch {}
 render(location.hash.slice(1) || "beranda");
-}
+})();
 </script>
+<script src="/js/mode-admin.js" defer></script>
 </body>
 </html>

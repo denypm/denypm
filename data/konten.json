@@ -1,0 +1,182 @@
+{
+  "umum": {
+    "whatsapp": "6285895732319",
+    "pengguna": "823",
+    "grupInfo": ""
+  },
+  "profil": {
+    "nama": "Deny",
+    "handle": "@denypm.id",
+    "peran1": "Digital Solutions Architect",
+    "peran2": "Founder GuruSiap",
+    "kalimat": "Saya bantu guru, sekolah & lembaga punya *perangkat ajar, aplikasi, dan sistem kerja* yang berjalan otomatis.",
+    "tombol1": "Buka Ruang GuruSiap",
+    "tombol2": "Digital Teacher Club"
+  },
+  "mitra": [
+    "YPIT Insan Kamil Sidoarjo",
+    "YPDSM Al Mufidah",
+    "JSIT Sidoarjo",
+    "JSIT Jawa Timur",
+    "ABC Kopi",
+    "Kopi Kapal Api",
+    "Khanin Skincare",
+    "Yupi Gummy Indonesia",
+    "Gramedia Edu",
+    "Bellfood"
+  ],
+  "portofolio": [
+    {
+      "nama": "GuruSiap",
+      "label": "823 guru",
+      "ket": "Perangkat ajar AI untuk guru Kurikulum Merdeka",
+      "url": "https://gurusiap.pages.dev"
+    },
+    {
+      "nama": "GuruSiap Terpadu",
+      "label": "JSIT",
+      "ket": "Versi khusus sekolah Islam terpadu",
+      "url": "https://gurusiap-terpadu.pages.dev"
+    },
+    {
+      "nama": "Eduvara",
+      "label": "",
+      "ket": "Website try out online",
+      "url": ""
+    },
+    {
+      "nama": "Penerbit Benang Merah",
+      "label": "",
+      "ket": "Penerbitan buku, @penerbitbenangmerah",
+      "url": "https://www.instagram.com/penerbitbenangmerah/"
+    }
+  ],
+  "layanan": [
+    {
+      "nama": "Workflow Automation",
+      "ket": "Pekerjaan rutin berjalan sendiri, dari input data sampai laporan terkirim"
+    },
+    {
+      "nama": "Web App & SaaS",
+      "ket": "Aplikasi khusus sesuai cara kerja lembaga"
+    },
+    {
+      "nama": "Payment & Membership",
+      "ket": "Bayar online, status lunas dan member aktif otomatis"
+    },
+    {
+      "nama": "Website & Landing Page",
+      "ket": "Profil sekolah dan halaman PPDB yang nyaman di HP"
+    },
+    {
+      "nama": "Dashboard & Reporting",
+      "ket": "Angka penting dalam satu layar untuk pimpinan"
+    },
+    {
+      "nama": "Chatbot",
+      "ket": "Pertanyaan yang sama dijawab otomatis 24 jam"
+    }
+  ],
+  "akun": [
+    {
+      "nama": "TikTok @denypm.id",
+      "ket": "2.123 pengikut",
+      "url": "https://www.tiktok.com/@denypm.id"
+    },
+    {
+      "nama": "Instagram @denypm.id",
+      "ket": "1.400 pengikut",
+      "url": "https://www.instagram.com/denypm.id/"
+    },
+    {
+      "nama": "lynk.id/denypm",
+      "ket": "Produk digital",
+      "url": "https://lynk.id/denypm"
+    }
+  ],
+  "paket": [
+    {
+      "id": "premium",
+      "nama": "Premium",
+      "bulan": 35000,
+      "tahun": 350000,
+      "kredit": 20,
+      "untuk": "Untuk guru yang ingin rutin menyusun perangkat ajar.",
+      "poin": [
+        "20 kredit setiap bulan",
+        "Live praktik 2× sebulan + rekamannya",
+        "Semua alat kelas member",
+        "1 template sistem administrasi per bulan",
+        "Grup WhatsApp member"
+      ]
+    },
+    {
+      "id": "eksklusif",
+      "nama": "Eksklusif",
+      "bulan": 69000,
+      "tahun": 690000,
+      "kredit": 50,
+      "untuk": "Untuk guru penggerak dan wakasek kurikulum.",
+      "poin": [
+        "50 kredit setiap bulan",
+        "Arsip semua rekaman live",
+        "Semua template sistem administrasi",
+        "Klinik otomasi 1× sebulan bersama Deny",
+        "Prioritas bantuan · kuota 30 orang"
+      ]
+    }
+  ],
+  "paketKredit": [
+    {
+      "nama": "30 kredit",
+      "harga": 49000
+    },
+    {
+      "nama": "100 kredit",
+      "harga": 149000
+    }
+  ],
+  "live": [
+    {
+      "hari": "Sab",
+      "tgl": 19,
+      "bln": "Des",
+      "judul": "Modul Ajar Pembelajaran Mendalam dalam 15 menit",
+      "jenis": "AI untuk mengajar",
+      "jam": "19.30 WIB · 60 menit",
+      "akses": "Member"
+    },
+    {
+      "hari": "Sab",
+      "tgl": 2,
+      "bln": "Jan",
+      "judul": "Rekap nilai otomatis dari Google Form",
+      "jenis": "Otomasi administrasi",
+      "jam": "19.30 WIB · 60 menit",
+      "akses": "Gratis"
+    },
+    {
+      "hari": "Sab",
+      "tgl": 16,
+      "bln": "Jan",
+      "judul": "Soal HOTS + kisi-kisi dengan GuruSiap",
+      "jenis": "AI untuk mengajar",
+      "jam": "19.30 WIB · 60 menit",
+      "akses": "Member"
+    }
+  ],
+  "rekaman": [
+    {
+      "judul": "Bedah CP jadi ATP tanpa pusing",
+      "durasi": "58 menit"
+    },
+    {
+      "judul": "Absensi kelas otomatis ke WhatsApp orang tua",
+      "durasi": "64 menit"
+    },
+    {
+      "judul": "Deskripsi rapor 30 siswa dalam 5 menit",
+      "durasi": "41 menit"
+    }
+  ]
+}

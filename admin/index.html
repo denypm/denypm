@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel admin · denypm</title>
+<meta name="theme-color" content="#F3F5FA">
+<link rel="icon" type="image/svg+xml" href="/img/dtc-ikon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+/* Panel admin denypm. Tampilan mengikuti dashboard utama (Ruang GuruSiap): sidebar putih, kartu bersih, biru GuruSiap. */
+:root{--ink:#17213A;--redup:#6A7390;--latar:#F3F5FA;--putih:#FFF;--line:#E6EAF2;--brand:#6EA8FF;--pri:#2F66D0;--pri-l:#EAF1FF;--biru:#E3EEFF;--kuning:#FFF1C4;--pink:#FFE3EC;--tosca:#DAF5F0;--ungu:#ECE8FF;--ok:#0F7A66;--err:#B4235A;--err-l:#FFE3EC;
+  --sh:0 1px 2px rgba(23,33,58,.04),0 6px 20px rgba(23,33,58,.06);--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--latar);color:var(--ink);font:500 15px/1.55 var(--f);min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:url(/img/butir.webp) 0 0/400px 400px;mix-blend-mode:multiply;opacity:.5;pointer-events:none;z-index:-1}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+
+/* merek */
+.merek{display:flex;align-items:center;gap:10px}
+.merek .ub{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#6EA8FF,#2F66D0);display:grid;place-items:center;flex:none}
+.merek .ub img{width:20px;height:22px}
+.merek b{display:block;font-weight:800;font-size:16px;line-height:1.1}
+.merek small{display:block;font-size:11.5px;font-weight:600;color:var(--redup)}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--putih);font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{background:var(--latar)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.p:hover{background:#2758B8}
+.btn.p:disabled{background:#AFC4EC;border-color:#AFC4EC;cursor:default}
+.btn.k{min-height:36px;padding:0 12px;font-size:13.5px}
+.btn.tambah{width:100%;border-style:dashed;color:var(--pri)}
+
+/* masuk */
+.masuk{min-height:100vh;display:grid;place-items:center;padding:20px}
+.masuk form{width:100%;max-width:380px;background:var(--putih);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:28px;display:grid;gap:16px}
+.masuk h1{font-size:22px;letter-spacing:-.02em}
+.masuk p{color:var(--redup);font-size:14px}
+.pisah{display:flex;align-items:center;gap:10px;font-size:12.5px}.pisah::before,.pisah::after{content:"";flex:1;height:1px;background:var(--line)}
+.siapa{font-size:12px;color:var(--redup);padding:6px 12px 2px;overflow-wrap:anywhere}
+.galat{background:var(--err-l);color:var(--err);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
+
+/* tata letak */
+.layout{min-height:100vh}
+.side{display:none}
+@media(min-width:960px){
+  .layout{display:grid;grid-template-columns:248px minmax(0,1fr)}
+  .side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;background:var(--putih);border-right:1px solid var(--line);padding:22px 16px}
+  .tabhp{display:none!important}
+  .topbar .merek{display:none}
+}
+.side .merek{padding:0 8px 20px}
+.side .lbl{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--redup);padding:8px 12px 4px}
+.sn{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:12px;padding:10px 12px;min-height:44px;font-weight:700;font-size:14.5px;color:var(--redup);cursor:pointer;text-align:left;width:100%;text-decoration:none}
+.sn:hover{background:var(--latar);color:var(--ink)}
+.sn[aria-current="true"]{background:var(--pri);color:#fff}
+.side .bawah{margin-top:auto;display:grid;gap:4px;border-top:1px solid var(--line);padding-top:12px}
+
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 20px;min-height:64px;background:rgba(243,245,250,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar h1{font-size:19px;letter-spacing:-.02em;margin-right:auto}
+.status{font-size:13px;font-weight:600;color:var(--redup)}
+.status.ubah{color:#8A6100}.status.ok{color:var(--ok)}
+.tabhp{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:none}
+.tabhp button{border:1px solid var(--line);background:var(--putih);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;color:var(--redup);white-space:nowrap;cursor:pointer}
+.tabhp button[aria-current="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+@media(max-width:959px){.topbar h1{display:none}.topbar .merek{margin-right:auto}.topbar .status{display:none}}
+
+.isi{max-width:960px;width:100%;margin:0 auto;padding:20px;display:grid;gap:16px}
+.kepala p{color:var(--redup);font-size:14.5px}
+
+/* ringkasan */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:var(--putih);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px;display:grid;gap:6px;align-content:start}
+.stat .lbl{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--redup)}
+.stat .lbl span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center}
+.stat .lbl .i{width:16px;height:16px}
+.stat b{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat b.k{font-size:15px}
+
+/* kartu & isian */
+.kartu{background:var(--putih);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:20px;display:grid;gap:16px}
+.kartu h2{font-size:16px;letter-spacing:-.01em}
+.medan{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 12px}
+.medan .lebar{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:13px;color:#3B4663;align-content:start}
+label small{font-weight:500;color:var(--redup);font-size:12px}
+input,textarea,select{width:100%;border:1px solid #DCE2EC;border-radius:12px;padding:9px 12px;background:var(--putih);min-height:42px;font-weight:500;font-size:15px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px var(--pri-l)}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px}
+.item .hd{display:flex;align-items:center;gap:6px}
+.item .hd b{margin-right:auto;font-size:14px}
+.item .hd b span{color:var(--redup);font-weight:600}
+.ikon{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--putih);display:grid;place-items:center;cursor:pointer;color:var(--redup)}
+.ikon:hover{background:var(--latar);color:var(--ink)}
+.ikon:disabled{opacity:.35;cursor:default}
+.ikon.x:hover{color:var(--err)}
+.ikon .i{width:16px;height:16px}
+.riw{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.riw:first-child{border:0;padding:0}
+.kakihp{display:flex;gap:10px;padding-top:0;padding-bottom:40px}.kakihp .btn{flex:1}
+@media(min-width:960px){.kakihp{display:none}}
+@media(max-width:959px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:20;box-shadow:0 10px 30px rgba(23,33,58,.25);max-width:calc(100% - 40px)}
+</style>
+</head>
+<body>
+<section class="masuk" id="layar-masuk">
+  <form id="f-masuk" novalidate>
+    <div class="merek"><span class="ub"><img src="/img/dtc-putih.svg" alt=""></span><span><b>denypm</b><small>Panel admin</small></span></div>
+    <div><h1>Masuk</h1><p style="margin-top:4px">Khusus admin denypm.</p></div>
+    <div id="google" hidden><div id="g-tombol" style="min-height:44px"></div></div>
+    <div id="pakai-sandi" hidden style="display:grid;gap:12px">
+      <p class="pisah" id="atau" hidden>atau</p>
+      <label for="sandi">Kata sandi<input id="sandi" type="password" autocomplete="current-password"></label>
+      <button class="btn p" type="submit">Masuk</button>
+    </div>
+    <p class="galat" id="galat-masuk" role="alert" hidden></p>
+    <p class="catat" id="belum-siap" hidden>Cara masuk belum disiapkan di Cloudflare.</p>
+  </form>
+</section>
+
+<div class="layout" id="layar-editor" hidden>
+  <aside class="side" aria-label="Menu admin">
+    <div class="merek"><span class="ub"><img src="/img/dtc-putih.svg" alt=""></span><span><b>denypm</b><small>Panel admin</small></span></div>
+    <span class="lbl">KELOLA</span>
+    <nav id="sidenav" style="display:grid;gap:2px" aria-label="Bagian"></nav>
+    <div class="bawah">
+      <span class="siapa" id="siapa"></span>
+      <a class="sn" href="/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Buka situs</a>
+      <button class="sn" data-keluar type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>Keluar</button>
+    </div>
+  </aside>
+  <div>
+    <header class="topbar">
+      <div class="merek"><span class="ub"><img src="/img/dtc-putih.svg" alt=""></span><span><b>denypm</b><small>Panel admin</small></span></div>
+      <h1 id="judul">Profil &amp; tombol</h1>
+      <span class="status" id="status" aria-live="polite"></span>
+      <button class="btn p" id="simpan" type="button" disabled>Simpan</button>
+    </header>
+    <nav class="tabhp" id="tabhp" aria-label="Bagian"></nav>
+    <main class="isi" id="panel"></main>
+    <div class="isi kakihp"><a class="btn" href="/" target="_blank" rel="noopener">Buka situs ↗</a><button class="btn" data-keluar type="button">Keluar</button></div>
+  </div>
+</div>
+
+<script>
+(() => {
+/* Bagian yang bisa diubah. Harus sama dengan SKEMA di functions/_lib.js. */
+const IKON = {
+  profil: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  mitra: '<path d="M8 12l2.5 2.5L16 9"/><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/>',
+  porto: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>',
+  layanan: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  akun: '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M15 15c2.5 0 4.5 1.5 5 4"/>',
+  paket: '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+  live: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  rekaman: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+  riwayat: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+};
+const BAGIAN = [
+  { id: "profil", judul: "Profil & tombol", ket: "Teks bagian atas halaman utama.", grup: [
+    { k: "profil", t: "obj", fields: [
+      ["nama", "Nama"], ["handle", "Nama akun"], ["peran1", "Peran 1 (biru)"], ["peran2", "Peran 2"],
+      ["kalimat", "Kalimat utama", "area", "Beri tanda *bintang* pada kata yang ingin disorot biru."],
+      ["tombol1", "Tombol 1 (ke Ruang GuruSiap)"], ["tombol2", "Tombol 2 (ke Digital Teacher Club)"]] },
+    { k: "umum", t: "obj", judul: "Kontak & angka", fields: [
+      ["whatsapp", "Nomor WhatsApp", "text", "Format 62…, contoh 6285895732319"],
+      ["pengguna", "Jumlah guru pengguna GuruSiap"],
+      ["grupInfo", "Link grup info gratis", "url", "Link undangan grup WhatsApp. Kosongkan = tombol membuka chat WA ke kamu."]] } ] },
+  { id: "mitra", judul: "Mitra", ket: "Nama di pita “Pernah kerja sama”.", grup: [{ k: "mitra", t: "teks", label: "Nama mitra" }] },
+  { id: "porto", judul: "Portofolio", ket: "Isi bagian “Portofolio Deny”.", grup: [{ k: "portofolio", t: "list", label: "Karya", baru: { nama: "", label: "", ket: "", url: "" },
+    fields: [["nama", "Nama"], ["label", "Label kecil", "text", "Contoh: 823 guru. Boleh kosong."], ["ket", "Keterangan"], ["url", "Link", "url"]] }] },
+  { id: "layanan", judul: "Layanan", ket: "Layanan untuk sekolah & lembaga. Juga jadi pilihan di form konsultasi.", grup: [{ k: "layanan", t: "list", label: "Layanan", baru: { nama: "", ket: "" },
+    fields: [["nama", "Nama layanan"], ["ket", "Keterangan", "area"]] }] },
+  { id: "akun", judul: "Akun & produk", ket: "TikTok, Instagram, Lynk, dan lainnya.", grup: [{ k: "akun", t: "list", label: "Akun", baru: { nama: "", ket: "", url: "" },
+    fields: [["nama", "Nama"], ["ket", "Keterangan"], ["url", "Link", "url"]] }] },
+  { id: "paket", judul: "Paket member", ket: "Premium & Eksklusif. Dipakai di halaman utama dan Ruang GuruSiap.", grup: [{ k: "paket", t: "list", label: "Paket", maks: 4, baru: { id: "", nama: "", bulan: 0, tahun: 0, kredit: 0, untuk: "", poin: [] },
+    fields: [["nama", "Nama paket"], ["id", "Kode", "text", "Huruf kecil tanpa spasi, contoh: premium"], ["bulan", "Harga per bulan (Rp)", "num"], ["tahun", "Harga per tahun (Rp)", "num"], ["kredit", "Kredit per bulan", "num"], ["untuk", "Untuk siapa", "area"], ["poin", "Keuntungan", "teks"]] },
+    { k: "paketKredit", t: "list", label: "Paket kredit sekali beli", judul: "Paket kredit", baru: { nama: "", harga: 0 }, fields: [["nama", "Nama"], ["harga", "Harga (Rp)", "num"]] }] },
+  { id: "live", judul: "Jadwal live", ket: "Live praktik untuk komunitas. Urutkan dari yang terdekat.", grup: [{ k: "live", t: "list", label: "Live", baru: { hari: "Sab", tgl: 1, bln: "Jan", judul: "", jenis: "AI untuk mengajar", jam: "19.30 WIB · 60 menit", akses: "Member" },
+    fields: [["judul", "Judul", "area"], ["hari", "Hari (singkat)"], ["tgl", "Tanggal", "num"], ["bln", "Bulan (singkat)"], ["jenis", "Jenis"], ["jam", "Jam & durasi"], ["akses", "Akses", ["Gratis", "Member", "Eksklusif"]]] }] },
+  { id: "rekaman", judul: "Rekaman", ket: "Rekaman live untuk member.", grup: [{ k: "rekaman", t: "list", label: "Rekaman", baru: { judul: "", durasi: "" }, fields: [["judul", "Judul"], ["durasi", "Durasi", "text", "Contoh: 58 menit"]] }] },
+  { id: "riwayat", judul: "Riwayat", ket: "Setiap simpan, versi sebelumnya disimpan 90 hari. Pilih versi untuk dipulihkan." },
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const I = { up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+let K = {}, aktif = "profil", berubah = false, uid = 0;
+
+const toast = t => { const d = document.createElement("div"); d.className = "toast"; d.role = "status"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3200); };
+const api = async (url, opt = {}) => {
+  const r = await fetch(url, { credentials: "same-origin", ...opt, headers: { "content-type": "application/json", ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.galat || `Gagal (${r.status})`), { status: r.status });
+  return j;
+};
+const tandai = (v = true) => {
+  berubah = v; $("#simpan").disabled = !v;
+  const s = $("#status"); s.className = "status" + (v ? " ubah" : ""); s.textContent = v ? "Ada perubahan belum disimpan" : "";
+};
+const waktu = iso => new Date(iso).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+
+/* ---------- form builder ---------- */
+function medan(nilai, [k, label, tipe = "text", tip], jalur) {
+  const id = `m${++uid}`, d = `data-p="${esc(jalur)}"`;
+  const bantu = tip ? `<small>${esc(tip)}</small>` : "";
+  if (tipe === "area") return `<label class="lebar" for="${id}">${esc(label)}${bantu}<textarea id="${id}" ${d}>${esc(nilai)}</textarea></label>`;
+  if (tipe === "num") return `<label for="${id}">${esc(label)}${bantu}<input id="${id}" ${d} data-num inputmode="numeric" value="${esc(nilai)}"></label>`;
+  if (Array.isArray(tipe)) return `<label for="${id}">${esc(label)}${bantu}<select id="${id}" ${d}>${tipe.map(o => `<option${o === nilai ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+  if (tipe === "teks") return `<label class="lebar" for="${id}">${esc(label)} <small>(satu baris = satu item)</small><textarea id="${id}" ${d} data-baris rows="5">${esc((nilai || []).join("\n"))}</textarea></label>`;
+  return `<label for="${id}">${esc(label)}${bantu}<input id="${id}" ${d} ${tipe === "url" ? 'type="url" placeholder="https://"' : ""} value="${esc(nilai)}"></label>`;
+}
+const tombolUrut = (jalur, i, n) => `<button class="ikon" type="button" title="Naik" aria-label="Naikkan" data-naik="${esc(jalur)}" data-i="${i}" ${i ? "" : "disabled"}>${ic("up")}</button><button class="ikon" type="button" title="Turun" aria-label="Turunkan" data-turun="${esc(jalur)}" data-i="${i}" ${i < n - 1 ? "" : "disabled"}>${ic("down")}</button><button class="ikon x" type="button" title="Hapus" aria-label="Hapus" data-hapus="${esc(jalur)}" data-i="${i}">${ic("x")}</button>`;
+
+function grupHtml(g) {
+  const v = K[g.k];
+  const kepala = g.judul ? `<h2 style="font-size:17px">${esc(g.judul)}</h2>` : "";
+  if (g.t === "obj") return `<section class="kartu">${kepala}<div class="medan">${g.fields.map(f => medan((v || {})[f[0]] ?? "", f, `${g.k}.${f[0]}`)).join("")}</div></section>`;
+  if (g.t === "teks") return `<section class="kartu">${kepala}<div class="medan">${medan(v, [g.k, g.label, "teks"], g.k)}</div></section>`;
+  const arr = v || [];
+  return `<section class="kartu">${kepala}${arr.map((it, i) => `<div class="item"><div class="hd"><b>${it.nama || it.judul ? esc(it.nama || it.judul) : `${esc(g.label)} baru`} <span>· ${i + 1}</span></b>${tombolUrut(g.k, i, arr.length)}</div>
+    <div class="medan">${g.fields.map(f => medan(it[f[0]] ?? "", f, `${g.k}.${i}.${f[0]}`)).join("")}</div></div>`).join("")}
+    ${!g.maks || arr.length < g.maks ? `<button class="btn tambah" type="button" data-tambah="${esc(g.k)}">+ Tambah ${esc(g.label.toLowerCase())}</button>` : ""}</section>`;
+}
+
+const statK = (judul, nilai, ik, warna, kecil) => `<div class="stat"><span class="lbl"><span style="background:var(--${warna})"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IKON[ik]}</svg></span>${judul}</span><b${kecil ? ' class="k"' : ""}>${nilai}</b></div>`;
+const ringkasan = () => `<div class="stats">
+  ${statK("Guru pengguna", esc(K.umum?.pengguna || "-"), "akun", "biru")}
+  ${statK("Mitra", (K.mitra || []).length, "mitra", "tosca")}
+  ${statK("Jadwal live", (K.live || []).length, "live", "kuning")}
+  ${statK("Rekaman", (K.rekaman || []).length, "rekaman", "ungu")}
+  ${statK("Terakhir disimpan", K.diubah ? esc(waktu(K.diubah)) : "Belum pernah", "riwayat", "pink", true)}</div>`;
+async function gambar() {
+  const b = BAGIAN.find(x => x.id === aktif);
+  $("#sidenav").innerHTML = BAGIAN.map(x => `<button class="sn" type="button" data-tab="${x.id}" aria-current="${x.id === aktif}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IKON[x.id]}</svg>${esc(x.judul)}</button>`).join("");
+  $("#tabhp").innerHTML = BAGIAN.map(x => `<button type="button" data-tab="${x.id}" aria-current="${x.id === aktif}">${esc(x.judul)}</button>`).join("");
+  $("#judul").textContent = b.judul;
+  let isi = `<div class="kepala"><p>${esc(b.ket)}</p></div>`;
+  if (b.id === "profil") isi += ringkasan();
+  if (b.id === "riwayat") {
+    isi += `<section class="kartu" id="riw"><p>Memuat…</p></section>`;
+    $("#panel").innerHTML = isi;
+    try {
+      const v = await api("/api/admin/riwayat");
+      $("#riw").innerHTML = v.length ? v.map(x => `<div class="riw"><span>${esc(waktu(x))}</span><button class="btn k" type="button" data-pulih="${esc(x)}">Pulihkan</button></div>`).join("") : "<p>Belum ada riwayat. Riwayat muncul setelah kamu menyimpan.</p>";
+    } catch (e) { $("#riw").innerHTML = `<p class="galat">${esc(e.message)}</p>`; }
+    return;
+  }
+  isi += b.grup.map(grupHtml).join("");
+
+  $("#panel").innerHTML = isi;
+}
+
+/* ---------- ubah data lewat jalur "a.0.b" ---------- */
+const ambil = (jalur) => jalur.split(".").reduce((o, k) => o?.[k], K);
+function setel(jalur, nilai) {
+  const ks = jalur.split("."), akhir = ks.pop();
+  let o = K;
+  for (const k of ks) o = o[k] ??= {};
+  o[akhir] = nilai;
+}
+const grupDari = jalur => BAGIAN.flatMap(b => b.grup || []).find(g => g.k === jalur.split(".")[0]);
+
+document.addEventListener("input", e => {
+  const el = e.target.closest("[data-p]"); if (!el) return;
+  setel(el.dataset.p, el.hasAttribute("data-num") ? Number(el.value.replace(/\D/g, "")) || 0 : el.hasAttribute("data-baris") ? el.value.split("\n").map(x => x.trim()).filter(Boolean) : el.value);
+  tandai();
+});
+document.addEventListener("change", e => { if (e.target.matches("select[data-p]")) { setel(e.target.dataset.p, e.target.value); tandai(); } });
+
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.tab) { aktif = t.dataset.tab; history.replaceState(null, "", "#" + aktif); await gambar(); scrollTo(0, 0); return; }
+  const ubahDaftar = (jalur, fn) => { const arr = ambil(jalur) || []; fn(arr); setel(jalur, arr); tandai(); gambar(); };
+  if (t.dataset.tambah) {
+    const g = grupDari(t.dataset.tambah);
+    return ubahDaftar(t.dataset.tambah, a => a.push("teks" in t.dataset || g.t === "teks" ? "" : structuredClone(g.baru)));
+  }
+  const i = Number(t.dataset.i);
+  if (t.dataset.naik) return ubahDaftar(t.dataset.naik, a => a.splice(i - 1, 0, a.splice(i, 1)[0]));
+  if (t.dataset.turun) return ubahDaftar(t.dataset.turun, a => a.splice(i + 1, 0, a.splice(i, 1)[0]));
+  if (t.dataset.hapus) { if (!confirm("Hapus baris ini?")) return; return ubahDaftar(t.dataset.hapus, a => a.splice(i, 1)); }
+  if (t.dataset.pulih) {
+    if (berubah && !confirm("Perubahan yang belum disimpan akan hilang. Lanjut?")) return;
+    try { K = await api(`/api/admin/riwayat?v=${encodeURIComponent(t.dataset.pulih)}`); tandai(); aktif = "profil"; await gambar(); toast("Versi dimuat. Klik Simpan untuk menayangkannya."); }
+    catch (err) { toast(err.message); }
+  }
+});
+
+$("#simpan").addEventListener("click", async () => {
+  const b = $("#simpan"); b.disabled = true; b.textContent = "Menyimpan…";
+  try {
+    const { diubah, ...isi } = K;
+    const r = await api("/api/admin/konten", { method: "PUT", body: JSON.stringify(isi) });
+    K.diubah = r.diubah; tandai(false); if (aktif === "profil") gambar();
+    $("#status").className = "status ok"; $("#status").textContent = "Tersimpan, situs sudah berubah";
+
+  } catch (e) {
+    if (e.status === 401) return keMasuk(e.message);
+    toast(e.message); b.disabled = false;
+  } finally { b.textContent = "Simpan"; }
+});
+document.addEventListener("click", async e => { if (!e.target.closest("[data-keluar]")) return;
+  if (berubah && !confirm("Perubahan belum disimpan. Tetap keluar?")) return;
+  await api("/api/admin/keluar", { method: "POST" }).catch(() => {});
+  berubah = false; keMasuk();
+});
+window.addEventListener("beforeunload", e => { if (berubah) { e.preventDefault(); e.returnValue = ""; } });
+
+let CFG = null;
+async function siapkanMasuk() {
+  if (!CFG) CFG = await api("/api/admin/config").catch(() => ({}));
+  $("#google").hidden = !CFG.google; $("#pakai-sandi").hidden = !CFG.sandi; $("#atau").hidden = !(CFG.google && CFG.sandi);
+  $("#belum-siap").hidden = Boolean(CFG.google || CFG.sandi);
+  if (CFG.google && !window.google?.accounts) {
+    const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+    sc.onload = () => {
+      google.accounts.id.initialize({ client_id: CFG.google, callback: async ({ credential }) => {
+        try { await api("/api/admin/masuk-google", { method: "POST", body: JSON.stringify({ credential }) }); await keEditor(); }
+        catch (err) { keMasuk(err.message); }
+      } });
+      google.accounts.id.renderButton($("#g-tombol"), { theme: "outline", size: "large", shape: "pill", text: "signin_with", width: 320, locale: "id" });
+    };
+    document.head.append(sc);
+  }
+}
+function keMasuk(pesan) {
+  $("#layar-editor").hidden = true; $("#layar-masuk").hidden = false; $("#status").textContent = "";
+  const g = $("#galat-masuk"); g.hidden = !pesan; g.textContent = pesan || "";
+  $("#sandi").value = "";
+  siapkanMasuk();
+}
+async function keEditor() {
+  const [saya, isi] = await Promise.all([api("/api/admin/saya"), api("/api/admin/konten")]);
+  K = isi;
+  $("#siapa").textContent = saya.siapa === "sandi" ? "Masuk dengan kata sandi" : `Masuk sebagai ${saya.siapa}`;
+  const dariHash = location.hash.slice(1);
+  if (BAGIAN.some(b => b.id === dariHash)) aktif = dariHash;
+  $("#layar-masuk").hidden = true; $("#layar-editor").hidden = false;
+  tandai(false); await gambar();
+}
+$("#f-masuk").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!CFG?.sandi) return;
+  const tombol = e.target.querySelector("#pakai-sandi button"); tombol.disabled = true;
+  try { await api("/api/admin/masuk", { method: "POST", body: JSON.stringify({ sandi: $("#sandi").value }) }); await keEditor(); }
+  catch (err) { keMasuk(err.message); }
+  finally { tombol.disabled = false; }
+});
+
+keEditor().catch(() => keMasuk());
+})();
+</script>
+</body>
+</html>
