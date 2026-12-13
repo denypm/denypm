@@ -33,7 +33,6 @@ p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.demo{background:var(--ink);color:#FFD66B;text-align:center;font-weight:700;font-size:12.5px;padding:6px 12px}
 .top{background:radial-gradient(120% 70% at 85% 0%,#DAF5F0 0%,transparent 60%),linear-gradient(180deg,#DCEBFF 0%,rgba(234,241,255,.6) 50%,transparent 100%)}
 .wrap{max-width:560px;margin:0 auto;padding:0 20px}
 .hero{display:grid;justify-items:center;text-align:center;padding:30px 0 0}
@@ -209,7 +208,7 @@ const m = DATA.mitra.map(x => `<span>${esc(x)}</span>`).join("");
 $("#marq").innerHTML = m + `<span aria-hidden="true" style="display:contents">${m}</span>`;
 $("#porto-b").innerHTML = DATA.portofolio.map(p => item(p.nama, p.ket, p.url, "Buka ↗", p.label)).join("");
 $("#layanan-b").innerHTML = DATA.layanan.map(([n, k]) => item(n, k, wa(`Halo Kak Deny, saya tertarik layanan ${n}. Boleh konsultasi?`), "Tanya ↗")).join("");
-$("#member-b").innerHTML = `<div class="plans">${DATA.member.map((p, i) => `<div class="plan${i ? " ex" : ""}"><b>${esc(p.nama)}</b><strong>${esc(p.harga)}</strong><small>per bulan</small><small>${esc(p.isi)}</small></div>`).join("")}</div><p class="note">Harga usulan. Langganan dan kredit aktif otomatis setelah bayar.</p><a class="btn p" style="min-height:52px;font-size:16px" href="${esc(wa("Halo Kak Deny, saya mau gabung Digital Teacher Club."))}" target="_blank" rel="noopener">Gabung lewat WhatsApp</a>`;
+$("#member-b").innerHTML = `<div class="plans">${DATA.member.map((p, i) => `<div class="plan${i ? " ex" : ""}"><b>${esc(p.nama)}</b><strong>${esc(p.harga)}</strong><small>per bulan</small><small>${esc(p.isi)}</small></div>`).join("")}</div><p class="note">Langganan dan kredit aktif setelah pembayaran dikonfirmasi.</p><a class="btn p" style="min-height:52px;font-size:16px" href="${esc(wa("Halo Kak Deny, saya mau gabung Digital Teacher Club."))}" target="_blank" rel="noopener">Gabung lewat WhatsApp</a>`;
 $("#akun-b").innerHTML = DATA.akun.map(a => item(a.nama, a.ket, a.url)).join("");
 $("#f-jenis").innerHTML = [...DATA.layanan.map(l => l[0]), "GuruSiap untuk sekolah", "Belum tahu, ingin konsultasi"].map(x => `<option>${esc(x)}</option>`).join("");
 const susunPesan = d => [`Halo Kak Deny, saya ${d.nama}${d.jabatan ? ` (${d.jabatan})` : ""}${d.lembaga ? ` dari ${d.lembaga}` : ""}.`, "", `Kebutuhan: ${d.jenis}`, d.jumlah ? `Jumlah guru/staf: ${d.jumlah}` : "", "", "Masalah yang ingin dituntaskan:", d.detail, "", "(dikirim dari formulir denypm.id)"].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");

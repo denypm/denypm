@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
 /* VOICE everyday product: aplikasi kerja guru yang rapi, tenang, dan ramah
-   IDEA dasbor guru seperti aplikasi belajar modern: banner sambutan berilustrasi, kartu putih, menu samping
-   PICTURE banner biru GuruSiap dengan ilustrasi tiga guru, kartu perangkat dengan ikon berwarna lembut
+   IDEA dasbor guru seperti aplikasi belajar modern: banner sambutan berpola, kartu putih, menu samping
+   PICTURE banner biru GuruSiap dengan pola geometris, kartu perangkat dengan ikon berwarna lembut
    COLOUR latar #F3F5FA, kartu putih, tinta #17213A, biru GuruSiap #6EA8FF untuk banner, biru tegas #2F66D0 untuk tombol, warna lembut kuning/pink/ungu/tosca sebagai penanda
    TYPE Plus Jakarta Sans 800 judul, 500/600 isi
    LAYOUT laptop: menu samping 248px, isi tengah, panel kanan 320px; HP: satu kolom dengan menu bawah */
@@ -41,7 +41,6 @@ img{max-width:100%}
 /* kerangka */
 .layout{min-height:100vh}
 .side,.rail{display:none}
-.demo{background:var(--ink);color:#FFD66B;font-size:12px;font-weight:700;text-align:center;padding:6px 12px}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 12px 8px var(--gut);background:rgba(243,245,250,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);min-height:62px}
 .merek{display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;padding:0;text-align:left}
 .merek img{width:34px;height:34px}
@@ -128,7 +127,7 @@ main{padding:var(--gut) 0 calc(110px + var(--safe-b))}
 .saldo{background:var(--putih);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:16px;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
 .saldo .lbl{font-size:12px;font-weight:700;color:var(--redup)}
 .saldo .n{font:800 40px/1 var(--fj)}
-.saldo .isi{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;border:0;cursor:pointer}
+.saldo .isi{text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;border:0;cursor:pointer}
 
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-inline:var(--gut)}
 .q{display:grid;justify-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;font-size:12.5px;font-weight:700;text-align:center}
@@ -332,7 +331,6 @@ textarea.in{min-height:110px;resize:vertical}
     <div class="promo"><img src="img/dtc-biru.svg" alt="Logo DTC"><b>Digital Teacher Club</b><p>Kredit tiap bulan, live 2× sebulan, dan semua alat kelas.</p><button class="tombol biru" data-go="komunitas" data-to="paket">Lihat paket</button></div>
   </aside>
   <div class="mainwrap">
-    <div class="demo">Versi awal · isi bertanda "contoh" hanya ilustrasi</div>
     <header class="topbar">
       <a class="back" href="index.html" aria-label="Kembali ke halaman utama"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Utama</span></a>
       <button class="merek" id="home-btn" aria-label="GuruSiap, beranda"><img src="img/logo-umum.svg" alt=""><span><b>GuruSiap</b><small>by denypm.id</small></span></button>
@@ -341,7 +339,7 @@ textarea.in{min-height:110px;resize:vertical}
       <span class="ttl" id="ttl" hidden></span>
       <button class="ib" id="btn-cari" aria-label="Cari"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       <button class="ib" id="btn-menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="who"><img src="img/avatar-umum.svg" alt=""><span><b>Bapak/Ibu Guru</b><small>Gratis · contoh</small></span></div>
+      <div class="who"><img src="img/pola-avatar.svg" alt=""><span><b>Bapak/Ibu Guru</b><small>Gratis</small></span></div>
     </header>
     <main id="app"></main>
   </div>
@@ -358,7 +356,6 @@ const APP_JSIT = "https://gurusiap-terpadu.pages.dev"; // GuruSiap Terpadu untuk
 const DATA = {
   grupInfo: "", // link undangan grup WhatsApp; kosong = chat WA ke Deny
   whatsapp: "6285895732319", tiktok: "https://www.tiktok.com/@denypm.id", pengguna: "823",
-  saldoContoh: 12,
   // Alat AI yang sudah ada di GuruSiap (harga kredit sesuai aplikasi)
   perangkat: [
     { id: "langkah1", nama: "CP–TP–ATP", ket: "Bedah CP jadi TP, ATP & JP", kredit: "1 kredit", warna: "var(--kuning)", ik: "daftar", path: "/langkah-1" },
@@ -369,13 +366,13 @@ const DATA = {
   ],
   // Paket kredit sekali beli (bawaan aplikasi; bisa diubah admin)
   paketKredit: [{ nama: "30 kredit", harga: 49000 }, { nama: "100 kredit", harga: 149000 }],
-  // USULAN langganan member
+  // Paket langganan member (diganti dari panel admin)
   paket: [
     { id: "premium", nama: "Premium", bulan: 35000, tahun: 350000, kredit: 20, untuk: "Untuk guru yang ingin rutin menyusun perangkat ajar.", poin: ["20 kredit setiap bulan", "Live praktik 2× sebulan + rekamannya", "Semua alat kelas member", "1 template sistem administrasi per bulan", "Grup WhatsApp member"] },
     { id: "eksklusif", nama: "Eksklusif", bulan: 69000, tahun: 690000, kredit: 50, untuk: "Untuk guru penggerak dan wakasek kurikulum.", poin: ["50 kredit setiap bulan", "Arsip semua rekaman live", "Semua template sistem administrasi", "Klinik otomasi 1× sebulan bersama Deny", "Prioritas bantuan · kuota 30 orang"] },
   ],
   banding: [["Kredit gratis akun baru", 1, 1, 1], ["Alat kelas gratis", 1, 1, 1], ["Grup info WhatsApp", 1, 1, 1], ["Kredit bulanan", 0, "20", "50"], ["Live praktik 2× sebulan", 0, 1, 1], ["Alat kelas member", 0, 1, 1], ["Template sistem", 0, "1/bln", "Semua"], ["Arsip semua rekaman", 0, 0, 1], ["Klinik otomasi", 0, 0, 1]],
-  // CONTOH jadwal live: 2× sebulan
+  // Jadwal live bawaan (diganti dari panel admin)
   live: [
     { hari: "Sab", tgl: 19, bln: "Des", judul: "Modul Ajar Pembelajaran Mendalam dalam 15 menit", jenis: "AI untuk mengajar", jam: "19.30 WIB · 60 menit", akses: "Member" },
     { hari: "Sab", tgl: 2, bln: "Jan", judul: "Rekap nilai otomatis dari Google Form", jenis: "Otomasi administrasi", jam: "19.30 WIB · 60 menit", akses: "Gratis" },
@@ -459,7 +456,7 @@ const sh = (j, go, sub = "") => `<div class="sh"><h2>${j}${sub ? `<small>${sub}<
 const kartuPerangkat = p => `<button class="alat${p.lebar ? " lebar" : ""}" data-dok="${p.id}">${p.lebar ? `<span class="kotak" style="background:${p.warna}">${ic(p.ik)}</span><span><b>${esc(p.nama)}</b><small>${esc(p.ket)}</small></span><span class="chip b">${esc(p.kredit)}</span>` : `<span class="tp"><span class="kotak" style="background:${p.warna}">${ic(p.ik)}</span><span class="chip b">${esc(p.kredit)}</span></span><span><b>${esc(p.nama)}</b><small>${esc(p.ket)}</small></span>`}</button>`;
 const kartuAlat = a => `<button class="tool" data-tool="${a.id}">${a.free ? "" : `<span class="gk">${ic("kunci", "s")}</span>`}<span class="kotak" style="background:${a.w}">${ic(a.ik)}</span><b>${esc(a.nama)}</b>${a.free ? `<span class="chip t">Gratis</span>` : a.ai ? `<span class="chip u">${ic("ai", "s")}AI</span>` : `<span class="chip">Member</span>`}</button>`;
 const akses = a => `<span class="chip ${a === "Gratis" ? "t" : a === "Eksklusif" ? "k" : "b"}">${a}</span>`;
-const liveIsi = i => { const l = DATA.live[i]; return `<div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip h">● LIVE</span>${akses(l.akses)}<span class="contoh">contoh</span></div><h3>${esc(l.judul)}</h3><p class="w">${esc(l.jenis)} · ${l.hari}, ${l.tgl} ${l.bln} · ${esc(l.jam)}</p></div>${ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), "Ikut", "tombol kecil biru")}`; };
+const liveIsi = i => { const l = DATA.live[i]; return `<div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip h">● LIVE</span>${akses(l.akses)}</div><h3>${esc(l.judul)}</h3><p class="w">${esc(l.jenis)} · ${l.hari}, ${l.tgl} ${l.bln} · ${esc(l.jam)}</p></div>${ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), "Ikut", "tombol kecil biru")}`; };
 const jadwal = () => `<div class="dates" role="group" aria-label="Tanggal live">${DATA.live.map((l, i) => `<button class="date" data-date="${i}" aria-pressed="${i === 0}"><small>${l.hari}</small><b>${l.tgl}</b><small>${l.bln}</small></button>`).join("")}</div><div class="kartu live mx">${liveIsi(0)}</div>`;
 const kartuKlub = () => `<section class="club" data-edit="paket"><div class="top"><span class="dtc-t"><img src="img/dtc-putih.svg" alt="Logo DTC"></span><div><small>SOLUSI GURU DIGITAL</small><h3>Digital Teacher Club</h3></div></div>
   <p>Kredit bulanan, live praktik, alat kelas, dan template sistem administrasi untuk guru yang ingin mengajar lebih tenang.</p>
@@ -474,11 +471,11 @@ const V = {};
 V.beranda = () => `
   <section class="hero"><div class="tx"><span class="eb">KURIKULUM MERDEKA · PEMBELAJARAN MENDALAM</span><h1>Selamat datang, Bapak/Ibu Guru</h1><p>Perangkat ajar jadi dalam hitungan menit, siap diunduh Word dan PDF.</p>
     <div class="btns"><button class="tombol putih" data-dok="modul">${ic("buku", "s")}Buat Modul Ajar</button><button class="tombol tr" data-go="komunitas" data-to="paket">Jadi member</button></div></div>
-    <img class="art" src="img/grup-umum.svg" alt=""></section>
+    <img class="art" src="img/pola-banner.svg" alt=""></section>
   <label class="search">${ic("cari")}<input id="q" type="search" placeholder="Cari perangkat, alat kelas, live…" autocomplete="off" aria-label="Cari"><button class="go" type="button" data-go="perangkat" aria-label="Buka perangkat">${ic("kanan")}</button></label>
   <div class="results" id="res" hidden></div>
   <div class="stats">
-    <div class="stat"><span class="lbl">${ic("dompet", "s")}Saldo kredit</span><span class="n">${DATA.saldoContoh} <small>kredit</small></span><button class="act" data-sheet="kredit">${ic("plus", "s")}Isi kredit</button></div>
+    <div class="stat"><span class="lbl">${ic("dompet", "s")}Saldo kredit</span><span class="n" style="font-size:18px">Cek di aplikasi</span><button class="act" data-sheet="kredit">${ic("plus", "s")}Isi kredit</button></div>
     <div class="stat"><span class="lbl">${ic("bintang", "s")}Status</span><span class="n" style="font-size:22px">Gratis</span><button class="act" data-go="komunitas" data-to="paket">Jadi member</button></div>
     <div class="stat wide"><span class="lbl">${ic("cal", "s")}Live berikutnya</span><span class="n" style="font-size:22px">${DATA.live[0].hari}, ${DATA.live[0].tgl} ${DATA.live[0].bln}</span><span class="ket">${esc(DATA.live[0].judul)}</span></div>
   </div>
@@ -510,7 +507,7 @@ V.komunitas = () => `
     <button class="row" data-scroll="paket"><span class="ri" style="background:var(--kuning)">${ic("bintang")}</span><span><b>Paket member</b><small>Benefit dan perbandingan</small></span>${ic("kanan")}</button>
   </section>
   <section class="sec" id="live-k" data-edit="live">${sh("Live praktik 2× sebulan", "", "AI untuk mengajar · otomasi administrasi")}${jadwal()}</section>
-  <section class="sec" data-edit="rekaman">${sh("Rekaman live", "", "Khusus member")}<div class="kartu mx rows">${DATA.rekaman.map(r => `<button class="row" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu);color:#5B47D6">${ic("play")}</span><span><b>${esc(r.judul)}</b><small>${esc(r.durasi)} · contoh</small></span>${ic("kunci")}</button>`).join("")}</div></section>
+  <section class="sec" data-edit="rekaman">${sh("Rekaman live", "", "Khusus member")}<div class="kartu mx rows">${DATA.rekaman.map(r => `<button class="row" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu);color:#5B47D6">${ic("play")}</span><span><b>${esc(r.judul)}</b><small>${esc(r.durasi)}</small></span>${ic("kunci")}</button>`).join("")}</div></section>
   <section class="sec" id="paket" data-edit="paket">${sh("Pilih paket member", "", "Pilih paket yang paling pas")}
     <div class="seg" role="group" aria-label="Periode"><button data-per="bulan" aria-pressed="${periode === "bulan"}">Bulanan</button><button data-per="tahun" aria-pressed="${periode === "tahun"}">Tahunan · hemat 2 bln</button></div>
     <div class="plans">${DATA.paket.map(p => `<section class="kartu plan mx${p.id === "eksklusif" ? " ex" : ""}"><div class="ph"><b>${esc(p.nama)}</b>${p.id === "eksklusif" ? `<span class="chip k">${ic("bintang", "s")}Paling lengkap</span>` : `<span class="chip b">Populer</span>`}</div>
@@ -523,12 +520,12 @@ V.komunitas = () => `
 
 V.profil = () => `
   <div class="vh"><h1>Profil</h1><p>Akun, kredit, langganan, dan bantuan.</p></div>
-  <section class="kartu login mx"><img src="img/avatar-umum.svg" alt=""><h2>Masuk ke GuruSiap</h2><p>Akun baru langsung dapat kredit gratis. Masuk dengan Google atau email.</p>
+  <section class="kartu login mx"><img src="img/pola-avatar.svg" alt=""><h2>Masuk ke GuruSiap</h2><p>Akun baru langsung dapat kredit gratis. Masuk dengan Google atau email.</p>
     ${ext(APP + "/masuk", `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.7 9.3 5.9 12 5.9z"/></svg>Masuk dengan Google`, "gbtn")}
     <p style="font-size:12.5px">Tombol ini membuka GuruSiap yang asli.</p></section>
   <section class="kartu pasang mx"><img src="img/logo-umum.svg" alt=""><div><b style="font:700 16px var(--fj)">Pasang aplikasi</b><br><small style="font-weight:600;color:var(--redup)">Buka dari layar utama HP</small></div><button class="tombol kecil" id="btn-pasang">${ic("unduh", "s")}Pasang</button></section>
   <section class="kartu mx rows">
-    <button class="row" data-sheet="kredit"><span class="ri" style="background:var(--kuning)">${ic("dompet")}</span><span><b>Kredit &amp; langganan</b><small>Saldo ${DATA.saldoContoh} kredit · status Gratis (contoh)</small></span>${ic("kanan")}</button>
+    <button class="row" data-sheet="kredit"><span class="ri" style="background:var(--kuning)">${ic("dompet")}</span><span><b>Kredit &amp; langganan</b><small>Isi kredit atau langganan member</small></span>${ic("kanan")}</button>
     ${ext(APP + "/riwayat", `<span class="ri" style="background:var(--biru)">${ic("riwayat")}</span><span><b>Riwayat dokumen</b><small>Dokumen yang pernah dibuat</small></span>${ic("luar")}`, "row")}
     ${ext(APP + "/profil", `<span class="ri" style="background:var(--tosca)">${ic("sekolah")}</span><span><b>Profil Sekolah</b><small>Kop, logo, tanda tangan</small></span>${ic("luar")}`, "row")}
     ${ext(DATA.tiktok, `<span class="ri" style="background:var(--pink)">${ic("chat")}</span><span><b>Bantuan</b><small>TikTok @denypm.id atau WhatsApp admin</small></span>${ic("luar")}`, "row")}
@@ -628,11 +625,11 @@ function wire(root) {
 document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => { tutup(); b.dataset.nav === cur ? scrollTo({ top: 0, behavior: "smooth" }) : buka(b.dataset.nav); }));
 wire(document.querySelector(".side"));
 /* panel kanan di laptop lebar */
-$("#rail").innerHTML = `<section class="saldo"><div><div class="lbl">SALDO KREDIT · CONTOH</div><div class="n">${DATA.saldoContoh}</div></div><button class="isi" data-sheet="kredit">${ic("plus", "s")}Isi</button></section>
+$("#rail").innerHTML = `<section class="saldo"><div><div class="lbl">SALDO KREDIT</div><div class="n"><span style="font-size:18px">Cek di aplikasi</span></div></div><button class="isi" data-sheet="kredit">${ic("plus", "s")}Isi</button></section>
   <section><div class="rh"><h3>Live terdekat</h3><button class="link" data-go="komunitas" data-to="live-k">Lihat semua</button></div>
     ${DATA.live.map(l => ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), `<span class="dt"><b>${l.tgl}</b><small>${l.bln}</small></span><span><span class="t">${esc(l.judul)}</span><span class="m">${l.hari} · ${esc(l.jam.split(" · ")[0])} · ${l.akses}</span></span><span class="pill">Ikut</span>`, "ritem")).join("")}</section>
   <section><div class="rh"><h3>Rekaman terbaru</h3><span class="chip u">Member</span></div>
-    ${DATA.rekaman.map(r => `<button class="ritem" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu)">${ic("play")}</span><span><span class="t">${esc(r.judul)}</span><span class="m">${esc(r.durasi)} · contoh</span></span>${ic("kunci", "s")}</button>`).join("")}</section>
+    ${DATA.rekaman.map(r => `<button class="ritem" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu)">${ic("play")}</span><span><span class="t">${esc(r.judul)}</span><span class="m">${esc(r.durasi)}</span></span>${ic("kunci", "s")}</button>`).join("")}</section>
   <section class="kartu" style="background:var(--latar);box-shadow:none"><b>Untuk sekolah &amp; lembaga</b><p style="font-size:13.5px;color:var(--redup)">GuruSiap untuk semua guru, atau sistem khusus yang bekerja otomatis.</p><button class="tombol garis kecil" data-go="sekolah">Lihat</button></section>`;
 wire($("#rail"));
 $("#home-btn").addEventListener("click", () => buka("beranda"));
@@ -664,23 +661,23 @@ function bukaDok(id) {
     ${ext(APP + p.path, `GuruSiap Umum ${ic("luar", "s")}`, "tombol")}${ext(APP_JSIT + p.path, `GuruSiap Terpadu · JSIT ${ic("luar", "s")}`, "tombol garis")}<button class="tombol garis" data-go="komunitas" data-to="paket">Hemat kredit dengan member</button>`);
 }
 function sheetKredit() {
-  sheet("Kredit & langganan", `<div class="saldo" style="margin:0"><div><div class="lbl">SALDO KREDIT · CONTOH</div><div class="n">${DATA.saldoContoh}</div></div></div>
+  sheet("Kredit & langganan", `<div class="saldo" style="margin:0"><div><div class="lbl">SALDO KREDIT</div><div class="n"><span style="font-size:18px">Cek di aplikasi</span></div></div>${ext(APP + "/kredit", `Buka`, "isi")}</div>
     <h3 style="font-size:17px">Beli kredit sekali bayar</h3>
     <div class="kartu rows">${DATA.paketKredit.map(p => ext(APP + "/kredit", `<span class="ri" style="background:var(--kuning)">${ic("dompet")}</span><span><b>${esc(p.nama)}</b><small>${rp(p.harga)} · QRIS, e-wallet, VA</small></span>${ic("luar")}`, "row")).join("")}</div>
     <h3 style="font-size:17px">Atau langganan, kredit masuk tiap bulan</h3>
-    <div class="kartu rows">${DATA.paket.map(p => `<button class="row" data-bayar="${p.id}"><span class="ri" style="background:${p.id === "eksklusif" ? "var(--kuning)" : "var(--biru)"}">${ic("bintang")}</span><span><b>${esc(p.nama)} · ${p.kredit} kredit/bln</b><small>${rp(p.bulan)}/bulan · usulan</small></span>${ic("kanan")}</button>`).join("")}</div>`);
+    <div class="kartu rows">${DATA.paket.map(p => `<button class="row" data-bayar="${p.id}"><span class="ri" style="background:${p.id === "eksklusif" ? "var(--kuning)" : "var(--biru)"}">${ic("bintang")}</span><span><b>${esc(p.nama)} · ${p.kredit} kredit/bln</b><small>${rp(p.bulan)}/bulan</small></span>${ic("kanan")}</button>`).join("")}</div>`);
 }
 function bayar(id) {
   const p = DATA.paket.find(x => x.id === id);
   sheet(`Gabung ${p.nama}`, `<div class="kartu"><div class="price"><strong>${rp(p[periode])}</strong><span>/${periode}</span></div><ul class="cek">${p.poin.map(x => `<li>${ic("cek")}${esc(x)}</li>`).join("")}</ul></div>
-    <ol><li>Pilih metode: QRIS, e-wallet, atau virtual account</li><li>Bayar lewat payment gateway yang sudah terpasang di GuruSiap</li><li>Status member dan ${p.kredit} kredit masuk otomatis, tanpa menunggu admin</li></ol>
-    <button class="tombol ${id === "eksklusif" ? "kuning" : "biru"}" data-demo>Lanjut bayar</button>`, bg => bg.querySelector("[data-demo]").addEventListener("click", () => toast("Demo: pembayaran aktif setelah fitur member dipasang")));
+    <ol><li>Ketuk tombol di bawah untuk chat WhatsApp</li><li>Kak Deny kirimkan cara pembayaran</li><li>Status member dan ${p.kredit} kredit aktif setelah pembayaran dikonfirmasi</li></ol>
+    ${ext(wa(`Halo Kak Deny, saya mau gabung member ${p.nama} (per ${periode}).`), `${ic("chat")}Lanjut via WhatsApp`, `tombol ${id === "eksklusif" ? "kuning" : "biru"}`)}`);
 }
-function kunci(nama) { sheet(nama, `<p style="font-weight:600">${esc(nama)} khusus member. Di versi asli, terbuka otomatis setelah langganan aktif.</p><button class="tombol kuning" data-go="komunitas" data-to="paket">Lihat paket member</button>`); }
+function kunci(nama) { sheet(nama, `<p style="font-weight:600">${esc(nama)} khusus member. Terbuka setelah langganan member aktif.</p><button class="tombol kuning" data-go="komunitas" data-to="paket">Lihat paket member</button>`); }
 function pasang() {
   if (pendingInstall) { pendingInstall.prompt(); pendingInstall = null; return; }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  sheet("Pasang aplikasi", ios ? `<ol><li>Ketuk tombol <b>Bagikan</b> di Safari</li><li>Pilih <b>Tambahkan ke Layar Utama</b></li><li>Ketuk <b>Tambah</b></li></ol>` : `<p style="font-weight:600">Di versi asli, tombol ini membuka jendela <b>Pasang aplikasi</b> bawaan Chrome, lalu ikon GuruSiap muncul di layar utama HP.</p><p class="contoh">Halaman ini demo, jadi pemasangan belum aktif.</p>`);
+  sheet("Pasang aplikasi", ios ? `<ol><li>Ketuk tombol <b>Bagikan</b> di Safari</li><li>Pilih <b>Tambahkan ke Layar Utama</b></li><li>Ketuk <b>Tambah</b></li></ol>` : `<ol><li>Ketuk menu <b>⋮</b> di kanan atas Chrome</li><li>Pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b></li><li>Ketuk <b>Tambah</b></li></ol>`);
 }
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); pendingInstall = e; });
 
