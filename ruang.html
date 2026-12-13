@@ -11,7 +11,7 @@
 <style>
 /* VOICE everyday product: aplikasi kerja guru yang rapi, tenang, dan ramah
    IDEA dasbor guru seperti aplikasi belajar modern: banner sambutan berpola, kartu putih, menu samping
-   PICTURE banner biru GuruSiap dengan pola geometris, kartu perangkat dengan ikon berwarna lembut
+   PICTURE banner biru muda bertitik dengan ilustrasi doodle (Open Doodles, CC0), kartu perangkat dengan ikon berwarna lembut
    COLOUR latar #F3F5FA, kartu putih, tinta #17213A, biru GuruSiap #6EA8FF untuk banner, biru tegas #2F66D0 untuk tombol, warna lembut kuning/pink/ungu/tosca sebagai penanda
    TYPE Plus Jakarta Sans 800 judul, 500/600 isi
    LAYOUT laptop: menu samping 248px, isi tengah, panel kanan 320px; HP: satu kolom dengan menu bawah */
@@ -320,6 +320,14 @@ textarea.in{min-height:110px;resize:vertical}
   .m-only{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- gaya doodle (ilustrasi: Open Doodles, Pablo Stanley, CC0) ---- */
+.hero{background:radial-gradient(#2F66D033 2px,transparent 2.5px) 0 0/22px 22px,#DCEBFF}
+.hero .tombol.tr{background:#fff;color:#14325E;border:2px solid #14325E}
+.hero .tombol.putih,.hero .tombol.putih:hover{background:#2F66D0;color:#fff}
+.hero h1{text-decoration:underline;text-decoration-color:#FFC83D;text-decoration-thickness:6px;text-underline-offset:6px;text-decoration-skip-ink:none;color:#14325E}
+.hero .art{max-width:280px}
+@media(min-width:900px){.hero .art{max-width:380px}}
 </style>
 </head>
 <body>
@@ -339,7 +347,7 @@ textarea.in{min-height:110px;resize:vertical}
       <span class="ttl" id="ttl" hidden></span>
       <button class="ib" id="btn-cari" aria-label="Cari"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       <button class="ib" id="btn-menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="who"><img src="img/pola-avatar.svg" alt=""><span><b>Bapak/Ibu Guru</b><small>Gratis</small></span></div>
+      <div class="who"><img src="img/doodle-avatar.svg" alt=""><span><b>Bapak/Ibu Guru</b><small>Gratis</small></span></div>
     </header>
     <main id="app"></main>
   </div>
@@ -471,7 +479,7 @@ const V = {};
 V.beranda = () => `
   <section class="hero"><div class="tx"><span class="eb">KURIKULUM MERDEKA · PEMBELAJARAN MENDALAM</span><h1>Selamat datang, Bapak/Ibu Guru</h1><p>Perangkat ajar jadi dalam hitungan menit, siap diunduh Word dan PDF.</p>
     <div class="btns"><button class="tombol putih" data-dok="modul">${ic("buku", "s")}Buat Modul Ajar</button><button class="tombol tr" data-go="komunitas" data-to="paket">Jadi member</button></div></div>
-    <img class="art" src="img/pola-banner.svg" alt=""></section>
+    <img class="art" src="img/doodle-clumsy.svg" alt=""></section>
   <label class="search">${ic("cari")}<input id="q" type="search" placeholder="Cari perangkat, alat kelas, live…" autocomplete="off" aria-label="Cari"><button class="go" type="button" data-go="perangkat" aria-label="Buka perangkat">${ic("kanan")}</button></label>
   <div class="results" id="res" hidden></div>
   <div class="stats">
@@ -520,7 +528,7 @@ V.komunitas = () => `
 
 V.profil = () => `
   <div class="vh"><h1>Profil</h1><p>Akun, kredit, langganan, dan bantuan.</p></div>
-  <section class="kartu login mx"><img src="img/pola-avatar.svg" alt=""><h2>Masuk ke GuruSiap</h2><p>Akun baru langsung dapat kredit gratis. Masuk dengan Google atau email.</p>
+  <section class="kartu login mx"><img src="img/doodle-avatar.svg" alt=""><h2>Masuk ke GuruSiap</h2><p>Akun baru langsung dapat kredit gratis. Masuk dengan Google atau email.</p>
     ${ext(APP + "/masuk", `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.7 9.3 5.9 12 5.9z"/></svg>Masuk dengan Google`, "gbtn")}
     <p style="font-size:12.5px">Tombol ini membuka GuruSiap yang asli.</p></section>
   <section class="kartu pasang mx"><img src="img/logo-umum.svg" alt=""><div><b style="font:700 16px var(--fj)">Pasang aplikasi</b><br><small style="font-weight:600;color:var(--redup)">Buka dari layar utama HP</small></div><button class="tombol kecil" id="btn-pasang">${ic("unduh", "s")}Pasang</button></section>
