@@ -351,11 +351,12 @@ textarea.in{min-height:110px;resize:vertical}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-{
+(async () => {
 /* ================= UBAH ISI DI SINI SAJA ================= */
 const APP = "https://gurusiap.pages.dev";          // GuruSiap Umum (situs terpisah)
 const APP_JSIT = "https://gurusiap-terpadu.pages.dev"; // GuruSiap Terpadu untuk JSIT (situs terpisah)
 const DATA = {
+  grupInfo: "", // link undangan grup WhatsApp; kosong = chat WA ke Deny
   whatsapp: "6285895732319", tiktok: "https://www.tiktok.com/@denypm.id", pengguna: "823",
   saldoContoh: 12,
   // Alat AI yang sudah ada di GuruSiap (harga kredit sesuai aplikasi)
@@ -505,7 +506,7 @@ V.kelas = () => `
 V.komunitas = () => `
   <div class="vh"><h1 class="dtc-h"><img src="img/dtc-biru.svg" alt="">Digital Teacher Club</h1><p>Grup info, live praktik, rekaman, dan paket member.</p></div>
   <section class="kartu mx rows">
-    ${ext(wa("Halo Kak Deny, saya mau gabung grup info GuruSiap (gratis)."), `<span class="ri" style="background:var(--wa)">${ic("chat")}</span><span><b>Grup info gratis</b><small>Jadwal live, alat baru, dan pengumuman</small></span>${ic("luar")}`, "row")}
+    ${ext(DATA.grupInfo || wa("Halo Kak Deny, saya mau gabung grup info GuruSiap (gratis)."), `<span class="ri" style="background:var(--wa)">${ic("chat")}</span><span><b>Grup info gratis</b><small>Jadwal live, alat baru, dan pengumuman</small></span>${ic("luar")}`, "row")}
     <button class="row" data-scroll="paket"><span class="ri" style="background:var(--kuning)">${ic("bintang")}</span><span><b>Paket member</b><small>Benefit dan perbandingan</small></span>${ic("kanan")}</button>
   </section>
   <section class="sec" id="live-k">${sh("Live praktik 2× sebulan", "", "AI untuk mengajar · otomasi administrasi")}${jadwal()}</section>
@@ -743,8 +744,20 @@ function angka(root) {
   });
 }
 
+/* Isi dari panel admin (/admin). Kalau gagal dimuat, isi bawaan DATA yang dipakai. */
+try {
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 2500);
+  const r = await fetch("/api/konten", { signal: ctl.signal });
+  const K = r.ok ? await r.json() : {};
+  if (K.umum?.whatsapp) DATA.whatsapp = K.umum.whatsapp;
+  if (K.umum?.pengguna) DATA.pengguna = K.umum.pengguna;
+  if (K.umum?.grupInfo) DATA.grupInfo = K.umum.grupInfo;
+  for (const k of ["paket", "paketKredit", "live", "rekaman"]) if (Array.isArray(K[k]) && K[k].length) DATA[k] = K[k];
+  const baris = DATA.banding.find(b => b[0] === "Kredit bulanan");
+  if (baris) DATA.paket.forEach((p, i) => { if (i < 2) baris[i + 2] = String(p.kredit); });
+} catch {}
 render(location.hash.slice(1) || "beranda");
-}
+})();
 </script>
 </body>
 </html>
