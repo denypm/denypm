@@ -1,20 +1,25 @@
 // Alat bersama untuk API panel admin denypm.
-// Binding yang dibutuhkan di Cloudflare Pages (Settings → Bindings / Variables):
-//   KONTEN          : KV namespace tempat isi situs disimpan
-//   ADMIN_PASSWORD  : secret, kata sandi panel admin
-//   SESSION_SECRET  : secret, kunci acak untuk menandatangani cookie login
+// Pengaturan di Cloudflare Pages (Settings → Bindings / Variables and Secrets):
+//   KONTEN           : KV namespace tempat isi situs disimpan
+//   SESSION_SECRET   : secret, kunci acak untuk menandatangani cookie login
+//   GOOGLE_CLIENT_ID : ID klien OAuth Google (publik) untuk tombol "Masuk dengan Google"
+//   ADMIN_EMAIL      : email Google yang boleh jadi admin (boleh beberapa, pisahkan koma)
+//   ADMIN_PASSWORD   : (opsional) secret, kata sandi cadangan bila Google tidak bisa dipakai
 
 export const COOKIE = "dpm_admin";
+export const PENANDA = "dpm_admin_ada"; // cookie biasa (tanpa rahasia) agar halaman tahu perlu menampilkan mode admin
 const UMUR_SESI = 7 * 24 * 3600; // 7 hari
 
-export const json = (data, status = 200, extra = {}) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra },
-  });
+export const json = (data, status = 200, extra = {}) => {
+  const headers = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+  for (const [k, v] of Object.entries(extra)) for (const x of [].concat(v)) headers.append(k, x);
+  return new Response(JSON.stringify(data), { status, headers });
+};
 
 const enc = new TextEncoder();
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+const b64u = s => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s => atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
 
 async function hmac(secret, msg) {
   const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -30,27 +35,74 @@ export async function samaAman(a, b) {
   return beda === 0;
 }
 
+export const pakaiGoogle = env => Boolean(env.GOOGLE_CLIENT_ID && env.ADMIN_EMAIL);
 export function siap(env) {
-  return Boolean(env.KONTEN && env.ADMIN_PASSWORD && env.SESSION_SECRET);
+  return Boolean(env.KONTEN && env.SESSION_SECRET && (pakaiGoogle(env) || env.ADMIN_PASSWORD));
+}
+export const emailAdmin = env => String(env.ADMIN_EMAIL || "").split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
+
+// Cookie sesi: <kedaluwarsa>.<siapa (base64url)>.<tanda tangan>
+export async function buatCookie(env, siapa) {
+  const exp = Math.floor(Date.now() / 1000) + UMUR_SESI, w = b64u(siapa);
+  const sig = await hmac(env.SESSION_SECRET, `admin.${exp}.${w}`);
+  return [
+    `${COOKIE}=${exp}.${w}.${sig}; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=${UMUR_SESI}`,
+    `${PENANDA}=1; Path=/; Secure; SameSite=Lax; Max-Age=${UMUR_SESI}`,
+  ];
 }
 
-export async function buatCookie(env) {
-  const exp = Math.floor(Date.now() / 1000) + UMUR_SESI;
-  const sig = await hmac(env.SESSION_SECRET, `admin.${exp}`);
-  return `${COOKIE}=${exp}.${sig}; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=${UMUR_SESI}`;
-}
+export const hapusCookie = () => [
+  `${COOKIE}=; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=0`,
+  `${PENANDA}=; Path=/; Secure; SameSite=Lax; Max-Age=0`,
+];
 
-export const hapusCookie = () => `${COOKIE}=; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
-
+// Mengembalikan nama/email admin bila sesi sah, atau false.
 export async function sudahMasuk(request, env) {
   if (!siap(env)) return false;
   const raw = request.headers.get("cookie") || "";
-  const m = raw.match(new RegExp(`(?:^|;\\s*)${COOKIE}=(\\d+)\\.([a-f0-9]{64})`));
+  const m = raw.match(new RegExp(`(?:^|;\\s*)${COOKIE}=(\\d+)\\.([A-Za-z0-9_-]+)\\.([a-f0-9]{64})`));
   if (!m) return false;
   const exp = Number(m[1]);
   if (!(exp > Date.now() / 1000)) return false;
-  return samaAman(m[2], await hmac(env.SESSION_SECRET, `admin.${exp}`));
+  if (!(await samaAman(m[3], await hmac(env.SESSION_SECRET, `admin.${exp}.${m[2]}`)))) return false;
+  const siapa = unb64u(m[2]);
+  // Email yang dicabut dari ADMIN_EMAIL langsung kehilangan akses.
+  if (siapa !== "sandi" && !emailAdmin(env).includes(siapa)) return false;
+  return siapa;
 }
+
+/* ---------------- Masuk dengan Google ---------------- */
+let kunciGoogle = { exp: 0, keys: [] };
+async function ambilKunciGoogle(ambil = fetch) {
+  if (kunciGoogle.exp > Date.now()) return kunciGoogle.keys;
+  const r = await ambil("https://www.googleapis.com/oauth2/v3/certs");
+  if (!r.ok) throw new Error("Tidak bisa menghubungi Google");
+  const maxAge = Number((r.headers.get("cache-control") || "").match(/max-age=(\d+)/)?.[1]) || 3600;
+  kunciGoogle = { exp: Date.now() + maxAge * 1000, keys: (await r.json()).keys };
+  return kunciGoogle.keys;
+}
+
+// Periksa ID token dari tombol Google. Mengembalikan email (huruf kecil) bila sah.
+export async function cekTokenGoogle(token, clientId, ambil = fetch) {
+  const bagian = String(token || "").split(".");
+  if (bagian.length !== 3) throw new Error("Token Google tidak valid");
+  const [h, p, sig] = bagian;
+  let kepala, isi;
+  try { kepala = JSON.parse(unb64u(h)); isi = JSON.parse(unb64u(p)); } catch { throw new Error("Token Google tidak valid"); }
+  if (kepala.alg !== "RS256") throw new Error("Token Google tidak valid");
+  const jwk = (await ambilKunciGoogle(ambil)).find(k => k.kid === kepala.kid);
+  if (!jwk) throw new Error("Kunci Google tidak dikenal");
+  const kunci = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ttd = Uint8Array.from(unb64u(sig), c => c.charCodeAt(0));
+  if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", kunci, ttd, enc.encode(`${h}.${p}`)))) throw new Error("Tanda tangan Google tidak sah");
+  const kini = Date.now() / 1000;
+  if (!["accounts.google.com", "https://accounts.google.com"].includes(isi.iss)) throw new Error("Penerbit token salah");
+  if (isi.aud !== clientId) throw new Error("Token bukan untuk situs ini");
+  if (!(isi.exp > kini - 60)) throw new Error("Token Google kedaluwarsa");
+  if (isi.email_verified !== true && isi.email_verified !== "true") throw new Error("Email Google belum terverifikasi");
+  return String(isi.email || "").toLowerCase();
+}
+export const _ujiReset = () => { kunciGoogle = { exp: 0, keys: [] }; };
 
 // Tolak permintaan tulis dari situs lain (lapisan tambahan selain SameSite=Strict).
 export function asalSama(request) {
