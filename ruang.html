@@ -395,6 +395,16 @@ ol.lap li{font-variant-numeric:tabular-nums;font-weight:700}
 a.tool{text-decoration:none}
 .sumber{font-size:12.5px;color:var(--redup);padding:8px var(--gut) 0;margin:0}
 @media(max-width:480px){.skor>div{grid-template-columns:minmax(0,1fr) 40px 52px 40px 40px;}.skor .ikb.x{display:none}.komp>div{grid-template-columns:minmax(0,1fr) 72px 72px}.statg b{font-size:18px}}
+
+.imb{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.imb div{background:var(--putih);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid}
+.imb small{font-size:12px;font-weight:700;color:var(--redup)}.imb b{font:800 18px var(--fj);overflow-wrap:anywhere}
+.tombol.benar{background:#E9F7EF;border-color:#30A46C;color:#1E7B4A}.tombol.salah{background:#FDECEC;border-color:#E5484D;color:#C62828}
+ol.struktur{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+ol.struktur li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;column-gap:10px;background:var(--putih);border:1px solid var(--line);border-radius:14px;padding:10px}
+ol.struktur li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800}
+ol.struktur b{font-size:16px}ol.struktur span{font-size:14px;color:var(--redup)}
+.statg{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
 </style>
 </head>
 <body>
@@ -463,6 +473,9 @@ const DATA = {
 /* ========================================================= */
 
 const IK = {
+  potong: '<path d="M6 4v16M18 4v16M12 7v2M12 11v2M12 15v2"/>',
+  pantun: '<path d="M4 6h10M4 10h14M4 14h10M4 18h14"/><path d="M18 5l2 2-2 2"/>',
+  imbuhan: '<path d="M4 12h6M7 9v6"/><rect x="12" y="6" width="9" height="12" rx="2"/>',
   penuh: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   suara: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   papan: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l4-4 4 4M7 13l3-3 2 2 4-4"/>',
@@ -545,11 +558,20 @@ const ALAT = [
   { id: "kartu", nama: "Kartu Soal", ik: "kartu", w: "var(--biru)", free: true, k: "main", ket: "Pertanyaan, ketuk untuk jawaban" },
   { id: "huruf", nama: "Acak Kata", ik: "huruf", w: "var(--kuning)", free: true, k: "main", ket: "Tebak kata dari huruf acak" },
   { id: "hitungcepat", nama: "Hitung Cepat", ik: "tambah", w: "var(--tosca)", free: true, k: "main", ket: "Latihan + − × ÷" },
+  { id: "baku", nama: "Kata Baku", ik: "cek", w: "var(--biru)", free: true, k: "bahasa", ket: "Kuis baku atau tidak baku" },
+  { id: "suku", nama: "Pemenggal Suku Kata", ik: "potong", w: "var(--kuning)", free: true, k: "bahasa", ket: "Contoh: ba-ha-sa" },
+  { id: "pantun", nama: "Cek Pantun", ik: "pantun", w: "var(--tosca)", free: true, k: "bahasa", ket: "Rima a-b-a-b dan suku kata" },
+  { id: "imbuhan", nama: "Pembentuk Imbuhan", ik: "imbuhan", w: "var(--pink)", free: true, k: "bahasa", ket: "meN-, peN-, ber-, ter-, ke-an" },
+  { id: "struktur", nama: "Struktur Teks", ik: "lkpd", w: "var(--ungu)", free: true, k: "bahasa", ket: "12 jenis teks dan kaidahnya" },
+  { id: "kem", nama: "Kecepatan Membaca", ik: "stopwatch", w: "var(--oranye)", free: true, k: "bahasa", ket: "Kata per menit dan KEM" },
+  { id: "hitungkata", nama: "Penghitung Kata", ik: "olah", w: "var(--biru)", free: true, k: "bahasa", ket: "Kata, kalimat, paragraf" },
+  { id: "rantai", nama: "Rantai Kata", ik: "antre", w: "var(--kuning)", free: true, k: "bahasa", ket: "Sambung kata dari suku akhir" },
+  { id: "kbbi", nama: "Cari di KBBI", ik: "buku", w: "var(--tosca)", free: true, k: "bahasa", ket: "Arti kata dan pedoman EYD" },
   { id: "kuis", nama: "Kuis Cepat", ik: "kuis", w: "var(--ungu)", ai: true, k: "ai" },
   { id: "lkpd", nama: "LKPD Kilat", ik: "lkpd", w: "var(--pink)", ai: true, k: "ai" },
   { id: "refleksi", nama: "Lembar Refleksi", ik: "refleksi", w: "var(--tosca)", ai: true, k: "ai" },
 ];
-const KAT_ALAT = [["kelola", "Kelola kelas", "Waktu, suara, dan perintah kerja"], ["acak", "Acak & giliran", "Adil untuk semua siswa"], ["nilai", "Nilai & administrasi", "Hemat waktu rekap"], ["main", "Permainan & latihan", "Bikin kelas lebih hidup"]];
+const KAT_ALAT = [["kelola", "Kelola kelas", "Waktu, suara, dan perintah kerja"], ["acak", "Acak & giliran", "Adil untuk semua siswa"], ["nilai", "Nilai & administrasi", "Hemat waktu rekap"], ["main", "Permainan & latihan", "Bikin kelas lebih hidup"], ["bahasa", "Bahasa Indonesia", "Kaidah kebahasaan, membaca, dan menulis"]];
 /* Simulasi PhET Interactive Simulations, University of Colorado Boulder (CC BY 4.0). Dibuka di situs PhET. */
 const PHET = [
   ["forces-and-motion-basics", "Gaya dan Gerak", "IPA · Fisika"], ["circuit-construction-kit-dc", "Rangkaian Listrik DC", "IPA · Fisika"],
@@ -1166,6 +1188,176 @@ function papan(root) {
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => cv.addEventListener(ev, () => gambar = false));
   root.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { warna = b.dataset.c; root.querySelectorAll("[data-c]").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
   root.querySelector("#bersih").addEventListener("click", () => { const r = cv.getBoundingClientRect(); cx.fillStyle = "#fff"; cx.fillRect(0, 0, r.width, r.height); });
+}
+
+
+/* ---------- alat Bahasa Indonesia ---------- */
+const VOK = "aiueo";
+function sukuKata(w) {
+  // Perkiraan pemenggalan menurut kaidah EYD: V-KV, VK-KV, VK-KKV, V-V; ng/ny/kh/sy dihitung satu konsonan.
+  const s = w.toLowerCase().replace(/[^a-zé-]/g, "").replace(/é/g, "e");
+  if (!s) return [];
+  if (s.includes("-")) return s.split("-").flatMap(sukuKata);
+  const u = []; for (let i = 0; i < s.length;) { const d = s.slice(i, i + 2); if (["ng", "ny", "kh", "sy"].includes(d)) { u.push(d); i += 2; } else u.push(s[i++]); }
+  const v = x => VOK.includes(x), hasil = []; let cur = "", i = 0;
+  const vi = u.map((x, j) => v(x) ? j : -1).filter(j => j >= 0);
+  if (!vi.length) return [s];
+  for (let k = 0; k < vi.length; k++) {
+    const a = vi[k], b = vi[k + 1];
+    if (b === undefined) { cur += u.slice(i).join(""); hasil.push(cur); break; }
+    const kons = b - a - 1;
+    const diftong = kons === 0 && b === u.length - 1 && ["ai", "au", "oi", "ei"].includes(u[a] + u[b]);
+    if (diftong) { cur += u.slice(i).join(""); hasil.push(cur); break; }
+    const gugus = kons === 2 && "bpdtgkf".includes(u[a + 1]) && "rl".includes(u[a + 2]);
+    const potong = kons <= 1 || gugus ? a + 1 : a + 2;
+    cur += u.slice(i, potong).join(""); hasil.push(cur); cur = ""; i = potong;
+  }
+  return hasil;
+}
+const BAKU = [["aktivitas", "aktifitas"], ["analisis", "analisa"], ["apotek", "apotik"], ["atlet", "atlit"], ["cabai", "cabe"], ["cendekiawan", "cendikiawan"], ["detail", "detil"], ["ekstrem", "ekstrim"], ["frekuensi", "frekwensi"], ["hakikat", "hakekat"], ["hipotesis", "hipotesa"], ["ijazah", "ijasah"], ["imbau", "himbau"], ["jadwal", "jadual"], ["jenazah", "jenasah"], ["karier", "karir"], ["kategori", "katagori"], ["kualitas", "kwalitas"], ["kuitansi", "kwitansi"], ["lembap", "lembab"], ["metode", "metoda"], ["nasihat", "nasehat"], ["objek", "obyek"], ["paham", "faham"], ["praktik", "praktek"], ["risiko", "resiko"], ["sistem", "sistim"], ["teknik", "tehnik"], ["telanjur", "terlanjur"], ["utang", "hutang"], ["zaman", "jaman"], ["silakan", "silahkan"], ["sekadar", "sekedar"], ["Februari", "Pebruari"], ["November", "Nopember"], ["mengubah", "merubah"], ["antre", "antri"], ["asas", "azas"], ["azan", "adzan"], ["izin", "ijin"], ["kalbu", "qalbu"], ["konkret", "kongkrit"], ["napas", "nafas"], ["nomor", "nomer"], ["provinsi", "propinsi"], ["rezeki", "rejeki"], ["subjek", "subyek"], ["survei", "survey"], ["teladan", "tauladan"], ["ustaz", "ustadz"], ["miliar", "milyar"], ["jenderal", "jendral"], ["Jumat", "Jum'at"], ["standar", "standard"], ["kreatif", "kreatip"], ["andal", "handal"], ["embus", "hembus"], ["sekretaris", "sekertaris"], ["kosakata", "kosa kata"], ["olahraga", "olah raga"]];
+const TEKS = {
+  "Deskripsi": [["Identifikasi", "Gambaran umum objek yang dideskripsikan"], ["Deskripsi bagian", "Rincian bagian objek: bentuk, warna, suasana"], ["Simpulan / kesan", "Kesan penulis terhadap objek (boleh tidak ada)"]], "_Deskripsi": "Kata sifat, kata kerja mental, majas, dan kata yang melibatkan pancaindra.",
+  "Prosedur": [["Tujuan", "Hasil yang ingin dicapai"], ["Alat dan bahan", "Yang perlu disiapkan"], ["Langkah-langkah", "Urutan cara mengerjakan"], ["Penutup", "Simpulan atau saran (boleh tidak ada)"]], "_Prosedur": "Kalimat perintah, kata kerja tindakan, konjungsi urutan (pertama, kemudian, setelah itu), keterangan cara dan jumlah.",
+  "Laporan hasil observasi": [["Pernyataan umum", "Definisi dan klasifikasi objek"], ["Deskripsi bagian", "Ciri dan bagian objek secara rinci"], ["Deskripsi manfaat", "Kegunaan objek (boleh tidak ada)"], ["Simpulan", "Ringkasan isi laporan"]], "_Laporan hasil observasi": "Istilah teknis, kata kerja relasional (adalah, merupakan), kalimat definisi, bahasa objektif.",
+  "Eksplanasi": [["Identifikasi fenomena", "Peristiwa alam atau sosial yang dijelaskan"], ["Rangkaian kejadian", "Proses terjadinya, sebab dan akibat"], ["Ulasan", "Komentar atau simpulan"]], "_Eksplanasi": "Konjungsi kausal (sebab, karena, akibatnya) dan kronologis (kemudian, lalu), istilah ilmiah, kata kerja material.",
+  "Eksposisi": [["Tesis", "Pendapat penulis tentang suatu isu"], ["Argumentasi", "Alasan dan fakta pendukung"], ["Penegasan ulang", "Mempertegas pendapat di akhir"]], "_Eksposisi": "Kata teknis, konjungsi (selain itu, oleh karena itu), kata kerja mental (berpendapat, meyakini), data dan fakta.",
+  "Persuasi": [["Pengenalan isu", "Masalah yang diangkat"], ["Rangkaian argumen", "Alasan yang meyakinkan"], ["Pernyataan ajakan", "Ajakan kepada pembaca atau pendengar"], ["Penegasan kembali", "Menguatkan ajakan"]], "_Persuasi": "Kata ajakan (mari, ayo, sebaiknya, hendaknya), kata teknis, konjungsi penguat.",
+  "Narasi / cerpen": [["Abstrak", "Ringkasan inti cerita (boleh tidak ada)"], ["Orientasi", "Pengenalan tokoh, latar waktu dan tempat"], ["Komplikasi", "Munculnya masalah hingga puncak konflik"], ["Evaluasi", "Konflik mulai mengarah ke penyelesaian"], ["Resolusi", "Penyelesaian masalah"], ["Koda", "Pesan atau amanat cerita"]], "_Narasi / cerpen": "Kata kerja tindakan, konjungsi waktu (lalu, kemudian, ketika), kalimat langsung (dialog), kata sifat untuk menggambarkan tokoh.",
+  "Anekdot": [["Abstraksi", "Gambaran awal cerita"], ["Orientasi", "Latar dan tokoh"], ["Krisis", "Kejadian lucu atau janggal"], ["Reaksi", "Tanggapan terhadap krisis"], ["Koda", "Penutup atau sindiran"]], "_Anekdot": "Kalimat retoris, konjungsi waktu, kalimat langsung, unsur lucu yang mengandung kritik.",
+  "Berita": [["Judul", "Singkat, menarik, mewakili isi"], ["Teras berita", "Paragraf pertama berisi inti 5W + 1H"], ["Tubuh berita", "Rincian peristiwa"], ["Ekor berita", "Informasi tambahan"]], "_Berita": "Bahasa baku dan ringkas, kalimat langsung dari narasumber, keterangan waktu dan tempat, objektif.",
+  "Negosiasi": [["Orientasi", "Pembuka, salam"], ["Pengajuan", "Menyampaikan keinginan"], ["Penawaran", "Tawar-menawar hingga ada titik temu"], ["Persetujuan", "Kesepakatan kedua pihak"], ["Penutup", "Salam penutup"]], "_Negosiasi": "Kalimat santun, kalimat persuasif, kalimat bersyarat (jika, apabila), kalimat tanya.",
+  "Ulasan / resensi": [["Identitas", "Judul, penulis, penerbit, tahun"], ["Orientasi", "Gambaran umum karya"], ["Sinopsis / tafsiran isi", "Ringkasan isi"], ["Evaluasi", "Kelebihan dan kekurangan"], ["Rangkuman", "Simpulan dan rekomendasi"]], "_Ulasan / resensi": "Kata sifat penilaian, konjungsi penerang (bahkan, apalagi), kata kerja mental.",
+  "Pantun": [["Larik 1–2: sampiran", "Biasanya tentang alam, tidak berhubungan langsung dengan isi"], ["Larik 3–4: isi", "Pesan atau maksud pantun"], ["Rima a-b-a-b", "Bunyi akhir larik 1 = larik 3, larik 2 = larik 4"], ["8–12 suku kata", "Setiap larik"]], "_Pantun": "Satu bait empat larik, bersajak a-b-a-b. Gunakan alat Cek Pantun untuk memeriksa.",
+};
+
+Object.assign(ALAT_UI, {
+  baku: () => [`<div class="big kecil" id="bq" style="font-size:clamp(20px,5vw,30px)">Pilih kata yang baku</div><div class="two" id="bp"></div><p class="papan-sub" id="bs">Skor 0 dari 0</p><button class="tombol garis" id="bn">Soal berikutnya</button><p class="contoh">Sumber: KBBI dan Pedoman EYD.</p>`, baku],
+  suku: () => [`<label class="fl" for="sk">Kata atau kalimat<input class="in" id="sk" value="${esc(ambil("suku", "Pendidikan karakter instrumen"))}"></label><div class="papan-teks" id="sv"></div><p class="papan-sub" id="sn"></p><p class="contoh">Pemenggalan otomatis mengikuti kaidah umum EYD dan bisa keliru pada kata berimbuhan atau serapan. Cek ulang di KBBI.</p>`, suku],
+  pantun: () => [`<label class="fl" for="pt">Tulis pantun 4 larik<textarea class="in" id="pt" rows="4">${esc(ambil("pantun", "Pergi ke pasar membeli tomat\nPulangnya mampir ke rumah paman\nRajin belajar sepanjang hayat\nAgar kelak menjadi teladan"))}</textarea></label><div class="out" id="pc"></div>`, pantun],
+  imbuhan: () => [`<label class="fl" for="kd">Kata dasar<input class="in" id="kd" value="tulis" autocapitalize="off"></label><div class="chips">${["tulis", "pukul", "sapu", "kirim", "baca", "ajar", "rawat", "cat", "gambar", "kerja"].map(k => `<button data-k="${k}">${k}</button>`).join("")}</div><div class="imb" id="ih"></div><p class="contoh">Dibentuk otomatis menurut kaidah peluluhan meN- dan peN-. Tidak semua bentukan lazim dipakai, cek di KBBI.</p>`, imbuhan],
+  hitungkata: () => [`<label class="fl" for="ht">Tempel atau ketik tulisan siswa<textarea class="in" id="ht" rows="7" placeholder="Tempel teks di sini"></textarea></label><div class="statg" id="hs"></div>`, hitungkata],
+  kem: () => [`<label class="fl" for="kt">Tempel teks bacaan (untuk menghitung jumlah kata)<textarea class="in" id="kt" rows="4"></textarea></label><div class="two"><label class="fl" for="kj2">Jumlah kata<input class="in" id="kj2" type="number" min="1" value="300"></label><label class="fl" for="kb2">Pemahaman (benar / jumlah soal)<span style="display:flex;gap:6px"><input class="in" id="kbn" type="number" min="0" value="8"><input class="in" id="kbs" type="number" min="1" value="10"></span></label></div><div class="big" id="kw2">00:00</div><div class="two"><button class="tombol" id="kmulai">Mulai baca</button><button class="tombol garis" id="kulang">Ulang</button></div><div class="out" id="kh2">Tekan Mulai saat siswa mulai membaca, tekan lagi saat selesai.</div>`, kem],
+  struktur: () => [`<div class="chips" id="tj">${Object.keys(TEKS).filter(k => k[0] !== "_").map((k, i) => `<button data-t="${esc(k)}" aria-pressed="${i === 0}">${esc(k)}</button>`).join("")}</div><div id="tv"></div>`, struktur],
+  rantai: () => [`<p class="contoh">Kata berikutnya harus diawali suku kata terakhir kata sebelumnya. Contoh: buku → kupu → pukul.</p><div class="papan-teks" id="rk">Mulai dengan kata apa saja</div><div class="two"><input class="in" id="ri" placeholder="Ketik kata" autocapitalize="off" aria-label="Kata berikutnya"><button class="tombol" id="rb">Sambung</button></div><div class="out" id="rl"></div><button class="tombol garis" id="rr">Mulai ulang</button>`, rantai],
+  kbbi: () => [`<label class="fl" for="kq2">Cari arti kata<input class="in" id="kq2" placeholder="misalnya: literasi" autocapitalize="off"></label><a class="tombol" id="kg" href="https://kbbi.kemdikbud.go.id/" target="_blank" rel="noopener">Buka di KBBI</a><a class="tombol garis" href="https://ejaan.kemdikbud.go.id/" target="_blank" rel="noopener">Pedoman EYD</a><p class="contoh">KBBI dan EYD resmi dari Badan Bahasa, dibuka di tab baru.</p>`, kbbi],
+});
+
+function baku(root) {
+  let skor = 0, total = 0, soal = acak(BAKU), i = 0;
+  const tampil = () => {
+    const [b, s] = soal[i % soal.length], op = Math.random() < .5 ? [b, s] : [s, b];
+    root.querySelector("#bp").innerHTML = op.map(x => `<button class="tombol garis besar" data-w="${esc(x)}">${esc(x)}</button>`).join("");
+    root.querySelector("#bq").textContent = "Mana yang baku?";
+  };
+  root.querySelector("#bp").addEventListener("click", e => {
+    const t = e.target.closest("[data-w]"); if (!t || root.querySelector("#bp").dataset.sudah) return;
+    const [b] = soal[i % soal.length], ok = t.dataset.w === b; total++; if (ok) skor++;
+    root.querySelector("#bp").dataset.sudah = 1;
+    root.querySelectorAll("[data-w]").forEach(x => x.classList.add(x.dataset.w === b ? "benar" : "salah"));
+    root.querySelector("#bq").textContent = ok ? "Benar!" : `Yang baku: ${b}`; (ok ? BUNYI.benar : BUNYI.salah)();
+    root.querySelector("#bs").textContent = `Skor ${skor} dari ${total}`;
+  });
+  root.querySelector("#bn").addEventListener("click", () => { i++; delete root.querySelector("#bp").dataset.sudah; tampil(); });
+  tampil();
+}
+function suku(root) {
+  const inp = root.querySelector("#sk");
+  const upd = () => { simpan("suku", inp.value); const k = inp.value.split(/\s+/).filter(Boolean).map(w => sukuKata(w)); root.querySelector("#sv").textContent = k.map(x => x.join("-")).join("  ") || "…"; root.querySelector("#sn").textContent = k.length ? `${k.reduce((a, x) => a + x.length, 0)} suku kata` : ""; };
+  inp.addEventListener("input", upd); upd();
+}
+function rimaAkhir(l) { const w = l.trim().split(/\s+/).pop() || "", s = sukuKata(w).pop() || ""; const m = s.match(/[aiueo].*$/); return m ? m[0] : s; }
+function pantun(root) {
+  const ta = root.querySelector("#pt");
+  const upd = () => {
+    simpan("pantun", ta.value); const L = ta.value.split("\n").map(x => x.trim()).filter(Boolean), pc = root.querySelector("#pc");
+    if (L.length !== 4) { pc.innerHTML = `<b>Pantun harus 4 larik</b><span>Sekarang ${L.length} larik.</span>`; return; }
+    const sk = L.map(l => l.split(/\s+/).reduce((a, w) => a + sukuKata(w).length, 0)), r = L.map(rimaAkhir);
+    const okS = sk.every(n => n >= 8 && n <= 12), r13 = r[0].slice(-2) === r[2].slice(-2), r24 = r[1].slice(-2) === r[3].slice(-2);
+    pc.innerHTML = L.map((l, i) => `<span>${i + 1}. ${esc(l)} <b style="color:${sk[i] >= 8 && sk[i] <= 12 ? "#1E7B4A" : "#C62828"}">(${sk[i]} suku kata, akhiran -${esc(r[i])})</b></span>`).join("") +
+      `<span>${okS ? "✅" : "⚠️"} Jumlah suku kata ${okS ? "sudah 8–12 per larik" : "harus 8–12 per larik"}</span><span>${r13 && r24 ? "✅ Rima a-b-a-b sudah tepat" : `⚠️ Rima belum a-b-a-b${!r13 ? " (larik 1 dan 3 belum sama bunyi akhirnya)" : ""}${!r24 ? " (larik 2 dan 4 belum sama bunyi akhirnya)" : ""}`}</span>`;
+  };
+  ta.addEventListener("input", upd); upd();
+}
+function bentuk(awalan, d) {
+  const w = d.toLowerCase().trim(), satu = sukuKata(w).length === 1, k2 = w.slice(0, 2), kluster = /^[bcdfghjklmnpqrstvwxyz]{2}/.test(w) && !["ng", "ny", "sy", "kh"].includes(k2);
+  if (awalan === "meN" || awalan === "peN") {
+    const b = awalan === "meN" ? "me" : "pe";
+    if (satu) return b + "nge" + w;
+    if (/^[aiueo]/.test(w)) return b + "ng" + w;
+    if (w[0] === "k" && !kluster && k2 !== "kh") return b + "ng" + w.slice(1);
+    if (/^(g|h|kh)/.test(w) || w[0] === "k") return b + "ng" + w;
+    if (w[0] === "p" && !kluster) return b + "m" + w.slice(1);
+    if (/^[bfv]/.test(w) || w[0] === "p") return b + "m" + w;
+    if (w[0] === "t" && !kluster) return b + "n" + w.slice(1);
+    if (/^(d|c|j|z|sy)/.test(w) || w[0] === "t") return b + "n" + w;
+    if (w[0] === "s" && !kluster) return b + "ny" + w.slice(1);
+    if (w[0] === "s") return b + "n" + w;
+    return b + w;
+  }
+  if (awalan === "ber") { if (w === "ajar") return "belajar"; if (w[0] === "r" || /^[^aiueo]er$/.test(sukuKata(w)[0] || "")) return "be" + w; return "ber" + w; }
+  if (awalan === "ter") return w[0] === "r" ? "te" + w : "ter" + w;
+  if (awalan === "per") return w[0] === "r" ? "pe" + w : "per" + w;
+  return awalan + w;
+}
+function imbuhan(root) {
+  const kd = root.querySelector("#kd");
+  const upd = () => {
+    const w = kd.value.trim().toLowerCase().replace(/[^a-z]/g, ""); if (!w) { root.querySelector("#ih").innerHTML = ""; return; }
+    const me = bentuk("meN", w), pe = bentuk("peN", w);
+    const r = [["meN-", me], ["meN-kan", me + "kan"], ["meN-i", me + "i"], ["di-", "di" + w], ["di-kan", "di" + w + "kan"], ["ber-", bentuk("ber", w)], ["ter-", bentuk("ter", w)], ["peN-", pe], ["peN-an", pe + "an"], ["per-an", bentuk("per", w) + "an"], ["ke-an", "ke" + w + "an"], ["-an", w + "an"]];
+    root.querySelector("#ih").innerHTML = r.map(([a, h]) => `<div><small>${a}</small><b>${esc(h)}</b></div>`).join("");
+  };
+  kd.addEventListener("input", upd);
+  root.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => { kd.value = b.dataset.k; upd(); }));
+  upd();
+}
+const hitungTeks = t => { const kata = t.match(/[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*/gu) || []; return { kata: kata.length, kalimat: (t.match(/[^.!?]+[.!?]+/g) || (t.trim() ? [t] : [])).length, paragraf: t.split(/\n\s*\n/).filter(x => x.trim()).length, huruf: t.replace(/\s/g, "").length, unik: new Set(kata.map(x => x.toLowerCase())).size }; };
+function hitungkata(root) {
+  const ta = root.querySelector("#ht");
+  const upd = () => { const h = hitungTeks(ta.value); root.querySelector("#hs").innerHTML = [[h.kata, "Kata"], [h.kalimat, "Kalimat"], [h.paragraf, "Paragraf"], [h.huruf, "Karakter"], [h.unik, "Kata berbeda"], [h.kalimat ? (h.kata / h.kalimat).toFixed(1).replace(".", ",") : 0, "Kata/kalimat"], [Math.max(1, Math.round(h.kata / 200)), "Menit baca"]].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(""); };
+  ta.addEventListener("input", upd); upd();
+}
+function kem(root) {
+  let mulai = 0, ms = 0, t; const w = root.querySelector("#kw2"), btn = root.querySelector("#kmulai");
+  const fmt = x => `${dua(Math.floor(x / 60000))}:${dua(Math.floor(x / 1000) % 60)}`;
+  nanti(() => clearInterval(t));
+  root.querySelector("#kt").addEventListener("input", e => { const n = hitungTeks(e.target.value).kata; if (n) root.querySelector("#kj2").value = n; });
+  const hasil = () => {
+    const kata = +root.querySelector("#kj2").value || 0, b = +root.querySelector("#kbn").value || 0, s = +root.querySelector("#kbs").value || 1, mnt = ms / 60000;
+    if (!mnt) return; const kpm = kata / mnt, pk = Math.min(1, b / s);
+    root.querySelector("#kh2").innerHTML = `<div class="statg"><div><b>${Math.round(kpm)}</b><span>Kata/menit</span></div><div><b>${Math.round(pk * 100)}%</b><span>Pemahaman</span></div><div><b>${Math.round(kpm * pk)}</b><span>KEM</span></div><div><b>${fmt(ms)}</b><span>Waktu</span></div></div><span>KEM (kecepatan efektif membaca) = kata per menit × persentase pemahaman.</span>`;
+  };
+  btn.addEventListener("click", () => {
+    if (t) { clearInterval(t); t = null; ms = Date.now() - mulai; w.textContent = fmt(ms); btn.textContent = "Mulai baca"; hasil(); return; }
+    mulai = Date.now(); btn.textContent = "Selesai"; t = setInterval(() => w.textContent = fmt(Date.now() - mulai), 250);
+  });
+  ["#kj2", "#kbn", "#kbs"].forEach(s => root.querySelector(s).addEventListener("input", hasil));
+  root.querySelector("#kulang").addEventListener("click", () => { clearInterval(t); t = null; ms = 0; w.textContent = "00:00"; btn.textContent = "Mulai baca"; root.querySelector("#kh2").textContent = "Tekan Mulai saat siswa mulai membaca, tekan lagi saat selesai."; });
+}
+function struktur(root) {
+  const tampil = k => { root.querySelector("#tv").innerHTML = `<ol class="struktur">${TEKS[k].map(([j, d]) => `<li><b>${esc(j)}</b><span>${esc(d)}</span></li>`).join("")}</ol><div class="out"><b>Kaidah kebahasaan</b><span>${esc(TEKS["_" + k])}</span></div>`; };
+  root.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { root.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); tampil(b.dataset.t); }));
+  tampil(Object.keys(TEKS)[0]);
+}
+function rantai(root) {
+  let rantai = []; const ri = root.querySelector("#ri");
+  const tampil = () => {
+    const akhir = rantai.length ? sukuKata(rantai.at(-1)).pop() : "";
+    root.querySelector("#rk").textContent = rantai.length ? `Kata berikutnya diawali “${akhir}”` : "Mulai dengan kata apa saja";
+    root.querySelector("#rl").innerHTML = rantai.length ? `<span>${rantai.map(esc).join(" → ")}</span><b>${rantai.length} kata</b>` : "Belum ada kata.";
+  };
+  const tambah = () => {
+    const w = ri.value.trim().toLowerCase(); if (!w) return;
+    if (rantai.includes(w)) { BUNYI.salah(); return toast("Kata itu sudah dipakai"); }
+    if (rantai.length) { const akhir = sukuKata(rantai.at(-1)).pop(); if (!w.startsWith(akhir)) { BUNYI.salah(); return toast(`Harus diawali “${akhir}”`); } }
+    rantai.push(w); ri.value = ""; BUNYI.tik(); tampil(); ri.focus();
+  };
+  root.querySelector("#rb").addEventListener("click", tambah); ri.addEventListener("keydown", e => { if (e.key === "Enter") tambah(); });
+  root.querySelector("#rr").addEventListener("click", () => { rantai = []; tampil(); }); tampil();
+}
+function kbbi(root) {
+  const q = root.querySelector("#kq2"), a = root.querySelector("#kg");
+  q.addEventListener("input", () => { const w = q.value.trim(); a.href = w ? `https://kbbi.kemdikbud.go.id/entri/${encodeURIComponent(w)}` : "https://kbbi.kemdikbud.go.id/"; });
 }
 
 /* Isi dari panel admin (/admin). Kalau gagal dimuat, isi bawaan DATA yang dipakai. */
