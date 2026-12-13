@@ -405,6 +405,31 @@ ol.struktur li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;c
 ol.struktur li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800}
 ol.struktur b{font-size:16px}ol.struktur span{font-size:14px;color:var(--redup)}
 .statg{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+/* game kit */
+.gbar .tombol{width:auto}
+.sheet:fullscreen .big.kecil{font-size:min(10vw,16vh)}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.tombol.kecil{padding:8px 12px;font-size:14px;min-height:0}
+.benar-b{background:#1E7B4A!important;color:#fff!important;border-color:#1E7B4A!important}
+.salah-b{background:#C62828!important;color:#fff!important;border-color:#C62828!important}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.pg{grid-template-columns:1fr}}
+.pg .tombol{flex-direction:row;min-height:56px;padding:10px 14px;justify-content:flex-start;text-align:left;white-space:normal;gap:10px}
+.pg .tombol span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--biru-l);font-weight:800;font-size:15px}
+.pg .tombol.benar{background:#E4F6EC;border-color:#1E7B4A;color:#14532D}
+.pg .tombol.salah{background:#FDE8E8;border-color:#C62828;color:#7F1D1D}
+.redup{opacity:.45}
+.jodoh{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jodoh>div{display:grid;gap:8px;align-content:start}
+.jodoh button{font:600 15px/1.3 inherit;font-family:inherit;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--putih);color:inherit;cursor:pointer;overflow-wrap:anywhere}
+.jodoh button.pilih{border-color:var(--biru);background:var(--biru-l)}
+.jodoh button.cocok{border-color:#1E7B4A;background:#E4F6EC;color:#14532D;cursor:default}
+.jodoh button.keliru{border-color:#C62828;background:#FDE8E8;animation:goyang .3s}
+@keyframes goyang{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+details.ubah{border:1px dashed var(--line);border-radius:14px;padding:10px 14px}
+details.ubah summary{cursor:pointer;font-weight:800}
+details.ubah[open]{display:grid;gap:10px}
+.big.kecil{font-size:clamp(28px,8vw,56px);letter-spacing:.12em;overflow-wrap:anywhere;text-align:center}
 </style>
 </head>
 <body>
@@ -519,6 +544,8 @@ const IK = {
   kunci: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   ai: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
   kanan: '<path d="M9 6l6 6-6 6"/>',
+  kiri: '<path d="M15 6l-6 6 6 6"/>',
+  folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
   luar: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -641,6 +668,7 @@ V.kelas = () => `
   <div class="vh"><h1>Alat kelas</h1><p>${ALAT.length} alat untuk ditampilkan di proyektor. ${nFree} gratis untuk semua guru, tanpa daftar.</p></div>
   <section class="feat"><div><span class="chip">Paling sering dipakai</span><h3>Roda Putar Nama</h3><button class="tombol kecil" data-tool="roda">Buka alat</button></div><span class="roda" aria-hidden="true"></span></section>
   ${KAT_ALAT.map(([k, j, sub]) => `<section class="sec">${sh(j, "", sub)}<div class="grid3">${ALAT.filter(a => a.k === k).map(kartuAlat).join("")}</div></section>`).join("")}
+  <section class="sec" id="game-kit">${sh("Game kit per mapel", "", "Folder soal siap main di kelas. Soal bisa diubah")}<div class="grid3">${Object.entries(GAME).map(([m, g]) => `<button class="tool" data-mapel="${m}"><span class="kotak" style="background:${g.w}">${ic("folder")}</span><b>${esc(g.nama)}</b><span class="chip t">4 game</span></button>`).join("")}</div></section>
   <section class="sec">${sh("Simulasi sains PhET", "", "Gratis dari University of Colorado, bisa berbahasa Indonesia")}<div class="grid3">${PHET.map(([slug, n, m]) => ext(`https://phet.colorado.edu/en/simulations/${slug}`, `<span class="kotak" style="background:var(--tosca)">${ic("atom")}</span><b>${esc(n)}</b><span class="chip t">${esc(m)}</span>`, "tool")).join("")}</div><p class="sumber">Simulasi oleh PhET Interactive Simulations, University of Colorado Boulder, lisensi CC BY 4.0. Dibuka di situs PhET.</p></section>
   <section class="sec">${sh("Member &amp; AI", "", "Terbuka otomatis setelah jadi member")}<div class="grid3">${ALAT.filter(a => !a.free).map(kartuAlat).join("")}</div></section>`;
 
@@ -696,9 +724,286 @@ V.sekolah = () => `
     </form></section>`;
 
 /* ---------- pencarian ---------- */
+/* ---------- Game kit per mapel ---------- */
+const GAME_JENIS = [
+  ["bs", "Benar atau Salah", "cek", "Pernyataan, siswa menebak benar atau salah", "pernyataan | B atau S"],
+  ["pg", "Kuis Pilihan Ganda", "kuis", "4 pilihan jawaban, diacak otomatis", "soal | jawaban benar | pengecoh | pengecoh | pengecoh"],
+  ["tb", "Tebak Kata", "huruf", "Huruf diacak, ada petunjuk", "kata | petunjuk"],
+  ["ps", "Pasangkan", "kartu", "Jodohkan kiri dan kanan", "kiri | kanan"],
+];
+const GAME = {
+  mtk: { nama: "Matematika", w: "var(--biru)", ik: "tambah",
+    bs: `Bilangan prima terkecil adalah 2 | B
+Jumlah sudut dalam segitiga adalah 180° | B
+1/2 lebih kecil daripada 1/3 | S
+Persegi memiliki 4 sumbu simetri | B
+0,25 sama dengan 25% | B
+Hasil 7 × 8 adalah 54 | S
+Keliling persegi dengan sisi 5 cm adalah 25 cm | S
+91 adalah bilangan prima | S
+Akar kuadrat dari 144 adalah 12 | B
+Jajar genjang memiliki dua pasang sisi sejajar | B`,
+    pg: `KPK dari 4 dan 6 adalah… | 12 | 24 | 2 | 10
+FPB dari 12 dan 18 adalah… | 6 | 3 | 36 | 9
+Luas persegi panjang 8 cm × 5 cm adalah… | 40 cm² | 26 cm² | 13 cm² | 45 cm²
+3/4 dalam bentuk persen adalah… | 75% | 34% | 43% | 70%
+Banyak rusuk kubus adalah… | 12 | 6 | 8 | 10
+Hasil −5 + 8 adalah… | 3 | −3 | 13 | −13
+Bangun ruang beralas lingkaran dengan satu titik puncak adalah… | kerucut | tabung | bola | limas
+Rata-rata dari 6, 7, 8, 9 adalah… | 7,5 | 7 | 8 | 30
+Besar sudut siku-siku adalah… | 90° | 180° | 45° | 360°
+2³ sama dengan… | 8 | 6 | 9 | 5`,
+    tb: `pecahan | Bilangan berbentuk a/b
+diameter | Dua kali panjang jari-jari
+segitiga | Bangun datar bersisi tiga
+trapesium | Segi empat dengan sepasang sisi sejajar
+kelipatan | 3, 6, 9, 12 adalah … dari 3
+modus | Nilai yang paling sering muncul
+median | Nilai tengah data yang sudah diurutkan
+prisma | Bangun ruang dengan alas dan tutup yang sama dan sejajar`,
+    ps: `Luas persegi | s × s
+Luas persegi panjang | p × l
+Luas segitiga | ½ × a × t
+Luas lingkaran | π × r × r
+Luas jajar genjang | a × t
+Luas trapesium | ½ × (a + b) × t` },
+  bind: { nama: "Bahasa Indonesia", w: "var(--kuning)", ik: "buku",
+    bs: `Pantun terdiri atas sampiran dan isi | B
+Kata "apotik" adalah kata baku | S
+Teks prosedur berisi langkah-langkah melakukan sesuatu | B
+Huruf kapital dipakai di awal kalimat | B
+Majas personifikasi memberi sifat manusia pada benda mati | B
+Kalimat tanya diakhiri tanda seru | S
+Sinonim kata "cerdas" adalah "pandai" | B
+Antonim kata "tinggi" adalah "besar" | S
+Teras berita berisi unsur 5W + 1H | B
+Pantun bersajak a-a-b-b | S`,
+    pg: `Lawan kata "rajin" adalah… | malas | tekun | giat | pintar
+Kata baku yang tepat adalah… | praktik | praktek | paraktik | prektik
+Bagian cerpen yang memperkenalkan tokoh dan latar disebut… | orientasi | komplikasi | resolusi | koda
+Kata "menulis" berasal dari kata dasar… | tulis | nulis | menulis | ulis
+Ungkapan "buah tangan" berarti… | oleh-oleh | hasil kerja | tangan yang sakit | buah-buahan
+Kata "kampus" termasuk kelas kata… | benda | kerja | sifat | keterangan
+Pantun bersajak… | a-b-a-b | a-a-b-b | a-b-b-a | a-a-a-a
+Tanda baca di akhir kalimat perintah adalah… | tanda seru | tanda tanya | koma | titik dua
+Kalimat yang mengandung majas hiperbola adalah… | Tangisnya membanjiri seluruh kota | Angin berbisik lembut | Ia pergi ke pasar | Adik membaca buku
+Ungkapan "panjang tangan" berarti… | suka mencuri | suka menolong | tangannya panjang | rajin bekerja`,
+    tb: `sinonim | Kata yang maknanya sama
+antonim | Kata yang maknanya berlawanan
+paragraf | Kumpulan kalimat dengan satu gagasan utama
+sampiran | Dua larik pertama pantun
+majas | Gaya bahasa
+imbuhan | Awalan, sisipan, akhiran
+narasumber | Orang yang memberi informasi dalam berita
+puisi | Karya sastra berbait dan berlarik`,
+    ps: `buah tangan | oleh-oleh
+panjang tangan | suka mencuri
+ringan tangan | suka menolong
+besar kepala | sombong
+kambing hitam | orang yang disalahkan
+buah bibir | bahan pembicaraan` },
+  ipa: { nama: "IPA", w: "var(--tosca)", ik: "atom",
+    bs: `Tumbuhan membuat makanan melalui fotosintesis | B
+Air mendidih pada suhu 100 °C di permukaan laut | B
+Bulan memancarkan cahayanya sendiri | S
+Jantung manusia memiliki empat ruang | B
+Paus termasuk hewan mamalia | B
+Planet terdekat dengan Matahari adalah Venus | S
+Es mencair adalah perubahan wujud dari padat ke cair | B
+Kelelawar termasuk jenis burung | S
+Gravitasi menarik benda ke arah pusat Bumi | B
+Magnet dapat menarik semua jenis logam | S`,
+    pg: `Fotosintesis terutama terjadi di bagian… | daun | akar | batang | bunga
+Perubahan wujud dari gas menjadi cair disebut… | mengembun | menguap | membeku | menyublim
+Planet terbesar di tata surya adalah… | Jupiter | Saturnus | Bumi | Mars
+Ikan bernapas menggunakan… | insang | paru-paru | trakea | kulit
+Satuan gaya dalam SI adalah… | newton | joule | watt | pascal
+Hewan pemakan tumbuhan disebut… | herbivora | karnivora | omnivora | dekomposer
+Zat hijau daun disebut… | klorofil | stomata | xilem | floem
+Sumber energi utama bagi Bumi adalah… | Matahari | Bulan | angin | air
+Alat untuk mengukur suhu adalah… | termometer | barometer | higrometer | speedometer
+Rumus kimia air adalah… | H₂O | CO₂ | O₂ | NaCl`,
+    tb: `klorofil | Zat hijau daun
+gravitasi | Gaya tarik Bumi
+fotosintesis | Proses tumbuhan membuat makanan
+ekosistem | Hubungan makhluk hidup dengan lingkungannya
+herbivora | Hewan pemakan tumbuhan
+insang | Alat pernapasan ikan
+magnet | Benda yang dapat menarik besi
+mengembun | Perubahan wujud gas menjadi cair`,
+    ps: `jantung | memompa darah ke seluruh tubuh
+paru-paru | tempat pertukaran oksigen dan karbon dioksida
+ginjal | menyaring darah dan membentuk urine
+lambung | mencerna makanan
+otak | pusat pengatur tubuh
+kulit | pelindung tubuh dan mengeluarkan keringat` },
+  ips: { nama: "IPS", w: "var(--oranye)", ik: "sekolah",
+    bs: `Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945 | B
+Ibu kota Provinsi Jawa Barat adalah Bandung | B
+Indonesia terletak di antara Benua Asia dan Benua Australia | B
+Kegiatan menghasilkan barang atau jasa disebut konsumsi | S
+Candi Borobudur terletak di Jawa Tengah | B
+Danau Toba terletak di Sumatra Utara | B
+Koperasi berasaskan kekeluargaan | B
+Selat Sunda memisahkan Pulau Jawa dan Pulau Kalimantan | S
+Khatulistiwa membagi Bumi menjadi belahan utara dan selatan | B
+Sumpah Pemuda diikrarkan pada tahun 1945 | S`,
+    pg: `Proklamator kemerdekaan Indonesia adalah… | Soekarno dan Mohammad Hatta | Soekarno dan Sutan Sjahrir | Mohammad Hatta dan Ki Hajar Dewantara | Soedirman dan Soekarno
+Menyalurkan barang dari produsen ke konsumen disebut… | distribusi | produksi | konsumsi | investasi
+Ibu kota Provinsi Sumatra Barat adalah… | Padang | Medan | Pekanbaru | Jambi
+Sumpah Pemuda diikrarkan pada tahun… | 1928 | 1908 | 1945 | 1998
+Hari Pendidikan Nasional diperingati setiap tanggal… | 2 Mei | 20 Mei | 17 Agustus | 28 Oktober
+Hari Kebangkitan Nasional diperingati setiap tanggal… | 20 Mei | 2 Mei | 10 November | 1 Juni
+Peta menggambarkan permukaan Bumi pada bidang… | datar | bulat | lengkung | tiga dimensi
+Lembaga yang berwenang mengedarkan uang rupiah adalah… | Bank Indonesia | Kementerian Keuangan | OJK | Bank BRI
+Kerajaan Hindu tertua di Indonesia adalah… | Kutai | Majapahit | Sriwijaya | Mataram
+Pahlawan dari Aceh yang melawan Belanda adalah… | Cut Nyak Dhien | R.A. Kartini | Dewi Sartika | Martha Christina Tiahahu`,
+    tb: `proklamasi | Pernyataan kemerdekaan
+koperasi | Badan usaha berasas kekeluargaan
+distribusi | Penyaluran barang ke konsumen
+khatulistiwa | Garis lintang 0°
+sriwijaya | Kerajaan maritim di Sumatra
+musyawarah | Berunding untuk mufakat
+globalisasi | Mendunianya berbagai aspek kehidupan
+produsen | Pihak yang menghasilkan barang`,
+    ps: `Jawa Timur | Surabaya
+Bali | Denpasar
+Sulawesi Selatan | Makassar
+Kalimantan Timur | Samarinda
+Sumatra Utara | Medan
+Nusa Tenggara Barat | Mataram` },
+  ppkn: { nama: "Pendidikan Pancasila", w: "var(--pink)", ik: "bintang",
+    bs: `Pancasila terdiri atas lima sila | B
+Lambang sila ketiga adalah pohon beringin | B
+Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu | B
+Lambang sila kedua adalah bintang | S
+UUD 1945 disahkan pada 18 Agustus 1945 | B
+Musyawarah adalah pengamalan sila keempat | B
+Lambang negara Indonesia adalah Garuda Pancasila | B
+Lagu kebangsaan Indonesia adalah "Garuda Pancasila" | S
+Hari Lahir Pancasila diperingati setiap 1 Juni | B
+Gotong royong hanya dilakukan di sekolah | S`,
+    pg: `Lambang sila pertama adalah… | bintang | rantai | pohon beringin | kepala banteng
+Lambang sila keempat adalah… | kepala banteng | padi dan kapas | bintang | rantai
+Lambang sila kelima adalah… | padi dan kapas | pohon beringin | rantai | bintang
+Semboyan negara Indonesia adalah… | Bhinneka Tunggal Ika | Tut Wuri Handayani | Gotong Royong | Merdeka atau Mati
+Pencipta lagu Indonesia Raya adalah… | W.R. Supratman | Ismail Marzuki | C. Simanjuntak | Ibu Sud
+Jumlah bulu pada tiap sayap Garuda Pancasila adalah… | 17 | 8 | 19 | 45
+Menghormati teman yang berbeda agama mencerminkan sila ke… | 1 | 2 | 3 | 5
+Lembaga yang membentuk undang-undang bersama presiden adalah… | DPR | MA | BPK | KY
+Warna bendera Indonesia adalah… | merah putih | merah biru | putih merah | merah kuning
+Dasar negara Indonesia adalah… | Pancasila | UUD 1945 | Bhinneka Tunggal Ika | Proklamasi`,
+    tb: `musyawarah | Cara mengambil keputusan bersama
+toleransi | Sikap menghargai perbedaan
+gotong royong | Bekerja sama untuk kepentingan bersama
+demokrasi | Pemerintahan dari, oleh, dan untuk rakyat
+konstitusi | Undang-undang dasar
+beringin | Lambang sila ketiga
+garuda | Burung pada lambang negara
+persatuan | Inti sila ketiga`,
+    ps: `Sila pertama | bintang
+Sila kedua | rantai
+Sila ketiga | pohon beringin
+Sila keempat | kepala banteng
+Sila kelima | padi dan kapas` },
+  bing: { nama: "Bahasa Inggris", w: "var(--ungu)", ik: "chat",
+    bs: `"Apple" artinya apel | B
+The plural of "child" is "childs" | S
+"Monday" comes after "Sunday" | B
+The opposite of "big" is "small" | B
+"She go to school" is a correct sentence | S
+"Teacher" artinya guru | B
+There are 12 months in a year | B
+The past tense of "eat" is "ate" | B
+"Thirteen" sama dengan 30 | S
+"Yesterday" artinya besok | S`,
+    pg: `"Buku" dalam bahasa Inggris adalah… | book | look | cook | boot
+The past tense of "go" is… | went | goed | gone | going
+"Good morning" diucapkan pada… | pagi hari | malam hari | siang hari | saat tidur
+The opposite of "hot" is… | cold | warm | big | fast
+How many legs does a cat have? | four | two | six | eight
+I ___ a student. | am | is | are | be
+The day after Wednesday is… | Thursday | Tuesday | Friday | Monday
+"Kitchen" artinya… | dapur | kamar tidur | kamar mandi | ruang tamu
+The plural of "mouse" is… | mice | mouses | mousies | mices
+Jawaban yang tepat untuk "Thank you" adalah… | You're welcome | Good night | I'm sorry | See you`,
+    tb: `elephant | Gajah
+library | Perpustakaan
+teacher | Guru
+beautiful | Indah, cantik
+school | Sekolah
+breakfast | Sarapan
+umbrella | Payung
+yesterday | Kemarin`,
+    ps: `chair | kursi
+window | jendela
+river | sungai
+mountain | gunung
+happy | senang
+brave | berani` },
+};
+const pisah = t => t.split("\n").map(l => l.split("|").map(s => s.trim())).filter(x => x[0]);
+const soalGame = (m, j) => ambil(`game-${m}-${j}`, GAME[m][j]);
+function bukaMapel(m) {
+  const g = GAME[m];
+  sheet(`Game ${g.nama}`, `<p style="font-weight:600;margin:0">Pilih permainan. Soal bawaan bisa diubah sesuai materi kelas.</p><div class="kartu rows">${GAME_JENIS.map(([j, n, ik, ket]) => `<button class="row" data-main="${j}"><span class="ri" style="background:${g.w}">${ic(ik)}</span><span><b>${n}</b><small>${ket} · ${pisah(soalGame(m, j)).length} soal</small></span>${ic("kanan")}</button>`).join("")}</div>`,
+    root => root.querySelectorAll("[data-main]").forEach(b => b.addEventListener("click", () => mainGame(m, b.dataset.main))), { alat: true });
+}
+function mainGame(m, j) {
+  const g = GAME[m], [, nama, , , fmt] = GAME_JENIS.find(x => x[0] === j);
+  const isi = { bs: `<div class="papan-teks" id="gq"></div><div class="two"><button class="tombol besar benar-b" data-j="B">Benar</button><button class="tombol besar salah-b" data-j="S">Salah</button></div>`,
+    pg: `<div class="papan-teks" id="gq" style="font-size:clamp(22px,5vw,34px)"></div><div class="pg" id="gp"></div>`,
+    tb: `<div class="big kecil" id="gq"></div><p class="papan-sub" id="gh"></p><button class="tombol garis" id="glihat">Lihat jawaban</button>`,
+    ps: `<p class="contoh" style="margin:0">Ketuk satu di kiri, lalu pasangannya di kanan.</p><div class="jodoh"><div id="pk"></div><div id="pn"></div></div>` }[j];
+  sheet(`${nama} · ${g.nama}`, `<div class="gbar"><button class="tombol garis kecil" id="gkembali">${ic("kiri", "s")}Folder</button><span id="gs">Skor 0</span></div>${isi}<div class="two"><button class="tombol" id="gnext">${j === "ps" ? "Ronde baru" : "Soal berikutnya"}</button><button class="tombol garis" id="gacak">Ulang dari awal</button></div>
+    <details class="ubah"><summary>Ubah soal</summary><label class="fl" for="gt">Format: ${esc(fmt)}<textarea class="in" id="gt" rows="8">${esc(soalGame(m, j))}</textarea></label><div class="two"><button class="tombol garis" id="gsimpan">Simpan soal</button><button class="tombol garis" id="greset">Kembalikan soal bawaan</button></div></details>`,
+    root => gameJalan(root, m, j), { alat: true });
+}
+function gameJalan(root, m, j) {
+  let D = acak(pisah(soalGame(m, j))), i = 0, skor = 0, main = 0, jawab = false;
+  const S = s => root.querySelector(s), skr = () => S("#gs").textContent = `Skor ${skor} dari ${main}`;
+  const nilai = ok => { main++; if (ok) skor++; (ok ? BUNYI.benar : BUNYI.salah)(); skr(); };
+  S("#gkembali").addEventListener("click", () => bukaMapel(m));
+  const tampil = () => {
+    jawab = false; if (!D.length) { S("#gq") && (S("#gq").textContent = "Belum ada soal. Buka Ubah soal."); return; }
+    const d = D[i % D.length];
+    if (j === "bs") { S("#gq").textContent = d[0]; S("#gq").removeAttribute("data-w"); }
+    if (j === "pg") { S("#gq").textContent = d[0]; S("#gp").innerHTML = acak(d.slice(1, 5).filter(Boolean)).map((o, k) => `<button class="tombol garis besar" data-o="${esc(o)}"><span>${"ABCD"[k]}</span>${esc(o)}</button>`).join(""); }
+    if (j === "tb") { const w = d[0]; let s, n = 0; do { s = w.split(" ").map(x => acak(x.split("")).join("")).join("  "); } while (s === w && ++n < 9); S("#gq").textContent = s.toUpperCase(); S("#gh").textContent = `Petunjuk: ${d[1] || "-"} · ${w.replace(/ /g, "").length} huruf`; }
+    if (j === "ps") {
+      const set = acak(D).slice(0, 5); let pilih = null, benar = 0;
+      S("#pk").innerHTML = set.map((x, k) => `<button data-k="${k}">${esc(x[0])}</button>`).join("");
+      S("#pn").innerHTML = acak(set.map((x, k) => [x[1], k])).map(([t, k]) => `<button data-n="${k}">${esc(t || "-")}</button>`).join("");
+      S("#pk").onclick = e => { const b = e.target.closest("[data-k]"); if (!b || b.disabled) return; S("#pk").querySelectorAll("button").forEach(x => x.classList.toggle("pilih", x === b)); pilih = b.dataset.k; };
+      S("#pn").onclick = e => {
+        const b = e.target.closest("[data-n]"); if (!b || b.disabled || pilih == null) return;
+        const kiri = S(`#pk [data-k="${pilih}"]`);
+        if (b.dataset.n === pilih) { [kiri, b].forEach(x => { x.disabled = true; x.classList.remove("pilih"); x.classList.add("cocok"); }); nilai(true); if (++benar === set.length) toast("Semua pasangan benar!"); }
+        else { nilai(false); b.classList.add("keliru"); setTimeout(() => b.classList.remove("keliru"), 500); }
+        pilih = null;
+      };
+    }
+  };
+  if (j === "bs") root.querySelectorAll("[data-j]").forEach(b => b.addEventListener("click", () => {
+    if (jawab || !D.length) return; jawab = true; const d = D[i % D.length], ok = (d[1] || "").toUpperCase().startsWith(b.dataset.j); nilai(ok);
+    S("#gq").dataset.w = ok ? "hijau" : "merah"; S("#gq").textContent = `${ok ? "Tepat!" : "Kurang tepat."} Pernyataan ini ${(d[1] || "").toUpperCase().startsWith("B") ? "BENAR" : "SALAH"}.\n${d[0]}`;
+  }));
+  if (j === "pg") S("#gp").addEventListener("click", e => {
+    const b = e.target.closest("[data-o]"); if (!b || jawab) return; jawab = true; const d = D[i % D.length], ok = b.dataset.o === d[1]; nilai(ok);
+    S("#gp").querySelectorAll("[data-o]").forEach(x => x.classList.add(x.dataset.o === d[1] ? "benar" : x === b ? "salah" : "redup"));
+  });
+  if (j === "tb") S("#glihat").addEventListener("click", () => { const d = D[i % D.length]; if (d) { S("#gq").textContent = d[0].toUpperCase(); BUNYI.benar(); } });
+  S("#gnext").addEventListener("click", () => { i++; tampil(); });
+  S("#gacak").addEventListener("click", () => { D = acak(D); i = 0; skor = main = 0; skr(); tampil(); });
+  S("#gsimpan").addEventListener("click", () => { simpan(`game-${m}-${j}`, S("#gt").value); D = acak(pisah(S("#gt").value)); i = 0; skor = main = 0; skr(); tampil(); toast("Soal disimpan di perangkat ini"); });
+  S("#greset").addEventListener("click", () => { S("#gt").value = GAME[m][j]; S("#gsimpan").click(); });
+  tampil();
+}
+
 const INDEX = [
   ...DATA.perangkat.map(p => ({ t: p.nama, k: "Perangkat AI", ik: p.ik, dok: p.id, s: `${p.nama} ${p.ket} perangkat ai` })),
   ...ALAT.map(a => ({ t: a.nama, k: "Alat kelas", ik: a.ik, tool: a.id, s: `${a.nama} ${a.ket || ""} alat kelas ${a.ai ? "ai" : ""}` })),
+  ...Object.entries(GAME).map(([m, g]) => ({ t: `Game ${g.nama}`, k: "Game kit per mapel", ik: "folder", mapel: m, s: `game ${g.nama} kuis benar salah tebak kata pasangkan permainan` })),
   ...DATA.live.map(l => ({ t: l.judul, k: "Live", ik: "cal", go: "komunitas", to: "live-k", s: `${l.judul} ${l.jenis} live` })),
   { t: "Paket member", k: "Komunitas", ik: "bintang", go: "komunitas", to: "paket", s: "member premium eksklusif langganan harga komunitas" },
   { t: "Isi kredit", k: "Kredit", ik: "dompet", sheet: "kredit", s: "kredit isi beli saldo bayar" },
@@ -714,6 +1019,7 @@ function cari(q) {
     const x = hit[+b.dataset.hit];
     if (x.tool) return bukaAlat(x.tool);
     if (x.dok) return bukaDok(x.dok);
+    if (x.mapel) return bukaMapel(x.mapel);
     if (x.sheet) return sheetKredit();
     buka(x.go, { to: x.to });
   }));
@@ -744,6 +1050,7 @@ function render(tab, opt = {}) {
 function wire(root) {
   root.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { tutup(); buka(b.dataset.go, { to: b.dataset.to }); }));
   root.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => bukaAlat(b.dataset.tool)));
+  root.querySelectorAll("[data-mapel]").forEach(b => b.addEventListener("click", () => bukaMapel(b.dataset.mapel)));
   root.querySelectorAll("[data-dok]").forEach(b => b.addEventListener("click", () => bukaDok(b.dataset.dok)));
   root.querySelectorAll("[data-sheet=kredit]").forEach(b => b.addEventListener("click", sheetKredit));
   root.querySelectorAll("[data-kunci]").forEach(b => b.addEventListener("click", () => kunci(b.dataset.kunci)));
