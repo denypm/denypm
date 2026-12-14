@@ -28,3 +28,6 @@ untuk membuka halaman unduh (`/photobooth/unduh?id=…`) di HP mereka.
 - Opsional: isi secret `PHOTOBOOTH_KEY` agar hanya booth yang tahu kuncinya yang boleh mengunggah
   (kuncinya dimasukkan di ⚙ Pengaturan booth).
 - Nama acara, kamera, hitung mundur, dan lainnya diatur lewat tombol ⚙ di booth (tersimpan di perangkat itu).
+- Bingkai: Polos (pilih warna) atau 5 bingkai retro Gelar Karya Jenjang 5 (Koran, Majalah Retro, Poster Bioskop,
+  Kartu Pos, Piagam Kenangan) di `photobooth/bingkai-retro.js`. Bingkai retro untuk tata letak 1 Foto dan Grid 2×2;
+  teks acaranya diubah langsung di file tersebut.
