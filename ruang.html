@@ -430,6 +430,107 @@ details.ubah{border:1px dashed var(--line);border-radius:14px;padding:10px 14px}
 details.ubah summary{cursor:pointer;font-weight:800}
 details.ubah[open]{display:grid;gap:10px}
 .big.kecil{font-size:clamp(28px,8vw,56px);letter-spacing:.12em;overflow-wrap:anywhere;text-align:center}
+/* game seru */
+.sub-g{font:800 17px var(--fj);margin:4px 0 -4px}
+.seru{display:grid;gap:10px}
+.seru-k{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;text-align:left;padding:8px;border:2px solid var(--ink);border-radius:18px;background:var(--putih);color:inherit;font:inherit;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.seru-k:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.seru-k svg{width:120px;height:80px;border-radius:12px;display:block}
+.seru-k b{display:block;font:800 18px var(--fj)}.seru-k small{display:block;font-weight:600;color:var(--redup);margin-top:2px}
+@media(min-width:600px){.seru{grid-template-columns:repeat(3,1fr)}.seru-k{grid-template-columns:1fr}.seru-k svg{width:100%;height:auto}}
+.arena{position:relative;overflow:hidden;border-radius:18px;height:clamp(280px,44vh,500px);border:2px solid var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.arena.langit{height:clamp(340px,56vh,600px)}
+.sheet:fullscreen .arena{height:58vh}.sheet:fullscreen .arena.langit{height:80vh}
+.sheet:fullscreen .tanya-t{font-size:min(3.6vw,5.5vh)}.sheet:fullscreen .pg .tombol{font-size:22px;min-height:68px}
+.layar{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:rgba(255,255,255,.6);backdrop-filter:blur(3px);z-index:6;overflow:auto}
+.layar[hidden]{display:none}
+.layar-k{background:var(--putih);border-radius:20px;padding:16px;max-width:430px;width:100%;display:grid;gap:10px;text-align:center;border:2px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.layar-k p{margin:0;font-weight:600}
+.judul-g{font:800 26px/1.15 var(--fj)}
+.chip-m{border:2px solid var(--line);background:var(--putih);border-radius:999px;padding:6px 12px;font:700 14px var(--fj);cursor:pointer;color:inherit}
+.chip-m[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opsi-g,.pilih-misi{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.opsi-g>span{width:100%;font-size:13px;font-weight:700;color:var(--redup)}
+.tombol.besar-m{min-height:56px;font-size:18px}
+.mundur{position:absolute;inset:0;display:grid;place-items:center;font:800 min(28vw,130px)/1 var(--fj);color:#fff;-webkit-text-stroke:3px #14325E;text-shadow:0 6px 0 #14325E;z-index:7;pointer-events:none;animation:mundur .7s ease-out}
+@keyframes mundur{from{transform:scale(1.8);opacity:0}35%{opacity:1}to{transform:scale(1)}}
+.efek{position:absolute;transform:translate(-50%,-50%);font:800 22px var(--fj);pointer-events:none;animation:melayang .95s ease-out forwards;z-index:5;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 8px #fff}
+.efek.plus{color:#1E7B4A}.efek.min{color:#C62828}
+@keyframes melayang{to{transform:translate(-50%,-170%);opacity:0}}
+.serpih{position:absolute;width:9px;height:9px;margin:-4px;background:var(--w);border-radius:2px;pointer-events:none;transform:rotate(var(--a));animation:serpih .55s ease-out forwards}
+@keyframes serpih{to{transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(.4);opacity:0}}
+.konfeti{position:absolute;inset:0;pointer-events:none;z-index:8}
+.bintang-g{font-size:44px;letter-spacing:6px;color:#D8DEE8;line-height:1}.bintang-g .on{color:#F5B400;text-shadow:0 3px 0 #B8860B;display:inline-block;animation:pop .5s}
+.skor-besar{font:800 56px/1 var(--fj)!important}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}}
+.tanya{display:grid;gap:10px}.tanya:empty{display:none}
+.tanya-k{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tanya-k .tombol.kecil{margin-left:auto;width:auto}
+.badge-t{color:#fff;border-radius:999px;padding:6px 14px;font:800 15px var(--fj)}
+.tanya-t{font:800 clamp(18px,4.4vw,26px)/1.3 var(--fj);margin:0;text-align:center;background:var(--putih);border:2px solid var(--ink);border-radius:16px;padding:14px}
+.tanya-t small{display:block;font-size:13px;color:var(--redup);margin-bottom:4px}
+.pg.dua{grid-template-columns:1fr 1fr}
+.waktu-bar{flex:1;min-width:70px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.waktu-bar i{display:block;height:100%;width:100%;background:#F2711C;transition:width .1s linear}
+.hasil-g{display:grid;gap:8px;text-align:center}.hasil-g p{margin:0;font-weight:600}
+/* panjat pinang */
+.pinang{background:linear-gradient(to top,#6DBE5A 0 30px,#8FCF6E 30px 34px,transparent 34px),radial-gradient(circle at 88% 16%,#FFE066 0 26px,transparent 27px),linear-gradient(#8FD0FF,#E9F7FF)}
+.umbul{position:absolute;top:0;left:0;width:100%;height:14px;z-index:2}
+.jalur{position:absolute;inset:14px 0 0;display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.lane{position:relative;--dasar:40px;--naik:calc(100% - 30px - 58px - 70px);border-radius:16px;transition:background .3s}
+.lane.aktif{background:rgba(255,255,255,.45)}
+.hadiah{position:absolute;top:4px;left:50%;width:64px;margin-left:-32px;z-index:2}
+.hadiah svg{display:block;width:100%}
+.lane.juara .hadiah{animation:lompat .5s 4}
+@keyframes lompat{50%{transform:translateY(-12px) rotate(-6deg)}}
+.tiang{position:absolute;left:50%;top:30px;bottom:30px;width:14px;margin-left:-7px;border-radius:7px;background:repeating-linear-gradient(172deg,transparent 0 22px,rgba(255,255,255,.28) 22px 26px),linear-gradient(90deg,#5A3318,#C98A4B 38%,#FFE2B8 50%,#B0743A 62%,#5A3318);box-shadow:0 0 0 1.5px #14325E}
+.cincin{position:absolute;left:50%;width:22px;height:4px;margin-left:-11px;border-radius:2px;background:rgba(20,50,94,.35)}
+.pemanjat{position:absolute;left:50%;width:56px;height:58px;margin-left:-28px;bottom:calc(var(--dasar) + var(--naik) * var(--p));transition:bottom .75s cubic-bezier(.3,1.4,.6,1);z-index:3}
+.pemanjat svg{display:block;width:100%;height:100%}
+.pemanjat.naik svg{animation:panjat .3s 3}
+.pemanjat.licin{transition:bottom .5s cubic-bezier(.5,0,1,.6)}.pemanjat.licin svg{animation:goyang .3s 2}
+@keyframes panjat{50%{transform:translateY(-5px) scaleY(1.06)}}
+.nama-t{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);background:var(--putih);border-radius:999px;padding:2px 10px;font:700 13px var(--fj);white-space:nowrap;border:2.5px solid var(--c);z-index:3;transition:transform .2s}
+.lane.aktif .nama-t{transform:translateX(-50%) scale(1.12);background:var(--c);color:#fff}
+.peringkat{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
+.peringkat li{display:flex;align-items:center;gap:8px;font-weight:700;padding:6px 10px;border-radius:12px;background:var(--latar)}
+.peringkat li span{width:14px;height:14px;border-radius:50%}.peringkat li b{margin-left:auto}
+.peringkat li:first-child{background:#FFF3C4;font-size:18px}
+/* pecah balon */
+.langit{background:linear-gradient(to top,#7CC96B 0 18px,transparent 18px),linear-gradient(#7FC4FF,#DDF1FF)}
+.awan{position:absolute;width:110px;height:36px;background:#fff;border-radius:36px;opacity:.9;animation:awan 30s linear infinite alternate}
+.awan::before{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:#fff;top:-26px;left:20px}
+.awan.a1{top:24%;left:6%}.awan.a2{top:58%;right:4%;transform:scale(.75);animation-duration:40s}
+@keyframes awan{to{translate:60px 0}}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;z-index:4;font:800 20px var(--fj);pointer-events:none}
+.hud>*{background:var(--putih);border-radius:999px;padding:3px 12px;border:2px solid var(--ink);min-width:48px;text-align:center}
+.nyawa{color:#E5484D;letter-spacing:2px}.nyawa i{color:#CBD3DF;font-style:normal}
+.aturan{position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:4;background:#FFE066;border:2px solid var(--ink);border-radius:12px;padding:5px 14px;font:800 clamp(15px,3.6vw,24px)/1.2 var(--fj);text-align:center;width:max-content;max-width:90%;pointer-events:none}
+.aturan:empty{display:none}
+.lapis{position:absolute;inset:0;z-index:3}
+.balon{position:absolute;left:0;top:0;border:0;padding:0 10px;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.6) 0 9%,transparent 10%),var(--w);color:#fff;font:800 15px/1.15 var(--fj);display:grid;place-items:center;text-align:center;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.3);box-shadow:inset -8px -10px 0 rgba(0,0,0,.13);will-change:transform;overflow-wrap:anywhere}
+.balon::before{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:7px solid var(--w);transform:rotate(180deg)}
+.balon::after{content:"";position:absolute;top:calc(100% + 6px);left:50%;width:1.5px;height:40px;background:rgba(20,50,94,.4)}
+.sheet:fullscreen .balon{font-size:19px}
+/* brankas harta */
+.gudang{background:radial-gradient(ellipse at 50% 35%,#2D5185,#0E1D36 72%)}
+.gudang.kedip{animation:kedip .5s}.gudang.alarm{animation:kedip .6s 6}
+@keyframes kedip{50%{box-shadow:inset 0 0 0 999px rgba(229,72,77,.4)}}
+.led{position:absolute;top:10px;left:50%;transform:translateX(-50%);font:800 26px/1 ui-monospace,monospace;color:#FF5A5A;background:#000;padding:6px 14px;border-radius:8px;letter-spacing:2px;box-shadow:0 0 14px rgba(255,90,90,.5);z-index:3}
+.brankas{position:absolute;left:50%;top:56%;width:min(68%,290px,60vh);aspect-ratio:1/.92;transform:translate(-50%,-50%);perspective:900px}
+.brankas .isi{position:absolute;inset:0;border-radius:16px;background:#1A1F2B;border:10px solid #6B7A90;box-shadow:inset 0 0 30px #000;display:flex;flex-wrap:wrap;align-content:flex-end;align-items:flex-end;justify-content:center;gap:3px;padding:10%;overflow:hidden;transition:box-shadow 1s}
+.terbuka .isi{box-shadow:inset 0 0 60px rgba(245,197,24,.9)}
+.koin{flex:none;width:20%;height:auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6B0,#F5C518 45%,#B8860B);box-shadow:0 2px 0 #8A6408}
+.permata{flex:none;width:22%;aspect-ratio:1;background:linear-gradient(135deg,#9FF3FF,#2FA8E1 60%,#1565A8);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%)}
+.pintu{position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,#B9C5D6,#7D8CA3);border:3px solid #3A465A;transform-origin:left center;transition:transform 1.4s cubic-bezier(.3,1.25,.5,1);display:grid;place-items:center;align-content:center;gap:12%;box-shadow:inset 0 0 0 9px rgba(255,255,255,.18),0 16px 30px rgba(0,0,0,.45)}
+.terbuka .pintu{transform:rotateY(-108deg)}
+.sandi{display:flex;gap:5px}
+.slot{width:clamp(28px,7vw,44px);height:clamp(38px,9.5vw,56px);background:#0E1D36;color:#7CFFB2;border-radius:6px;display:grid;place-items:center;font:800 clamp(22px,6vw,34px)/1 ui-monospace,monospace;box-shadow:inset 0 2px 6px #000;text-shadow:0 0 8px rgba(124,255,178,.7)}
+.slot.buka{animation:pop .4s}
+.putar{width:34%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#3A465A 0 2deg,transparent 2deg 18deg),radial-gradient(circle,#E3E9F1 0 42%,#8A98AE 43% 72%,#5B6880 73%);border:4px solid #3A465A;position:relative;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.putar i{position:absolute;left:50%;top:4%;width:5px;height:24%;margin-left:-2.5px;background:#E5484D;border-radius:3px}
+.baut{position:absolute;width:10px;height:10px;border-radius:50%;background:#DDE4EE;box-shadow:inset -2px -2px 0 #6B7A90}
+.baut:nth-of-type(1){top:8px;left:8px}.baut:nth-of-type(2){top:8px;right:8px}.baut:nth-of-type(3){bottom:8px;left:8px}.baut:nth-of-type(4){bottom:8px;right:8px}
+.gagang{position:absolute;right:7%;top:50%;width:8px;height:26%;transform:translateY(-50%);background:#3A465A;border-radius:4px}
 </style>
 </head>
 <body>
@@ -668,7 +769,7 @@ V.kelas = () => `
   <div class="vh"><h1>Alat kelas</h1><p>${ALAT.length} alat untuk ditampilkan di proyektor. ${nFree} gratis untuk semua guru, tanpa daftar.</p></div>
   <section class="feat"><div><span class="chip">Paling sering dipakai</span><h3>Roda Putar Nama</h3><button class="tombol kecil" data-tool="roda">Buka alat</button></div><span class="roda" aria-hidden="true"></span></section>
   ${KAT_ALAT.map(([k, j, sub]) => `<section class="sec">${sh(j, "", sub)}<div class="grid3">${ALAT.filter(a => a.k === k).map(kartuAlat).join("")}</div></section>`).join("")}
-  <section class="sec" id="game-kit">${sh("Game kit per mapel", "", "Folder soal siap main di kelas. Soal bisa diubah")}<div class="grid3">${Object.entries(GAME).map(([m, g]) => `<button class="tool" data-mapel="${m}"><span class="kotak" style="background:${g.w}">${ic("folder")}</span><b>${esc(g.nama)}</b><span class="chip t">4 game</span></button>`).join("")}</div></section>
+  <section class="sec" id="game-kit">${sh("Game kit per mapel", "", "Folder soal siap main di kelas. Soal bisa diubah")}<div class="grid3">${Object.entries(GAME).map(([m, g]) => `<button class="tool" data-mapel="${m}"><span class="kotak" style="background:${g.w}">${ic("folder")}</span><b>${esc(g.nama)}</b><span class="chip t">3 game + kuis</span></button>`).join("")}</div></section>
   <section class="sec">${sh("Simulasi sains PhET", "", "Gratis dari University of Colorado, bisa berbahasa Indonesia")}<div class="grid3">${PHET.map(([slug, n, m]) => ext(`https://phet.colorado.edu/en/simulations/${slug}`, `<span class="kotak" style="background:var(--tosca)">${ic("atom")}</span><b>${esc(n)}</b><span class="chip t">${esc(m)}</span>`, "tool")).join("")}</div><p class="sumber">Simulasi oleh PhET Interactive Simulations, University of Colorado Boulder, lisensi CC BY 4.0. Dibuka di situs PhET.</p></section>
   <section class="sec">${sh("Member &amp; AI", "", "Terbuka otomatis setelah jadi member")}<div class="grid3">${ALAT.filter(a => !a.free).map(kartuAlat).join("")}</div></section>`;
 
@@ -732,7 +833,10 @@ const GAME_JENIS = [
   ["ps", "Pasangkan", "kartu", "Jodohkan kiri dan kanan", "kiri | kanan"],
 ];
 const GAME = {
-  mtk: { nama: "Matematika", w: "var(--biru)", ik: "tambah",
+  mtk: { balon: `Pecahkan bilangan prima | 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37 | 1, 4, 6, 8, 9, 10, 15, 21, 25, 27, 33, 39
+Pecahkan kelipatan 4 | 4, 8, 12, 16, 20, 24, 28, 32, 36, 40 | 6, 10, 14, 18, 22, 26, 30, 34, 38, 42
+Pecahkan yang senilai ½ | 2/4, 3/6, 4/8, 5/10, 6/12, 50%, 0,5, 7/14 | 1/3, 2/3, 3/4, 2/5, 1/4, 25%, 0,25, 3/5`,
+    nama: "Matematika", w: "var(--biru)", ik: "tambah",
     bs: `Bilangan prima terkecil adalah 2 | B
 Jumlah sudut dalam segitiga adalah 180° | B
 1/2 lebih kecil daripada 1/3 | S
@@ -767,7 +871,10 @@ Luas segitiga | ½ × a × t
 Luas lingkaran | π × r × r
 Luas jajar genjang | a × t
 Luas trapesium | ½ × (a + b) × t` },
-  bind: { nama: "Bahasa Indonesia", w: "var(--kuning)", ik: "buku",
+  bind: { balon: `Pecahkan kata baku | praktik, apotek, nasihat, sistem, jadwal, kualitas, risiko, objek, ijazah, aktif, kreatif, teknik | praktek, apotik, nasehat, sistim, jadual, kwalitas, resiko, obyek, ijasah, aktip, kreatip, tehnik
+Pecahkan kata kerja | berlari, menulis, membaca, makan, tidur, bernyanyi, menggambar, melompat | indah, meja, cepat, buku, pintar, sekolah, merah, tinggi
+Pecahkan kata berawalan meN- | menulis, membaca, menyapu, mengambil, memukul, menanam, mengecat | bermain, terjatuh, dibaca, pelari, kebun, ditulis, berlari`,
+    nama: "Bahasa Indonesia", w: "var(--kuning)", ik: "buku",
     bs: `Pantun terdiri atas sampiran dan isi | B
 Kata "apotik" adalah kata baku | S
 Teks prosedur berisi langkah-langkah melakukan sesuatu | B
@@ -802,7 +909,10 @@ ringan tangan | suka menolong
 besar kepala | sombong
 kambing hitam | orang yang disalahkan
 buah bibir | bahan pembicaraan` },
-  ipa: { nama: "IPA", w: "var(--tosca)", ik: "atom",
+  ipa: { balon: `Pecahkan hewan mamalia | paus, kelelawar, kucing, sapi, lumba-lumba, kambing, gajah, harimau | ayam, hiu, katak, ular, buaya, elang, kupu-kupu, penyu
+Pecahkan planet | Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus | Bulan, Matahari, Sirius, Halley, Andromeda, Polaris, Bima Sakti, meteor
+Pecahkan benda yang ditarik magnet | paku besi, jarum, peniti besi, mur baja, klip besi, gunting besi | penghapus, kertas, plastik, kayu, kaca, karet, kain, batu`,
+    nama: "IPA", w: "var(--tosca)", ik: "atom",
     bs: `Tumbuhan membuat makanan melalui fotosintesis | B
 Air mendidih pada suhu 100 °C di permukaan laut | B
 Bulan memancarkan cahayanya sendiri | S
@@ -837,7 +947,10 @@ ginjal | menyaring darah dan membentuk urine
 lambung | mencerna makanan
 otak | pusat pengatur tubuh
 kulit | pelindung tubuh dan mengeluarkan keringat` },
-  ips: { nama: "IPS", w: "var(--oranye)", ik: "sekolah",
+  ips: { balon: `Pecahkan ibu kota provinsi | Medan, Padang, Palembang, Bandung, Semarang, Surabaya, Denpasar, Makassar, Banjarmasin, Kupang | Bogor, Malang, Solo, Cirebon, Bukittinggi, Magelang, Garut, Sukabumi, Kediri, Tegal
+Pecahkan kegiatan produksi | bertani, menjahit baju, membuat roti, beternak, menangkap ikan, membuat kerajinan | membeli sepatu, memakai baju, makan nasi, menonton film, naik bus, membeli pulsa
+Pecahkan kerajaan Hindu-Buddha | Kutai, Tarumanegara, Sriwijaya, Majapahit, Singasari, Mataram Kuno, Kalingga | Demak, Samudra Pasai, Mataram Islam, Gowa-Tallo, Ternate, Tidore, Banten`,
+    nama: "IPS", w: "var(--oranye)", ik: "sekolah",
     bs: `Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945 | B
 Ibu kota Provinsi Jawa Barat adalah Bandung | B
 Indonesia terletak di antara Benua Asia dan Benua Australia | B
@@ -872,7 +985,10 @@ Sulawesi Selatan | Makassar
 Kalimantan Timur | Samarinda
 Sumatra Utara | Medan
 Nusa Tenggara Barat | Mataram` },
-  ppkn: { nama: "Pendidikan Pancasila", w: "var(--pink)", ik: "bintang",
+  ppkn: { balon: `Pecahkan sikap sesuai Pancasila | bergotong royong, menghormati teman, bermusyawarah, berdoa sebelum belajar, menolong teman, antre dengan tertib | mengejek teman, menyontek, buang sampah sembarangan, memaksakan pendapat, berkelahi, merusak fasilitas
+Pecahkan lambang sila Pancasila | bintang, rantai, pohon beringin, kepala banteng, padi dan kapas | burung merak, bulan sabit, matahari, gunung, ombak, keris, bunga melati
+Pecahkan hak siswa | mendapat pelajaran, memakai fasilitas sekolah, bertanya kepada guru, mendapat nilai, ikut ekstrakurikuler | mengerjakan PR, datang tepat waktu, memakai seragam, menjaga kebersihan, mematuhi tata tertib`,
+    nama: "Pendidikan Pancasila", w: "var(--pink)", ik: "bintang",
     bs: `Pancasila terdiri atas lima sila | B
 Lambang sila ketiga adalah pohon beringin | B
 Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu | B
@@ -906,7 +1022,10 @@ Sila kedua | rantai
 Sila ketiga | pohon beringin
 Sila keempat | kepala banteng
 Sila kelima | padi dan kapas` },
-  bing: { nama: "Bahasa Inggris", w: "var(--ungu)", ik: "chat",
+  bing: { balon: `Pecahkan nama hewan | cat, dog, bird, fish, horse, rabbit, elephant, monkey | table, apple, river, chair, house, pencil, shoe, cloud
+Pecahkan kata kerja (verb) | run, eat, swim, read, write, jump, sing, cook | happy, blue, tall, book, small, beautiful, door, red
+Pecahkan nama hari | Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday | January, March, May, morning, today, week, July, night`,
+    nama: "Bahasa Inggris", w: "var(--ungu)", ik: "chat",
     bs: `"Apple" artinya apel | B
 The plural of "child" is "childs" | S
 "Monday" comes after "Sunday" | B
@@ -944,11 +1063,6 @@ brave | berani` },
 };
 const pisah = t => t.split("\n").map(l => l.split("|").map(s => s.trim())).filter(x => x[0]);
 const soalGame = (m, j) => ambil(`game-${m}-${j}`, GAME[m][j]);
-function bukaMapel(m) {
-  const g = GAME[m];
-  sheet(`Game ${g.nama}`, `<p style="font-weight:600;margin:0">Pilih permainan. Soal bawaan bisa diubah sesuai materi kelas.</p><div class="kartu rows">${GAME_JENIS.map(([j, n, ik, ket]) => `<button class="row" data-main="${j}"><span class="ri" style="background:${g.w}">${ic(ik)}</span><span><b>${n}</b><small>${ket} · ${pisah(soalGame(m, j)).length} soal</small></span>${ic("kanan")}</button>`).join("")}</div>`,
-    root => root.querySelectorAll("[data-main]").forEach(b => b.addEventListener("click", () => mainGame(m, b.dataset.main))), { alat: true });
-}
 function mainGame(m, j) {
   const g = GAME[m], [, nama, , , fmt] = GAME_JENIS.find(x => x[0] === j);
   const isi = { bs: `<div class="papan-teks" id="gq"></div><div class="two"><button class="tombol besar benar-b" data-j="B">Benar</button><button class="tombol besar salah-b" data-j="S">Salah</button></div>`,
@@ -1000,10 +1114,302 @@ function gameJalan(root, m, j) {
   tampil();
 }
 
+/* ---------- Game seru: Panjat Pinang, Pecah Balon, Brankas Harta ---------- */
+const TIM = [["Merah", "#E5484D"], ["Biru", "#2F66D0"], ["Hijau", "#1E9E5A"], ["Kuning", "#E8A400"]];
+const GB = {
+  pinang: `<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#BFE6FF"/><circle cx="102" cy="16" r="9" fill="#FFD23F"/><rect y="66" width="120" height="14" fill="#7CC96B"/><g stroke="#14325E" stroke-width="2" stroke-linejoin="round"><path d="M28 14h64" stroke="#8B5A2B" stroke-width="4"/><path d="M36 14v6M60 14v4M84 14v6" fill="none"/><rect x="30" y="20" width="12" height="11" rx="2" fill="#E5484D"/><circle cx="60" cy="23" r="6" fill="#FFD23F"/><rect x="78" y="20" width="12" height="13" rx="2" fill="#2F66D0"/><rect x="55" y="14" width="10" height="54" rx="5" fill="#C98A4B"/><path d="M54 48l3-10M66 48l-3-10" fill="none"/><rect x="52" y="46" width="16" height="14" rx="5" fill="#E5484D"/><circle cx="60" cy="42" r="6" fill="#FFD9B8"/></g></svg>`,
+  balon: `<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#CDEBFF"/><g stroke="#14325E" stroke-width="2"><path d="M34 46q-4 14 2 30M62 36q4 16-2 40M88 50q-3 12 3 26" fill="none" stroke-width="1.4"/><ellipse cx="34" cy="32" rx="14" ry="17" fill="#E5484D"/><ellipse cx="62" cy="22" rx="15" ry="18" fill="#FFD23F"/><ellipse cx="88" cy="36" rx="13" ry="16" fill="#2F66D0"/></g><path d="M26 22q3-6 8-6M55 11q3-5 8-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#F5C518"><path d="M100 14l2 5 5 1-5 2-2 5-2-5-5-2 5-1z"/><path d="M14 58l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg>`,
+  brankas: `<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#17305A"/><ellipse cx="60" cy="74" rx="46" ry="6" fill="#0E1D36"/><g stroke="#14325E" stroke-width="2"><rect x="30" y="12" width="60" height="60" rx="8" fill="#9AA8BC"/><rect x="36" y="18" width="48" height="48" rx="5" fill="#B9C5D6"/><circle cx="60" cy="48" r="10" fill="#E3E9F1"/><path d="M60 40v6"/><rect x="42" y="23" width="36" height="12" rx="2" fill="#0E1D36"/></g><text x="60" y="33" font-family="monospace" font-weight="700" font-size="10" fill="#7CFFB2" text-anchor="middle">4 ? ? 7</text><g fill="#F5C518" stroke="#B8860B"><circle cx="96" cy="66" r="5"/><circle cx="104" cy="62" r="5"/><circle cx="22" cy="66" r="5"/></g></svg>`,
+};
+const SVG_HADIAH = `<svg viewBox="0 0 60 44" aria-hidden="true"><g stroke="#14325E" stroke-width="2" stroke-linejoin="round"><path d="M14 8v11M30 8v7M46 8v11" fill="none"/><rect x="7" y="19" width="14" height="13" rx="2" fill="#E5484D"/><path d="M14 19v13M7 25h14" fill="none"/><circle cx="30" cy="22" r="7" fill="#FFD23F"/><rect x="39" y="19" width="14" height="16" rx="2" fill="#2F66D0"/><path d="M46 19v16" fill="none"/></g><path d="M3 8h54" stroke="#8B5A2B" stroke-width="5" stroke-linecap="round"/></svg>`;
+const SVG_ORANG = `<svg viewBox="0 0 56 58" aria-hidden="true"><g stroke="#14325E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 24L24 3M35 24L32 3" fill="none"/><path d="M22 40l-9 7 10 7M34 40l9 7-10 7" fill="none"/><rect x="18" y="21" width="20" height="21" rx="7" fill="var(--c)"/><circle cx="28" cy="14" r="8" fill="#FFD9B8"/><path d="M25 18q3 2 6 0" fill="none" stroke-width="1.8"/></g><circle cx="25" cy="13" r="1.3" fill="#14325E"/><circle cx="31" cy="13" r="1.3" fill="#14325E"/></svg>`;
+
+function bankSoal(m) {
+  const pg = pisah(soalGame(m, "pg")).filter(x => x[1]).map(x => ({ t: x[0], b: x[1], o: acak(x.slice(1, 5).filter(Boolean)) }));
+  const bs = pisah(soalGame(m, "bs")).filter(x => x[1]).map(x => ({ t: x[0], b: x[1].toUpperCase().startsWith("B") ? "Benar" : "Salah", o: ["Benar", "Salah"], bs: 1 }));
+  let q = [];
+  return () => { if (!q.length) q = acak([...pg, ...bs]); return q.pop() || { t: "Belum ada soal. Isi dulu di Kuis cepat.", b: "OK", o: ["OK"] }; };
+}
+function tanyakan(el, q, kepala, cb) {
+  let sudah = false;
+  el.innerHTML = `<div class="tanya-k">${kepala}</div><p class="tanya-t">${q.bs ? "<small>Benar atau salah?</small>" : ""}${esc(q.t)}</p><div class="pg${q.o.length === 2 ? " dua" : ""}">${q.o.map((o, k) => `<button class="tombol garis" data-o="${k}"><span>${q.o.length === 2 ? o[0] : "ABCD"[k]}</span>${esc(o)}</button>`).join("")}</div>`;
+  const tandai = b => el.querySelectorAll("[data-o]").forEach(x => x.classList.add(q.o[+x.dataset.o] === q.b ? "benar" : x === b ? "salah" : "redup"));
+  el.querySelector(".pg").addEventListener("click", e => {
+    const b = e.target.closest("[data-o]"); if (!b || sudah) return;
+    sudah = true; const ok = q.o[+b.dataset.o] === q.b; tandai(b); (ok ? BUNYI.benar : BUNYI.salah)(); cb(ok);
+  });
+  return () => { if (sudah) return false; sudah = true; tandai(null); return true; };
+}
+const barGame = () => `<div class="gbar"><button class="tombol garis kecil" data-folder>${ic("kiri", "s")}Folder</button></div>`;
+const wireBar = (root, m) => root.querySelector("[data-folder]").addEventListener("click", () => bukaMapel(m));
+const opsiG = (lbl, key, list, cur) => `<div class="opsi-g"><span>${lbl}</span>${list.map(([v, t]) => `<button class="chip-m" data-${key}="${v}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
+const opsiWire = (root, key, f) => root.querySelectorAll(`[data-${key}]`).forEach(b => b.addEventListener("click", () => f(+b.dataset[key])));
+const bintangG = n => `<div class="bintang-g" aria-label="${n} bintang">${[1, 2, 3].map(i => `<span class="${i <= n ? "on" : ""}">★</span>`).join("")}</div>`;
+function hitungMundur(ar, cb) {
+  const d = document.createElement("div"); d.className = "mundur"; ar.append(d); let n = 3;
+  const t = () => {
+    if (!ar.isConnected) return;
+    d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";
+    if (n === 0) { d.textContent = "Mulai!"; nada(1046, .35, "triangle"); setTimeout(() => { d.remove(); if (ar.isConnected) cb(); }, 550); return; }
+    d.textContent = n--; nada(660, .12, "triangle"); setTimeout(t, 700);
+  };
+  t();
+}
+function efek(p, x, y, t, k) { const e = document.createElement("b"); e.className = `efek ${k}`; e.textContent = t; e.style.cssText = `left:${x}px;top:${y}px`; p.append(e); setTimeout(() => e.remove(), 950); }
+function letusan(p, x, y, w) {
+  for (let i = 0; i < 10; i++) { const s = document.createElement("i"); s.className = "serpih"; s.style.cssText = `left:${x}px;top:${y}px;--w:${w};--a:${i * 36}deg;--d:${40 + Math.random() * 34}px`; p.append(s); setTimeout(() => s.remove(), 600); }
+}
+function konfeti(ar) {
+  const c = document.createElement("canvas"); c.className = "konfeti"; ar.append(c);
+  c.width = ar.clientWidth; c.height = ar.clientHeight; const x = c.getContext("2d");
+  const W = ["#E5484D", "#2F66D0", "#1E9E5A", "#E8A400", "#9B5DE5", "#FF8FAB"];
+  const P = Array.from({ length: 150 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .6, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6, w: W[Math.random() * W.length | 0], s: 5 + Math.random() * 6 }));
+  const t0 = performance.now(); let id;
+  const f = now => {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of P) { p.x += p.vx; p.y += p.vy; p.vy += .03; p.r += .12; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.w; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    if (now - t0 < 3800) id = requestAnimationFrame(f); else c.remove();
+  };
+  id = requestAnimationFrame(f); nanti(() => cancelAnimationFrame(id));
+}
+const sirene = () => { for (let i = 0; i < 4; i++) { nada(880, .25, "square", i * .5, .1); nada(620, .25, "square", i * .5 + .25, .1); } };
+
+/* Panjat Pinang: balapan tim */
+function panjatPinang(m) {
+  const g = GAME[m]; let nT = ambil("pinang-tim", 2), tinggi = ambil("pinang-tinggi", 7), dtk = ambil("pinang-dtk", 0);
+  const umbul = Array.from({ length: 20 }, (_, i) => `<path d="M${i * 10} 0h10l-5 9z" fill="${i % 2 ? "#fff" : "#E5484D"}"/>`).join("");
+  sheet(`Panjat Pinang · ${g.nama}`, `${barGame()}<div class="arena pinang" id="ar"><svg class="umbul" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">${umbul}</svg><div class="jalur" id="pj"></div><div class="layar" id="px"></div></div><div class="tanya" id="pq"></div><p class="sumber">Soal diambil dari Kuis Pilihan Ganda dan Benar atau Salah di folder ini. Ubah soalnya di sana.</p>`, root => {
+    const S = s => root.querySelector(s), ar = S("#ar"), pj = S("#pj"), px = S("#px"), pq = S("#pq");
+    wireBar(root, m);
+    let pos = [], gil = 0, next, tm, main = false;
+    nanti(() => { main = false; clearInterval(tm); });
+    const lane = i => pj.children[i];
+    const gambar = () => {
+      pj.style.setProperty("--n", nT);
+      pj.innerHTML = TIM.slice(0, nT).map(([n, c]) => `<div class="lane" style="--c:${c}"><div class="hadiah">${SVG_HADIAH}</div><div class="tiang"></div>${Array.from({ length: tinggi - 1 }, (_, k) => `<i class="cincin" style="bottom:calc(var(--dasar) + 26px + var(--naik) * ${(k + 1) / tinggi})"></i>`).join("")}<div class="pemanjat" style="--p:0">${SVG_ORANG}</div><div class="nama-t"><b>${n}</b> <span>0/${tinggi}</span></div></div>`).join("");
+    };
+    const setup = () => {
+      main = false; clearInterval(tm); pq.innerHTML = ""; pos = Array(nT).fill(0); gil = 0; gambar();
+      px.hidden = false;
+      px.innerHTML = `<div class="layar-k"><b class="judul-g">Panjat Pinang</b><p>Tim bergiliran menjawab. Benar naik satu langkah, salah merosot karena licin. Tim pertama yang meraih hadiah menang!</p>
+        ${opsiG("Jumlah tim", "tim", [[2, "2 tim"], [3, "3 tim"], [4, "4 tim"]], nT)}
+        ${opsiG("Tinggi pinang", "ting", [[5, "5 langkah"], [7, "7 langkah"], [10, "10 langkah"]], tinggi)}
+        ${opsiG("Waktu menjawab", "dtk", [[0, "Bebas"], [20, "20 detik"], [30, "30 detik"]], dtk)}
+        <button class="tombol besar-m" id="pmulai">Mulai!</button></div>`;
+      opsiWire(px, "tim", v => { nT = v; simpan("pinang-tim", v); setup(); });
+      opsiWire(px, "ting", v => { tinggi = v; simpan("pinang-tinggi", v); setup(); });
+      opsiWire(px, "dtk", v => { dtk = v; simpan("pinang-dtk", v); setup(); });
+      S("#pmulai").addEventListener("click", mulai);
+    };
+    const mulai = () => { pos = Array(nT).fill(0); gil = 0; gambar(); next = bankSoal(m); px.hidden = true; main = true; hitungMundur(ar, giliran); };
+    const giliran = () => {
+      if (!main) return;
+      [...pj.children].forEach((l, i) => l.classList.toggle("aktif", i === gil));
+      const [n, c] = TIM[gil];
+      const kunciSoal = tanyakan(pq, next(), `<span class="badge-t" style="background:${c}">Giliran Tim ${n}</span>${dtk ? `<span class="waktu-bar"><i></i></span>` : ""}<button class="tombol garis kecil" id="plewat">Lewati</button>`, ok => jawab(ok));
+      S("#plewat").addEventListener("click", () => { if (kunciSoal()) { clearInterval(tm); lanjut(); } });
+      clearInterval(tm);
+      if (dtk) {
+        const akhir = Date.now() + dtk * 1000, bar = pq.querySelector(".waktu-bar i"); let tik = 99;
+        tm = setInterval(() => {
+          const r = (akhir - Date.now()) / (dtk * 1000), s = Math.ceil(r * dtk); bar.style.width = Math.max(0, r * 100) + "%";
+          if (s <= 5 && s < tik && s > 0) { tik = s; BUNYI.tik(); }
+          if (r <= 0) { clearInterval(tm); if (kunciSoal()) { BUNYI.salah(); jawab(false, true); } }
+        }, 100);
+      }
+    };
+    const jawab = (ok, habis) => {
+      clearInterval(tm); if (!main) return;
+      const i = gil, l = lane(i), el = l.querySelector(".pemanjat"), turun = !ok && pos[i] > 0;
+      pos[i] = Math.max(0, pos[i] + (ok ? 1 : -1));
+      el.classList.remove("naik", "licin"); void el.offsetWidth; el.classList.add(ok ? "naik" : "licin");
+      el.style.setProperty("--p", pos[i] / tinggi);
+      l.querySelector(".nama-t span").textContent = `${pos[i]}/${tinggi}`;
+      setTimeout(() => { if (l.isConnected) efek(l, l.clientWidth / 2, el.offsetTop, ok ? "Naik!" : habis ? "Waktu habis!" : turun ? "Licin!" : "Belum naik", ok ? "plus" : "min"); }, 250);
+      if (pos[i] >= tinggi) { main = false; return setTimeout(() => menang(i), 900); }
+      setTimeout(lanjut, 1600);
+    };
+    const lanjut = () => { if (!main || !root.isConnected) return; gil = (gil + 1) % nT; giliran(); };
+    const menang = i => {
+      if (!root.isConnected) return;
+      lane(i).classList.add("juara"); pq.innerHTML = ""; konfeti(ar); BUNYI.tepuk();
+      const urut = TIM.slice(0, nT).map((t, k) => [t, pos[k]]).sort((a, b) => b[1] - a[1]);
+      px.hidden = false;
+      px.innerHTML = `<div class="layar-k juara-k"><b class="judul-g">Tim ${TIM[i][0]} juara!</b><ol class="peringkat">${urut.map(([[n, c], p]) => `<li><span style="background:${c}"></span>Tim ${n}<b>${p}/${tinggi}</b></li>`).join("")}</ol><div class="two"><button class="tombol" id="plagi">Main lagi</button><button class="tombol garis" id="patur">Atur ulang</button></div></div>`;
+      S("#plagi").addEventListener("click", mulai); S("#patur").addEventListener("click", setup);
+    };
+    setup();
+  }, { alat: true });
+}
+
+/* Pecah Balon: arcade */
+function pecahBalon(m) {
+  const g = GAME[m];
+  sheet(`Pecah Balon · ${g.nama}`, `${barGame()}<div class="arena langit" id="ar"><i class="awan a1"></i><i class="awan a2"></i><div class="hud"><span class="nyawa" id="bh"></span><b id="bs">0</b><span id="bt">60</span></div><div class="aturan" id="ba"></div><div class="lapis" id="bl"></div><div class="layar" id="bx"></div></div>
+    <details class="ubah"><summary>Ubah misi balon</summary><label class="fl" for="bt-ubah">Format per baris: misi | jawaban benar, dipisah koma | jawaban salah, dipisah koma<textarea class="in" id="bt-ubah" rows="7">${esc(soalGame(m, "balon"))}</textarea></label><div class="two"><button class="tombol garis" id="bsimpan">Simpan misi</button><button class="tombol garis" id="breset">Kembalikan bawaan</button></div></details>`, root => {
+    const S = s => root.querySelector(s), ar = S("#ar"), bl = S("#bl"), bx = S("#bx");
+    wireBar(root, m);
+    const koma = t => (t || "").split(",").map(s => s.trim()).filter(Boolean);
+    const WB = ["#E5484D", "#2F66D0", "#1E9E5A", "#E8A400", "#9B5DE5", "#F2711C", "#D6336C"];
+    let A = [], ai = 0, B = [], raf, jalan = false, skor, nyawa, sisa, combo, tPrev, tSpawn, dpt, salah, lolos, tik;
+    nanti(() => { jalan = false; cancelAnimationFrame(raf); });
+    const muat = () => { A = pisah(soalGame(m, "balon")).map(x => ({ t: x[0], b: koma(x[1]), s: koma(x[2]) })).filter(x => x.b.length && x.s.length); ai = Math.min(ai, Math.max(0, A.length - 1)); };
+    const hati = () => { S("#bh").innerHTML = "♥".repeat(Math.max(0, nyawa)) + `<i>${"♥".repeat(3 - Math.max(0, nyawa))}</i>`; };
+    const bersih = () => { jalan = false; cancelAnimationFrame(raf); B.forEach(o => o.el.remove()); B = []; };
+    const awal = () => {
+      bersih(); muat(); S("#ba").textContent = ""; nyawa = 3; hati(); S("#bs").textContent = 0; S("#bt").textContent = 60;
+      bx.hidden = false;
+      bx.innerHTML = A.length ? `<div class="layar-k"><b class="judul-g">Pecah Balon</b><p>Pilih misi. Pecahkan balon yang sesuai misi sebelum terbang. Salah pecah, nyawa berkurang!</p><div class="pilih-misi">${A.map((a, i) => `<button class="chip-m" data-misi="${i}" aria-pressed="${i === ai}">${esc(a.t)}</button>`).join("")}</div><button class="tombol besar-m" id="bmulai">Mulai!</button></div>` : `<div class="layar-k"><p>Belum ada misi. Isi lewat Ubah misi balon di bawah.</p></div>`;
+      opsiWire(bx, "misi", v => { ai = v; bx.querySelectorAll("[data-misi]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.misi === v)); });
+      S("#bmulai")?.addEventListener("click", mulai);
+    };
+    const mulai = () => {
+      bersih(); bx.hidden = true; skor = 0; nyawa = 3; sisa = 60; combo = 0; dpt = 0; salah = 0; lolos = 0; tSpawn = 0; tik = 99;
+      S("#bs").textContent = 0; S("#bt").textContent = 60; hati(); S("#ba").textContent = A[ai].t;
+      hitungMundur(ar, () => { jalan = true; tPrev = performance.now(); raf = requestAnimationFrame(loop); });
+    };
+    const spawn = (W, H) => {
+      const a = A[ai], benar = Math.random() < .55, p = benar ? a.b : a.s, t = p[Math.random() * p.length | 0];
+      const w = Math.max(84, Math.min(156, t.length * 8 + 34)), h = Math.round(w * 1.18);
+      const el = document.createElement("button"); el.className = "balon"; el.setAttribute("aria-label", t);
+      const warna = WB[Math.random() * WB.length | 0];
+      el.style.cssText = `--w:${warna};width:${w}px;height:${h}px`; el.innerHTML = `<span>${esc(t)}</span>`;
+      const o = { el, benar, w, h, warna, x: 10 + Math.random() * Math.max(0, W - w - 20), y: H + 10, v: H / (5 + Math.random() * 1.6), f: Math.random() * 6, dx: 0 };
+      el.style.transform = `translate(${o.x}px,${o.y}px)`;
+      el.addEventListener("pointerdown", e => { e.preventDefault(); letus(o); });
+      bl.append(el); B.push(o);
+    };
+    const buang = o => { const i = B.indexOf(o); if (i > -1) B.splice(i, 1); o.el.remove(); };
+    const letus = o => {
+      if (!jalan || !B.includes(o)) return;
+      const x = o.x + o.dx + o.w / 2, y = o.y + o.h / 2; buang(o);
+      if (o.benar) {
+        combo++; dpt++; const n = 10 + Math.min(combo - 1, 5) * 2; skor += n; S("#bs").textContent = skor;
+        letusan(bl, x, y, o.warna); efek(bl, x, y, combo > 2 ? `+${n} · ${combo}x!` : `+${n}`, "plus");
+        derau(.07, 0, .35); nada(1300, .07, "triangle", 0, .2); nada(1750, .09, "triangle", .05, .15);
+      } else {
+        combo = 0; salah++; nyawa--; hati(); efek(bl, x, y, "Bukan!", "min"); BUNYI.salah();
+        ar.classList.remove("goyang"); void ar.offsetWidth; ar.classList.add("goyang");
+        if (nyawa <= 0) selesai();
+      }
+    };
+    const loop = now => {
+      if (!jalan) return;
+      const dt = Math.min(.05, (now - tPrev) / 1000); tPrev = now; sisa -= dt;
+      const H = ar.clientHeight, W = ar.clientWidth, maju = 1 - Math.max(0, sisa) / 60;
+      tSpawn -= dt; if (tSpawn <= 0) { spawn(W, H); tSpawn = 1.05 - maju * .5; }
+      for (const o of [...B]) {
+        o.y -= o.v * (1 + maju * .9) * dt; o.dx = Math.sin(now / 600 + o.f) * 12;
+        o.el.style.transform = `translate(${o.x + o.dx}px,${o.y}px)`;
+        if (o.y < -o.h - 60) { buang(o); if (o.benar) { lolos++; combo = 0; } }
+      }
+      const s = Math.max(0, Math.ceil(sisa)); S("#bt").textContent = s;
+      if (s <= 5 && s < tik && s > 0) { tik = s; BUNYI.tik(); }
+      if (sisa <= 0) return selesai();
+      raf = requestAnimationFrame(loop);
+    };
+    const selesai = () => {
+      bersih();
+      const total = dpt + salah + lolos, akurasi = total ? dpt / total : 0;
+      const bintang = !dpt ? 0 : akurasi >= .75 && dpt >= 10 ? 3 : akurasi >= .5 ? 2 : 1;
+      const kb = `balon-rekor-${m}-${ai}`, rekor = Math.max(skor, ambil(kb, 0)); simpan(kb, rekor);
+      bx.hidden = false;
+      bx.innerHTML = `<div class="layar-k"><b class="judul-g">${nyawa <= 0 ? "Nyawa habis!" : "Waktu habis!"}</b>${bintangG(bintang)}<p class="skor-besar">${skor}</p><p>${dpt} balon benar · ${salah} salah · ${lolos} terlewat<br><b>Rekor misi ini: ${rekor}</b></p><div class="two"><button class="tombol" id="blagi">Main lagi</button><button class="tombol garis" id="bmisi">Ganti misi</button></div></div>`;
+      if (bintang === 3) { konfeti(ar); BUNYI.tepuk(); } else BUNYI.selesai();
+      S("#blagi").addEventListener("click", mulai); S("#bmisi").addEventListener("click", awal);
+    };
+    S("#bsimpan").addEventListener("click", () => { simpan(`game-${m}-balon`, S("#bt-ubah").value); ai = 0; awal(); toast("Misi disimpan di perangkat ini"); });
+    S("#breset").addEventListener("click", () => { S("#bt-ubah").value = GAME[m].balon; S("#bsimpan").click(); });
+    awal();
+  }, { alat: true });
+}
+
+/* Brankas Harta: misi lawan waktu */
+function brankasHarta(m) {
+  const g = GAME[m]; let nK = ambil("brankas-angka", 4), mnt = ambil("brankas-menit", 3);
+  sheet(`Brankas Harta · ${g.nama}`, `${barGame()}<div class="arena gudang" id="ar"><div class="led" id="bw">--:--</div><div class="brankas" id="bk"><div class="isi">${'<i class="koin"></i>'.repeat(8)}<i class="permata"></i></div><div class="pintu"><div class="sandi" id="bsd"></div><div class="putar" id="bdial"><i></i></div><i class="baut"></i><i class="baut"></i><i class="baut"></i><i class="baut"></i><i class="gagang"></i></div></div><div class="layar" id="bx"></div></div><div class="tanya" id="bq"></div><p class="sumber">Soal diambil dari Kuis Pilihan Ganda dan Benar atau Salah di folder ini. Ubah soalnya di sana.</p>`, root => {
+    const S = s => root.querySelector(s), ar = S("#ar"), bx = S("#bx"), bq = S("#bq"), bk = S("#bk");
+    wireBar(root, m);
+    let kode = [], buka = 0, akhir = 0, tm, putar = 0, next, main = false, tik = 99;
+    nanti(() => { main = false; clearInterval(tm); });
+    const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${String(s / 60 | 0).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+    const reset = () => { main = false; clearInterval(tm); bk.classList.remove("terbuka"); ar.classList.remove("alarm"); bq.innerHTML = ""; S("#bw").textContent = mmss(mnt * 60000); S("#bsd").innerHTML = '<span class="slot">?</span>'.repeat(nK); };
+    const setup = () => {
+      reset(); bx.hidden = false;
+      bx.innerHTML = `<div class="layar-k"><b class="judul-g">Brankas Harta</b><p>Harta terkunci sandi rahasia. Tiap jawaban benar membuka satu angka sandi. Jawaban salah memotong waktu 15 detik. Buka sebelum alarm berbunyi!</p>
+        ${opsiG("Panjang sandi", "gembok", [[3, "3 angka"], [4, "4 angka"], [5, "5 angka"]], nK)}
+        ${opsiG("Batas waktu", "menit", [[2, "2 menit"], [3, "3 menit"], [5, "5 menit"]], mnt)}
+        <button class="tombol besar-m" id="bmulai">Mulai misi!</button></div>`;
+      opsiWire(bx, "gembok", v => { nK = v; simpan("brankas-angka", v); setup(); });
+      opsiWire(bx, "menit", v => { mnt = v; simpan("brankas-menit", v); setup(); });
+      S("#bmulai").addEventListener("click", mulai);
+    };
+    const mulai = () => {
+      reset(); bx.hidden = true; kode = Array.from({ length: nK }, () => Math.random() * 10 | 0); buka = 0; next = bankSoal(m); main = true; tik = 99;
+      hitungMundur(ar, () => { if (!main) return; akhir = Date.now() + mnt * 60000; tm = setInterval(jam, 200); soal(); });
+    };
+    const jam = () => {
+      const r = akhir - Date.now(); S("#bw").textContent = mmss(r);
+      const s = Math.ceil(r / 1000); if (s <= 10 && s < tik && s > 0) { tik = s; BUNYI.tik(); }
+      if (r <= 0) gagal();
+    };
+    const soal = () => {
+      if (!main || !root.isConnected) return;
+      tanyakan(bq, next(), `<span class="badge-t" style="background:#14325E">Angka sandi ${buka + 1} dari ${nK}</span>`, ok => {
+        if (!main) return;
+        if (ok) {
+          const slot = S("#bsd").children[buka], d = kode[buka]; buka++; let n = 0;
+          const r = setInterval(() => { slot.textContent = Math.random() * 10 | 0; if (++n > 8) { clearInterval(r); slot.textContent = d; slot.classList.add("buka"); nada(1500, .05, "square", 0, .08); } }, 55);
+          putar += 140 + Math.random() * 160; S("#bdial").style.transform = `rotate(${putar}deg)`;
+          setTimeout(buka >= nK ? siap : soal, 1100);
+        } else {
+          akhir -= 15000; jam(); efek(ar, ar.clientWidth / 2, 64, "−15 detik", "min");
+          ar.classList.remove("kedip"); void ar.offsetWidth; ar.classList.add("kedip");
+          setTimeout(soal, 1300);
+        }
+      });
+    };
+    const siap = () => {
+      if (!main) return; clearInterval(tm); const sisa = akhir - Date.now();
+      bq.innerHTML = `<button class="tombol besar-m kuning" id="bbuka">Putar sandi ${kode.join(" ")} dan buka brankas!</button>`;
+      S("#bbuka").addEventListener("click", () => {
+        main = false; bq.innerHTML = ""; putar += 1080; S("#bdial").style.transform = `rotate(${putar}deg)`; BUNYI.drum();
+        setTimeout(() => {
+          if (!root.isConnected) return;
+          bk.classList.add("terbuka"); konfeti(ar); BUNYI.tepuk();
+          const f = sisa / (mnt * 60000), bintang = f > .5 ? 3 : f > .25 ? 2 : 1;
+          bq.innerHTML = `<div class="hasil-g">${bintangG(bintang)}<b class="judul-g">Harta berhasil dibuka!</b><p>Sandi ${kode.join("")} · sisa waktu ${mmss(sisa)}</p><div class="two"><button class="tombol" id="blagi">Main lagi</button><button class="tombol garis" id="batur">Atur ulang</button></div></div>`;
+          S("#blagi").addEventListener("click", mulai); S("#batur").addEventListener("click", setup);
+        }, 1700);
+      });
+    };
+    const gagal = () => {
+      if (!main) return; main = false; clearInterval(tm); S("#bw").textContent = "00:00"; ar.classList.add("alarm"); sirene();
+      bq.innerHTML = `<div class="hasil-g"><b class="judul-g">Alarm berbunyi!</b><p>Waktu habis. ${buka} dari ${nK} angka sandi terbuka. Ayo coba lagi!</p><div class="two"><button class="tombol" id="blagi">Coba lagi</button><button class="tombol garis" id="batur">Atur ulang</button></div></div>`;
+      S("#blagi").addEventListener("click", mulai); S("#batur").addEventListener("click", setup);
+    };
+    setup();
+  }, { alat: true });
+}
+const SERU = [
+  ["pinang", "Panjat Pinang", "Balapan 2–4 tim. Jawab benar naik, salah merosot", panjatPinang],
+  ["balon", "Pecah Balon", "Arcade 60 detik. Pecahkan balon yang sesuai misi", pecahBalon],
+  ["brankas", "Brankas Harta", "Lawan waktu. Jawab soal untuk membuka sandi", brankasHarta],
+];
+function bukaMapel(m) {
+  const g = GAME[m];
+  sheet(`Folder ${g.nama}`, `<h3 class="sub-g">Game seru</h3><div class="seru">${SERU.map(([id, n, ket]) => `<button class="seru-k" data-seru="${id}">${GB[id]}<span><b>${n}</b><small>${ket}</small></span></button>`).join("")}</div>
+    <h3 class="sub-g">Kuis cepat</h3><div class="kartu rows">${GAME_JENIS.map(([j, n, ik, ket]) => `<button class="row" data-main="${j}"><span class="ri" style="background:${g.w}">${ic(ik)}</span><span><b>${n}</b><small>${ket} · ${pisah(soalGame(m, j)).length} soal</small></span>${ic("kanan")}</button>`).join("")}</div>`,
+    root => {
+      root.querySelectorAll("[data-main]").forEach(b => b.addEventListener("click", () => mainGame(m, b.dataset.main)));
+      root.querySelectorAll("[data-seru]").forEach(b => b.addEventListener("click", () => SERU.find(s => s[0] === b.dataset.seru)[3](m)));
+    }, { alat: true });
+}
+
 const INDEX = [
   ...DATA.perangkat.map(p => ({ t: p.nama, k: "Perangkat AI", ik: p.ik, dok: p.id, s: `${p.nama} ${p.ket} perangkat ai` })),
   ...ALAT.map(a => ({ t: a.nama, k: "Alat kelas", ik: a.ik, tool: a.id, s: `${a.nama} ${a.ket || ""} alat kelas ${a.ai ? "ai" : ""}` })),
-  ...Object.entries(GAME).map(([m, g]) => ({ t: `Game ${g.nama}`, k: "Game kit per mapel", ik: "folder", mapel: m, s: `game ${g.nama} kuis benar salah tebak kata pasangkan permainan` })),
+  ...Object.entries(GAME).map(([m, g]) => ({ t: `Game ${g.nama}`, k: "Game kit per mapel", ik: "folder", mapel: m, s: `game ${g.nama} kuis benar salah tebak kata pasangkan permainan panjat pinang pecah balon brankas harta` })),
   ...DATA.live.map(l => ({ t: l.judul, k: "Live", ik: "cal", go: "komunitas", to: "live-k", s: `${l.judul} ${l.jenis} live` })),
   { t: "Paket member", k: "Komunitas", ik: "bintang", go: "komunitas", to: "paket", s: "member premium eksklusif langganan harga komunitas" },
   { t: "Isi kredit", k: "Kredit", ik: "dompet", sheet: "kredit", s: "kredit isi beli saldo bayar" },
