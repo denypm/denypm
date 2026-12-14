@@ -233,7 +233,7 @@ const item = (nama, ket, url, go = "Buka ↗", label = "") => {
 };
 const m = DATA.mitra.map(x => `<span>${esc(x)}</span>`).join("");
 $("#marq").innerHTML = m + `<span aria-hidden="true" style="display:contents">${m}</span>`;
-$("#porto-b").innerHTML = `<img class="fb" src="img/foto/promo-aplikasi.webp" alt="Deny menunjukkan aplikasi di HP" loading="lazy" style="object-position:50% 30%">` + DATA.portofolio.map(p => item(p.nama, p.ket, p.url, "Buka ↗", p.label)).join("");
+$("#porto-b").innerHTML = `<img class="fb" src="img/foto/promo-aplikasi.webp" alt="Deny menunjukkan web denypm di HP" loading="lazy" style="object-position:50% 34%">` + DATA.portofolio.map(p => item(p.nama, p.ket, p.url, "Buka ↗", p.label)).join("");
 $("#layanan-b").innerHTML = `<img class="fb" src="img/foto/ruang-kerja.webp" alt="Deny bekerja di depan laptop" loading="lazy" style="object-position:50% 30%">` + DATA.layanan.map(([n, k]) => item(n, k, wa(`Halo Kak Deny, saya tertarik layanan ${n}. Boleh konsultasi?`), "Tanya ↗")).join("");
 $("#member-b").innerHTML = `<img class="fb" src="img/foto/banner-navy-stripe.webp" alt="Deny menunjuk ke paket Digital Teacher Club" loading="lazy" style="object-position:50% 52%"><div class="plans">${DATA.member.map((p, i) => `<div class="plan${i ? " ex" : ""}"><b>${esc(p.nama)}</b><strong>${esc(p.harga)}</strong><small>per bulan</small><small>${esc(p.isi)}</small></div>`).join("")}</div><p class="note">Langganan dan kredit aktif setelah pembayaran dikonfirmasi.</p><a class="btn p" style="min-height:52px;font-size:16px" href="${esc(wa("Halo Kak Deny, saya mau gabung Digital Teacher Club."))}" target="_blank" rel="noopener">Gabung lewat WhatsApp</a>`;
 $("#akun-b").innerHTML = DATA.akun.map(a => item(a.nama, a.ket, a.url)).join("");
