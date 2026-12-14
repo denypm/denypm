@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unduh foto · Photobooth</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F5FA">
+<link rel="icon" type="image/svg+xml" href="/img/dtc-ikon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#F3F5FA;--ink:#17213A;--muted:#6A7390;--line:#E6EAF2;--b:#2F66D0;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:radial-gradient(120% 50% at 85% 0%,#DAF5F0 0%,transparent 60%),linear-gradient(180deg,#DCEBFF 0%,var(--bg) 45%);background-color:var(--bg);color:var(--ink);font:500 16px/1.55 var(--f);min-height:100dvh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:24px 20px 40px;display:grid;gap:18px;justify-items:center;text-align:center}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
+p{margin:0;color:var(--muted);font-weight:600}
+.foto{width:100%;display:grid;place-items:center;min-height:200px}
+.foto img{max-width:100%;max-height:62dvh;border-radius:8px;box-shadow:0 14px 40px rgba(23,33,58,.2);background:#fff;-webkit-touch-callout:default}
+.muat{width:46px;height:46px;border-radius:50%;border:5px solid #DCEBFF;border-top-color:var(--b);animation:putar 1s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.aksi{display:grid;gap:10px;width:100%}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;font:700 17px var(--f);text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--b);border-color:var(--b);color:#fff;box-shadow:0 10px 24px rgba(47,102,208,.28)}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.catat{font-size:13.5px;font-weight:500}
+footer{font-size:13px;color:var(--muted)}
+footer a{color:var(--b);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="judul">Foto kamu siap! 🎉</h1>
+  <div class="foto" id="foto"><div class="muat"></div></div>
+  <p id="info" hidden></p>
+  <div class="aksi" id="aksi" hidden>
+    <a class="btn p" id="btnUnduh" download><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Unduh foto</a>
+    <button class="btn" id="btnBagi" type="button" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/></svg>Bagikan / Simpan ke Galeri</button>
+  </div>
+  <p class="catat" id="catat" hidden>Bila tombol tidak berfungsi, tekan lama pada foto lalu pilih <b>Simpan gambar</b>. Foto akan terhapus otomatis setelah beberapa hari, jadi simpan sekarang ya.</p>
+  <footer>Photobooth · <a href="/">Digital Teacher Club</a></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const id = new URLSearchParams(location.search).get("id") || "";
+const gagal = teks => {
+  $("judul").textContent = "Foto tidak ditemukan";
+  $("foto").innerHTML = "";
+  $("info").hidden = false;
+  $("info").textContent = teks;
+};
+
+if (!/^[A-Za-z0-9]{6,20}$/.test(id)) gagal("Tautan tidak lengkap. Coba pindai QR code-nya lagi.");
+else {
+  const src = `/api/foto/${id}`;
+  fetch(src).then(async r => {
+    if (!r.ok) throw new Error(r.status === 404 ? "Foto sudah kedaluwarsa atau tautannya salah." : "Gagal memuat foto. Coba muat ulang halaman.");
+    const blob = await r.blob();
+    const nama = `photobooth-${id}.jpg`;
+    const img = new Image();
+    img.alt = "Foto photobooth";
+    img.src = URL.createObjectURL(blob);
+    $("foto").replaceChildren(img);
+    $("btnUnduh").href = `${src}?unduh=1`;
+    $("btnUnduh").download = nama;
+    $("aksi").hidden = false;
+    $("catat").hidden = false;
+    const file = new File([blob], nama, { type: "image/jpeg" });
+    if (navigator.canShare?.({ files: [file] })) {
+      $("btnBagi").hidden = false;
+      $("btnBagi").onclick = () => navigator.share({ files: [file], title: "Foto photobooth" }).catch(() => {});
+    }
+  }).catch(e => gagal(e.message || "Gagal memuat foto."));
+}
+</script>
+</body>
+</html>

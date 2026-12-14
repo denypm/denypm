@@ -17,3 +17,14 @@ Semua teks, link, layanan, produk, dan mitra ada di `index.html`, di bagian
 - Gambar: taruh di folder `img/`.
 
 Setiap perubahan yang di-commit ke branch `main` otomatis tayang di Cloudflare Pages dalam ±1 menit.
+
+## Photobooth (`/photobooth/`)
+Buka https://denypm.pages.dev/photobooth/ di laptop/tablet yang punya kamera.
+Ambil foto (1 foto, strip 3, strip 4, atau grid 2×2), lalu tamu memindai QR code
+untuk membuka halaman unduh (`/photobooth/unduh?id=…`) di HP mereka.
+
+- Foto diunggah lewat `functions/api/foto/` dan disimpan di KV `FOTO` (bila tidak ada, memakai `KONTEN`).
+- Foto terhapus otomatis setelah `FOTO_HARI` hari (bawaan 7, maks 30).
+- Opsional: isi secret `PHOTOBOOTH_KEY` agar hanya booth yang tahu kuncinya yang boleh mengunggah
+  (kuncinya dimasukkan di ⚙ Pengaturan booth).
+- Nama acara, kamera, hitung mundur, dan lainnya diatur lewat tombol ⚙ di booth (tersimpan di perangkat itu).
