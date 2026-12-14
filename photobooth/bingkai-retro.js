@@ -9,16 +9,16 @@ function gambarCover(x, img, X, Y, w, h) { const iw = img.width, ih = img.height
 function bintang(x, cx, cy, r, ujung = 5, dalam = .45, putar = -Math.PI / 2) { x.beginPath(); for (let i = 0; i < ujung * 2; i++) { const rr = i % 2 ? r * dalam : r, a = putar + i * Math.PI / ujung; x[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); }
 /* Koran: tema bingkai "Koran": halaman depan surat kabar dengan foto di tengah. Semua teks bisa diubah lewat KORAN. */
 const KORAN = {
-  atasKiri: "EDISI KHUSUS", atasTengah: "GELAR KARYA JENJANG 5", atasKanan: "KAMIS–JUMAT, 17–18 DES 2026",
+  atasKiri: "EDISI KHUSUS", atasTengah: "GELAR KARYA JENJANG 5", atasKanan: "JUMAT–SABTU, 18–19 DES 2026",
   judul1: "ANANDA", judulSisip: "kini", judul2: "BERKARYA", lencana: ["EDISI", "01"],
   kotak: ["EKSKLUSIF", "2 HARI", "PAMERAN", "KARYA"],
   subjudul: "WARTA GELAR KARYA JENJANG 5 · SDIT INSAN KAMIL SIDOARJO",
   kutipan: "“Sebaik-baik kalian adalah yang mempelajari Al-Qur'an dan mengajarkannya.” (HR. Bukhari)",
-  b1: { judul: "KARYA ANANDA", sub: "Siap dipamerkan, siap dibanggakan", isi: "SIDOARJO — Siswa-siswi jenjang 5 SDIT Insan Kamil Sidoarjo menggelar pameran karya pada 17–18 Desember 2026. Hasil belajar selama satu semester ditampilkan dengan penuh percaya diri. Ayah bunda dan para tamu diajak berkeliling, bertanya langsung kepada ananda, dan mengapresiasi setiap karya yang lahir dari proses belajar yang panjang." },
+  b1: { judul: "KARYA ANANDA", sub: "Siap dipamerkan, siap dibanggakan", isi: "SIDOARJO — Siswa-siswi jenjang 5 SDIT Insan Kamil Sidoarjo menggelar pameran karya pada 18–19 Desember 2026. Hasil belajar selama satu semester ditampilkan dengan penuh percaya diri. Ayah bunda dan para tamu diajak berkeliling, bertanya langsung kepada ananda, dan mengapresiasi setiap karya yang lahir dari proses belajar yang panjang." },
   b2: { tanya: "Ingin tahu lebih banyak?", ajak: "Kunjungi stan karya ananda →", judul: "GENERASI QUR'ANI", isi: "Gelar Karya menjadi panggung bagi ananda untuk menunjukkan bahwa belajar bukan sekadar nilai di rapor. Mereka belajar bekerja sama, berani tampil, dan bertanggung jawab atas karyanya. Semua dibingkai adab dan akhlak yang ditanamkan setiap hari." },
   b3: { judul: "PAPAN PRESTASI", isi: "Setiap karya adalah prestasi. Di baliknya ada riset sederhana, latihan berulang, revisi, dan doa. Terima kasih ayah bunda yang selalu mendampingi, serta ustadz dan ustadzah yang membimbing dengan sabar.", tangan: "Terus berkarya, Nak!" },
   b4: { kupon: ["TAMU KEHORMATAN", "Terima kasih atas kehadiran", "Ayah Bunda hari ini"], judul: "PESAN UNTUK ANANDA", isi: "Teruslah bertanya, mencoba, dan berkarya. Hari ini memamerkan karya, esok membangun negeri. Kami bangga padamu, semoga Allah meridai langkahmu." },
-  bawahKiri: "SDIT INSAN KAMIL SIDOARJO", bawahTengah: "17–18 DESEMBER 2026", bawahKanan: "GRATIS · EDISI KHUSUS",
+  bawahKiri: "SDIT INSAN KAMIL SIDOARJO", bawahTengah: "18–19 DESEMBER 2026", bawahKanan: "GRATIS · EDISI KHUSUS",
 };
 const FO = '"Oswald", "Arial Narrow", sans-serif', FS = '"PT Serif", Georgia, serif', FT = '"Caveat", cursive';
 function bungkus(x, teks, maks) { const kata = teks.split(/\s+/), baris = []; let b = ""; for (const k of kata) { const c = b ? b + " " + k : k; if (x.measureText(c).width > maks && b) { baris.push(b); b = k; } else b = c; } if (b) baris.push(b); return baris; }
@@ -147,7 +147,7 @@ TEMA.majalah = {
     x.fillStyle = ink; teksTengah(x, "Panggung Karya Anak Hebat!", 600, 1262, 1080, 66, `400 @ ${FA}`);
     const tz = [["05", "Rahasia di Balik", "Karya Ananda"], ["12", "Generasi Qur'ani", "Terus Berkarya"], ["20", "Surat Cinta", "untuk Ayah Bunda"]];
     tz.forEach(([n, a, b], i) => { const X = 70 + i * 360; x.textAlign = "left"; x.fillStyle = or; x.font = `400 64px ${FA}`; x.fillText(n, X, 1370); x.fillStyle = ink; x.font = `600 26px ${FO}`; x.fillText(a.toUpperCase(), X + 92, 1336); x.fillText(b.toUpperCase(), X + 92, 1368); x.font = `italic 400 18px ${FS}`; x.fillText(`hlm. ${n}`, X + 92, 1396); });
-    x.fillStyle = ink; x.textAlign = "center"; x.font = `500 22px ${FO}`; x.fillText("17–18 DESEMBER 2026 · SDIT INSAN KAMIL SIDOARJO", 600, 1458);
+    x.fillStyle = ink; x.textAlign = "center"; x.font = `500 22px ${FO}`; x.fillText("18–19 DESEMBER 2026 · SDIT INSAN KAMIL SIDOARJO", 600, 1458);
     pita(1484);
   },
 };
@@ -186,7 +186,7 @@ TEMA.bioskop = {
     x.fillStyle = "#E8B23A"; [[tx, ty + th / 2], [tx + tw, ty + th / 2]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 18, 0, 7); x.fill(); });
     x.setLineDash([8, 7]); garis(x, 870, ty + 12, 870, ty + th - 12, 2, cok); x.setLineDash([]);
     x.fillStyle = mr; x.textAlign = "left"; x.font = `600 26px ${FO}`; x.fillText("TAYANG", 150, ty + 44);
-    x.fillStyle = cok; muatTeks(x, "17–18 DESEMBER 2026", 680, 56, `400 @ ${FAS}`); x.fillText("17–18 DESEMBER 2026", 150, ty + 104);
+    x.fillStyle = cok; muatTeks(x, "18–19 DESEMBER 2026", 680, 56, `400 @ ${FAS}`); x.fillText("18–19 DESEMBER 2026", 150, ty + 104);
     x.fillStyle = mr; x.beginPath(); x.arc(980, ty + 54, 34, 0, 7); x.fill(); x.fillStyle = cr; x.textAlign = "center"; x.font = `700 30px ${FO}`; x.fillText("SU", 980, ty + 65);
     x.fillStyle = cok; x.font = `600 17px ${FO}`; x.fillText("SEMUA UMUR", 980, ty + 112);
   },
@@ -211,7 +211,7 @@ TEMA.kartupos = {
     x.fillStyle = "#FFF"; x.textAlign = "center"; x.font = `700 20px ${FO}`; x.fillText("GELAR KARYA", px + pw / 2, py + 160); x.font = `400 18px ${FE}`; x.fillText("2026", px + pw / 2, py + 182);
     // cap pos
     const cx = 880, cy = 230; x.strokeStyle = "rgba(40,30,30,.62)"; x.fillStyle = "rgba(40,30,30,.62)"; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, 70, 0, 7); x.stroke(); x.beginPath(); x.arc(cx, cy, 56, 0, 7); x.stroke();
-    x.font = `400 16px ${FE}`; x.textAlign = "center"; x.fillText("17 DES", cx, cy - 2); x.fillText("2026", cx, cy + 18);
+    x.font = `400 16px ${FE}`; x.textAlign = "center"; x.fillText("18 DES", cx, cy - 2); x.fillText("2026", cx, cy + 18);
     x.save(); x.translate(cx, cy); "SIDOARJO".split("").forEach((h, i) => { x.save(); x.rotate(-1.15 + i * .33); x.fillText(h, 0, -60); x.restore(); }); x.restore();
     for (let j = 0; j < 4; j++) { x.beginPath(); for (let i = 0; i <= 30; i++) { const xx = cx - 90 - i * 9, yy = cy - 30 + j * 20 + Math.sin(i / 2) * 6; i ? x.lineTo(xx, yy) : x.moveTo(xx, yy); } x.stroke(); }
     // foto dengan tepi bergerigi
@@ -229,7 +229,7 @@ TEMA.kartupos = {
     ["Ayah & Bunda tersayang,", "hari ini kami memamerkan", "karya di Gelar Karya Jenjang 5.", "Terima kasih sudah datang", "dan selalu mendukung kami!", "Peluk sayang, Ananda ♥"].forEach((t, i) => { muatTeks(x, t, 500, 36, `700 @ ${FT}`); x.fillText(t, 84, 1100 + i * 54); });
     x.fillStyle = ink; x.font = `400 26px ${FE}`; x.fillText("Kepada Yth.", 650, 1110);
     [["Ayah & Bunda tercinta", 1176], ["di rumah penuh doa", 1250], ["SIDOARJO", 1324]].forEach(([t, y]) => { x.fillStyle = biru; x.font = `700 38px ${FT}`; x.fillText(t, 660, y - 10); x.setLineDash([3, 6]); garis(x, 650, y + 4, 1110, y + 4, 2, "rgba(58,46,42,.6)"); x.setLineDash([]); });
-    x.fillStyle = ink; x.font = `400 19px ${FE}`; x.fillText("SDIT Insan Kamil Sidoarjo · 17–18 Desember 2026", 84, 1470); x.textAlign = "right"; x.fillText("No. 05/GK/XII/2026", 1116, 1470);
+    x.fillStyle = ink; x.font = `400 19px ${FE}`; x.fillText("SDIT Insan Kamil Sidoarjo · 18–19 Desember 2026", 84, 1470); x.textAlign = "right"; x.fillText("No. 05/GK/XII/2026", 1116, 1470);
   },
 };
 
@@ -253,7 +253,7 @@ TEMA.piagam = {
     x.fillStyle = "#3A2A12"; teksTengah(x, "Ananda Hebat Jenjang 5", 600, 1010, 900, 86, `400 @ ${FPS}`);
     garis(x, 260, 1036, 940, 1036, 1.5, cok);
     x.fillStyle = cok; x.font = `400 27px ${FS}`;
-    const isi = bungkus(x, "atas keberanian berkarya dan menampilkan hasil belajarnya dalam Gelar Karya Jenjang 5 SDIT Insan Kamil Sidoarjo, 17–18 Desember 2026. Teruslah berkarya, Nak!", 860);
+    const isi = bungkus(x, "atas keberanian berkarya dan menampilkan hasil belajarnya dalam Gelar Karya Jenjang 5 SDIT Insan Kamil Sidoarjo, 18–19 Desember 2026. Teruslah berkarya, Nak!", 860);
     isi.forEach((t, i) => { x.textAlign = "center"; x.fillText(t, 600, 1086 + i * 38); });
     // segel
     const sx = 600, sy = 1340;
