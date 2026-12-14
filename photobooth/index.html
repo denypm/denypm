@@ -33,6 +33,8 @@ main{display:grid;grid-template-rows:minmax(0,1fr);min-height:0;padding:0 18px 1
 .stage{position:relative;border-radius:24px;overflow:hidden;background:#000;min-height:0;display:grid;place-items:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .stage video{width:100%;height:100%;object-fit:contain;display:block}
 .stage video.cermin{transform:scaleX(-1)}
+.stage canvas#pratinjau{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.stage.langsung video{opacity:0}
 .hitung{position:absolute;inset:0;display:grid;place-items:center;font-size:min(32vh,240px);font-weight:800;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.6);pointer-events:none}
 .hitung span{animation:pop .9s ease-out both}
 @keyframes pop{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:.15}}
@@ -135,6 +137,7 @@ label.c input{width:20px;height:20px;accent-color:var(--b2)}
     <section class="scr" id="scrKamera">
       <div class="stage">
         <video id="video" playsinline muted autoplay class="cermin"></video>
+        <canvas id="pratinjau" hidden></canvas>
         <div class="pesan" id="pesanKamera"><div><b>Menyalakan kamera…</b>Izinkan akses kamera bila browser bertanya.</div></div>
         <div class="ke" id="ke" hidden></div>
         <div class="thumbs" id="thumbs"></div>
@@ -197,6 +200,7 @@ label.c input{width:20px;height:20px;accent-color:var(--b2)}
     </div>
     <label class="c"><input type="checkbox" name="cermin"> Cerminkan kamera (seperti melihat cermin)</label>
     <label class="c"><input type="checkbox" name="suara"> Bunyi hitung mundur &amp; jepret</label>
+    <label class="c"><input type="checkbox" name="pratinjau"> Tampilkan bingkai langsung di layar kamera</label>
     <label class="c"><input type="checkbox" name="online"> Unggah &amp; tampilkan QR code untuk unduh</label>
     <label class="c"><input type="checkbox" name="simpanLokal"> Simpan salinan setiap foto ke perangkat booth</label>
     <label class="f">Kunci booth (hanya bila admin mengaktifkan PHOTOBOOTH_KEY)<input name="kunci" type="password" autocomplete="off"></label>
@@ -229,7 +233,7 @@ const FILTER = {
 };
 const WARNA = ["#FFFFFF", "#17213A", "#2F66D0", "#F5B400", "#FF5A5F", "#DAF5F0", "#FCE4EC", "#111111"];
 
-const BAWAAN = { tata: "strip3", filter: "normal", bingkai: "polos", warna: "#FFFFFF", acara: "Digital Teacher Club", sub: "", kamera: "", hitung: "3", kembali: "90", cermin: true, suara: true, online: true, simpanLokal: false, kunci: "" };
+const BAWAAN = { tata: "strip3", filter: "normal", bingkai: "polos", warna: "#FFFFFF", acara: "Digital Teacher Club", sub: "", kamera: "", hitung: "3", kembali: "90", cermin: true, suara: true, online: true, simpanLokal: false, kunci: "", pratinjau: true };
 let atur = { ...BAWAAN };
 try { atur = { ...BAWAAN, ...JSON.parse(localStorage.getItem("photobooth") || "{}") }; } catch {}
 const simpanAtur = () => localStorage.setItem("photobooth", JSON.stringify(atur));
@@ -293,6 +297,7 @@ function terapkanTampilan() {
   $("subAcara").textContent = atur.sub || (atur.online ? "Pindai QR untuk unduh foto" : "Photobooth");
   $("video").classList.toggle("cermin", !!atur.cermin);
   $("video").style.filter = FILTER[atur.filter].css;
+  siapkanPratinjau();
 }
 
 /* ---------- Kamera ---------- */
@@ -410,7 +415,7 @@ async function mulai() {
       jepretan.push(c);
       bunyiJepret();
       const k = $("kilat"); k.classList.remove("on"); void k.offsetWidth; k.classList.add("on");
-      $("thumbs").appendChild(c);
+      if (!pratinjauAktif()) $("thumbs").appendChild(c);
       await tunggu(i < n - 1 ? 900 : 500);
     }
     await tampilkanHasil(await susun(t, tema));
@@ -427,11 +432,11 @@ function teksMuat(x, teks, maks, ukuran, berat) {
   let u = ukuran;
   do { x.font = `${berat} ${u}px "Plus Jakarta Sans", system-ui, sans-serif`; u -= 2; } while (x.measureText(teks).width > maks && u > 12);
 }
-async function susun(t, tema) {
+async function susun(t, tema, foto = jepretan) {
   if (tema) {
     await RETRO.siapFont();
     const c = document.createElement("canvas"); c.width = RETRO.W; c.height = RETRO.H;
-    tema.gambar(c.getContext("2d"), { tata: atur.tata }, jepretan);
+    tema.gambar(c.getContext("2d"), { tata: atur.tata }, foto);
     return c;
   }
   try { await Promise.all([document.fonts.load('800 40px "Plus Jakarta Sans"'), document.fonts.load('600 20px "Plus Jakarta Sans"')]); } catch {}
@@ -445,7 +450,7 @@ async function susun(t, tema) {
   for (let yy = 12; yy < t.h; yy += 24) for (let xx = 12; xx < t.w; xx += 24) { x.beginPath(); x.arc(xx, yy, 2, 0, 7); x.fill(); }
   t.slot.forEach(([sx, sy, sw, sh], i) => {
     x.fillStyle = "rgba(0,0,0,.18)"; x.fillRect(sx + 4, sy + 6, sw, sh);
-    x.drawImage(jepretan[i], sx, sy, sw, sh);
+    x.drawImage(foto[i], sx, sy, sw, sh);
   });
   // teks bawah
   const tengah = t.w / 2, tinggiArea = t.h - t.teksY, sempit = t.w < 800;
@@ -578,6 +583,69 @@ $("dlgAtur").addEventListener("close", () => {
   simpanAtur(); terapkanTampilan();
   if (atur.kamera !== kameraLama) nyalakanKamera();
 });
+
+/* ---------- Pratinjau langsung: bingkai tampil di layar kamera ---------- */
+// Bingkai digambar dua kali (foto hitam & foto putih). Selisihnya memberi tahu seberapa tembus
+// tiap piksel, sehingga terbentuk lapisan bingkai transparan yang persis sama dengan hasil akhir.
+const SKALA_P = .5;
+let lapisan = null, slotP = [], kunciLapisan = "", jalanP = 0;
+const pratinjauAktif = () => !!atur.pratinjau && !!lapisan;
+function fotoWarna(w, h, warna) { const c = document.createElement("canvas"); c.width = Math.max(1, w); c.height = Math.max(1, h); const x = c.getContext("2d"); x.fillStyle = warna; x.fillRect(0, 0, c.width, c.height); return c; }
+async function siapkanPratinjau() {
+  const tema = temaAktif(), t = TATA[atur.tata];
+  const kunci = [atur.pratinjau, atur.bingkai, atur.tata, atur.warna, atur.acara, atur.sub].join("|");
+  if (kunci === kunciLapisan) return;
+  kunciLapisan = kunci;
+  if (!atur.pratinjau) { lapisan = null; perbaruiTampilanP(); return; }
+  if (tema) await RETRO.siapFont();
+  const slot = tema ? tema.slot(atur.tata) : t.slot;
+  const [hitam, putih] = await Promise.all(["#000", "#fff"].map(w => susun(t, tema, slot.map(([, , sw, sh]) => fotoWarna(sw, sh, w)))));
+  if (kunci !== kunciLapisan) return; // pilihan berubah selagi menggambar
+  const W = Math.round(hitam.width * SKALA_P), H = Math.round(hitam.height * SKALA_P);
+  const kecil = c => { const k = document.createElement("canvas"); k.width = W; k.height = H; k.getContext("2d").drawImage(c, 0, 0, W, H); return k.getContext("2d").getImageData(0, 0, W, H); };
+  const a = kecil(hitam), b = kecil(putih), o = new ImageData(W, H);
+  for (let i = 0; i < a.data.length; i += 4) {
+    const tembus = Math.max(0, Math.min(255, ((b.data[i] - a.data[i]) + (b.data[i + 1] - a.data[i + 1]) + (b.data[i + 2] - a.data[i + 2])) / 3));
+    const al = 255 - tembus;
+    o.data[i + 3] = al;
+    if (al > 0) for (let k = 0; k < 3; k++) o.data[i + k] = Math.min(255, a.data[i + k] * 255 / al);
+  }
+  const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").putImageData(o, 0, 0);
+  lapisan = c; slotP = slot.map(r => r.map(v => v * SKALA_P));
+  const p = $("pratinjau"); p.width = W; p.height = H;
+  perbaruiTampilanP();
+}
+function perbaruiTampilanP() {
+  const on = pratinjauAktif();
+  $("pratinjau").hidden = !on;
+  document.querySelector(".stage").classList.toggle("langsung", on);
+  if (on && !jalanP) jalanP = requestAnimationFrame(gambarP);
+}
+function gambarP() {
+  jalanP = 0;
+  if (!pratinjauAktif()) return;
+  jalanP = requestAnimationFrame(gambarP);
+  if (document.hidden || $("scrKamera").hidden) return;
+  const p = $("pratinjau"), x = p.getContext("2d");
+  x.clearRect(0, 0, p.width, p.height);
+  const siapV = video.readyState >= 2 && video.videoWidth;
+  const sekarang = sibuk ? jepretan.length : -1; // -1: belum mulai, semua slot menampilkan kamera
+  slotP.forEach(([X, Y, w, h], i) => {
+    if (sibuk && i < jepretan.length) { x.drawImage(jepretan[i], X, Y, w, h); return; }
+    if (!siapV || (sibuk && i !== sekarang)) {
+      x.fillStyle = "#2A3550"; x.fillRect(X, Y, w, h);
+      x.fillStyle = "rgba(255,255,255,.55)"; x.font = `800 ${Math.round(Math.min(w, h) * .35)}px system-ui, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText(String(i + 1), X + w / 2, Y + h / 2); return;
+    }
+    const vw = video.videoWidth, vh = video.videoHeight, sk = Math.max(w / vw, h / vh), sw = w / sk, sh = h / sk;
+    x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip();
+    x.filter = FILTER[atur.filter].css;
+    if (atur.cermin) { x.translate(X * 2 + w, 0); x.scale(-1, 1); }
+    x.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, X, Y, w, h);
+    x.restore();
+  });
+  x.drawImage(lapisan, 0, 0);
+}
 
 /* ---------- Mulai ---------- */
 isiPilihan();
