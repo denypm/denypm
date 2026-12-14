@@ -121,13 +121,14 @@ main.wrap{padding-top:60px}
 details{border-color:#DCE6F5}
 summary .ic{background:#E3F0FF;color:#14325E;border:2px solid #14325E}
 @media(max-width:420px){.cerita{grid-template-columns:1fr}}
+.fb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#E3F0FF}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <header class="hero" data-edit="profil">
     <div class="club" aria-label="Digital Teacher Club"><span class="dtc"><img src="img/dtc-putih.svg" alt="DTC" width="30" height="33"></span><span><b>Digital Teacher Club</b><small>solusi guru digital · by denypm.id</small></span></div>
-    <div class="photo"><img src="img/deny.jpg" alt="Foto Deny" width="480" height="480"></div>
+    <div class="photo"><img src="img/foto/avatar.webp" alt="Foto Deny" width="480" height="480"></div>
     <h1 id="p-nama">Deny</h1>
     <p class="handle" id="p-handle">@denypm.id</p>
     <div class="role"><span id="p-peran1">Digital Solutions Architect</span><span class="l" id="p-peran2">Founder GuruSiap</span></div>
@@ -153,7 +154,7 @@ summary .ic{background:#E3F0FF;color:#14325E;border:2px solid #14325E}
     <details id="member" data-edit="paket"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span><b>Digital Teacher Club</b><small>Solusi guru digital: kredit tiap bulan, live 2× sebulan, alat kelas</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="member-b"></div></details>
     <details id="akun" data-edit="akun"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M15 15c2.5 0 4.5 1.5 5 4"/></svg></span><span><b>Akun &amp; produk</b><small>TikTok, Instagram, Lynk, Benang Merah</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="akun-b"></div></details>
     <details id="kontak"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></span><span><b>Konsultasi gratis</b><small>Ceritakan masalahnya lewat WhatsApp</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="body"><form class="form" id="form" novalidate>
+      <div class="body"><img class="fb" src="img/foto/testimoni-jempol.webp" alt="Deny mengacungkan jempol" loading="lazy" style="object-position:50% 40%"><form class="form" id="form" novalidate>
         <label for="f-nama">Nama<input id="f-nama" name="nama" autocomplete="name"></label>
         <label for="f-lembaga">Sekolah / lembaga / usaha<input id="f-lembaga" name="lembaga" autocomplete="organization"></label>
         <label for="f-jabatan">Jabatan<select id="f-jabatan" name="jabatan"><option value="">Pilih</option><option>Guru</option><option>Kepala sekolah</option><option>Waka kurikulum</option><option>Pengurus yayasan</option><option>Pemilik usaha / bimbel</option><option>Lainnya</option></select></label>
@@ -232,9 +233,9 @@ const item = (nama, ket, url, go = "Buka ↗", label = "") => {
 };
 const m = DATA.mitra.map(x => `<span>${esc(x)}</span>`).join("");
 $("#marq").innerHTML = m + `<span aria-hidden="true" style="display:contents">${m}</span>`;
-$("#porto-b").innerHTML = DATA.portofolio.map(p => item(p.nama, p.ket, p.url, "Buka ↗", p.label)).join("");
-$("#layanan-b").innerHTML = DATA.layanan.map(([n, k]) => item(n, k, wa(`Halo Kak Deny, saya tertarik layanan ${n}. Boleh konsultasi?`), "Tanya ↗")).join("");
-$("#member-b").innerHTML = `<div class="plans">${DATA.member.map((p, i) => `<div class="plan${i ? " ex" : ""}"><b>${esc(p.nama)}</b><strong>${esc(p.harga)}</strong><small>per bulan</small><small>${esc(p.isi)}</small></div>`).join("")}</div><p class="note">Langganan dan kredit aktif setelah pembayaran dikonfirmasi.</p><a class="btn p" style="min-height:52px;font-size:16px" href="${esc(wa("Halo Kak Deny, saya mau gabung Digital Teacher Club."))}" target="_blank" rel="noopener">Gabung lewat WhatsApp</a>`;
+$("#porto-b").innerHTML = `<img class="fb" src="img/foto/promo-aplikasi.webp" alt="Deny menunjukkan aplikasi di HP" loading="lazy" style="object-position:50% 30%">` + DATA.portofolio.map(p => item(p.nama, p.ket, p.url, "Buka ↗", p.label)).join("");
+$("#layanan-b").innerHTML = `<img class="fb" src="img/foto/ruang-kerja.webp" alt="Deny bekerja di depan laptop" loading="lazy" style="object-position:50% 30%">` + DATA.layanan.map(([n, k]) => item(n, k, wa(`Halo Kak Deny, saya tertarik layanan ${n}. Boleh konsultasi?`), "Tanya ↗")).join("");
+$("#member-b").innerHTML = `<img class="fb" src="img/foto/banner-navy-stripe.webp" alt="Deny menunjuk ke paket Digital Teacher Club" loading="lazy" style="object-position:50% 52%"><div class="plans">${DATA.member.map((p, i) => `<div class="plan${i ? " ex" : ""}"><b>${esc(p.nama)}</b><strong>${esc(p.harga)}</strong><small>per bulan</small><small>${esc(p.isi)}</small></div>`).join("")}</div><p class="note">Langganan dan kredit aktif setelah pembayaran dikonfirmasi.</p><a class="btn p" style="min-height:52px;font-size:16px" href="${esc(wa("Halo Kak Deny, saya mau gabung Digital Teacher Club."))}" target="_blank" rel="noopener">Gabung lewat WhatsApp</a>`;
 $("#akun-b").innerHTML = DATA.akun.map(a => item(a.nama, a.ket, a.url)).join("");
 $("#f-jenis").innerHTML = [...DATA.layanan.map(l => l[0]), "GuruSiap untuk sekolah", "Belum tahu, ingin konsultasi"].map(x => `<option>${esc(x)}</option>`).join("");
 const susunPesan = d => [`Halo Kak Deny, saya ${d.nama}${d.jabatan ? ` (${d.jabatan})` : ""}${d.lembaga ? ` dari ${d.lembaga}` : ""}.`, "", `Kebutuhan: ${d.jenis}`, d.jumlah ? `Jumlah guru/staf: ${d.jumlah}` : "", "", "Masalah yang ingin dituntaskan:", d.detail, "", "(dikirim dari formulir denypm.id)"].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
