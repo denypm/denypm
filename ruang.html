@@ -437,7 +437,7 @@ details.ubah[open]{display:grid;gap:10px}
 .seru-k:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .seru-k svg{width:120px;height:80px;border-radius:12px;display:block}
 .seru-k b{display:block;font:800 18px var(--fj)}.seru-k small{display:block;font-weight:600;color:var(--redup);margin-top:2px}
-@media(min-width:600px){.seru{grid-template-columns:repeat(3,1fr)}.seru-k{grid-template-columns:1fr}.seru-k svg{width:100%;height:auto}}
+@media(min-width:600px){.seru{grid-template-columns:repeat(2,1fr)}.seru-k{grid-template-columns:1fr}.seru-k svg{width:100%;height:auto}}
 .arena{position:relative;overflow:hidden;border-radius:18px;height:clamp(280px,44vh,500px);border:2px solid var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .arena.langit{height:clamp(340px,56vh,600px)}
 .sheet:fullscreen .arena{height:58vh}.sheet:fullscreen .arena.langit{height:80vh}
@@ -531,6 +531,32 @@ details.ubah[open]{display:grid;gap:10px}
 .baut{position:absolute;width:10px;height:10px;border-radius:50%;background:#DDE4EE;box-shadow:inset -2px -2px 0 #6B7A90}
 .baut:nth-of-type(1){top:8px;left:8px}.baut:nth-of-type(2){top:8px;right:8px}.baut:nth-of-type(3){bottom:8px;left:8px}.baut:nth-of-type(4){bottom:8px;right:8px}
 .gagang{position:absolute;right:7%;top:50%;width:8px;height:26%;transform:translateY(-50%);background:#3A465A;border-radius:4px}
+/* ular tangga */
+.ut-ar{height:auto!important;min-height:330px;padding:10px;display:grid;place-items:center;background:radial-gradient(circle at 20% 20%,#FFF8E1,#FFE7B3)}
+.papan-ut{position:relative;width:100%;max-width:calc(56vh * var(--c) / var(--r));aspect-ratio:var(--c)/var(--r)}
+.sheet:fullscreen .papan-ut{max-width:calc(62vh * var(--c) / var(--r))}
+.sheet:fullscreen .ut-ar{min-height:64vh}
+.sel-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr);border:2.5px solid #14325E;border-radius:12px;overflow:hidden;box-shadow:0 5px 0 #14325E}
+.sel{position:relative;border:.5px solid rgba(20,50,94,.14);padding:2px 4px;display:grid;place-items:center}
+.sel small{position:absolute;top:2px;left:4px;font:700 clamp(9px,1.7vw,13px)/1 var(--fj);color:rgba(20,50,94,.65)}
+.sel b{font-size:clamp(16px,4vw,30px);color:#F5B400;text-shadow:0 2px 0 #B8860B;line-height:1}
+.sel.w0{background:#FFF3C4}.sel.w1{background:#D9F0FF}.sel.w2{background:#E4F6EC}.sel.w3{background:#FFE3EC}.sel.w4{background:#EDE4FF}
+.sel.mulai{background:#BDEBC9}.sel.fin{background:repeating-conic-gradient(#fff 0 25%,#CBD5E1 0 50%) 0 0/14px 14px}
+.sel.fin small,.sel.mulai small{font-weight:800;color:#14325E;background:#fff;border-radius:4px;padding:1px 3px}
+.ut-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ut-svg path,.ut-svg line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tg line{stroke:#7A4A22;stroke-width:.85}.tg line.anak{stroke:#B0743A;stroke-width:.7}
+.bidak{position:absolute;width:calc(100% / var(--c) * .42);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--tc);border:2px solid #fff;box-shadow:0 0 0 1.5px #14325E,0 3px 0 #14325E;color:#fff;font:800 clamp(10px,2.2vw,16px)/1 var(--fj);display:grid;place-items:center;z-index:3;transition:left .2s,top .2s}
+.bidak.aktif{animation:denyut 1s infinite;z-index:4}
+.bidak.luncur{transition:left .04s linear,top .04s linear}
+@keyframes denyut{50%{transform:translate(-50%,-50%) scale(1.25)}}
+.tanya-info{font-weight:700;font-size:14px}
+.lempar{display:flex;align-items:center;gap:14px}.lempar .tombol{flex:1}
+.dadu{width:68px;height:68px;flex:none;background:#fff;border:2.5px solid #14325E;border-radius:14px;box-shadow:0 4px 0 #14325E;padding:9px}
+.dadu.guling{animation:guling .7s ease-out}
+@keyframes guling{to{transform:rotate(720deg)}}
+.muka{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:100%;height:100%}
+.muka i{width:11px;height:11px;border-radius:50%;background:#14325E;place-self:center}
 </style>
 </head>
 <body>
@@ -769,7 +795,7 @@ V.kelas = () => `
   <div class="vh"><h1>Alat kelas</h1><p>${ALAT.length} alat untuk ditampilkan di proyektor. ${nFree} gratis untuk semua guru, tanpa daftar.</p></div>
   <section class="feat"><div><span class="chip">Paling sering dipakai</span><h3>Roda Putar Nama</h3><button class="tombol kecil" data-tool="roda">Buka alat</button></div><span class="roda" aria-hidden="true"></span></section>
   ${KAT_ALAT.map(([k, j, sub]) => `<section class="sec">${sh(j, "", sub)}<div class="grid3">${ALAT.filter(a => a.k === k).map(kartuAlat).join("")}</div></section>`).join("")}
-  <section class="sec" id="game-kit">${sh("Game kit per mapel", "", "Folder soal siap main di kelas. Soal bisa diubah")}<div class="grid3">${Object.entries(GAME).map(([m, g]) => `<button class="tool" data-mapel="${m}"><span class="kotak" style="background:${g.w}">${ic("folder")}</span><b>${esc(g.nama)}</b><span class="chip t">3 game + kuis</span></button>`).join("")}</div></section>
+  <section class="sec" id="game-kit">${sh("Game kit per mapel", "", "Folder soal siap main di kelas. Soal bisa diubah")}<div class="grid3">${Object.entries(GAME).map(([m, g]) => `<button class="tool" data-mapel="${m}"><span class="kotak" style="background:${g.w}">${ic("folder")}</span><b>${esc(g.nama)}</b><span class="chip t">4 game + kuis</span></button>`).join("")}</div></section>
   <section class="sec">${sh("Simulasi sains PhET", "", "Gratis dari University of Colorado, bisa berbahasa Indonesia")}<div class="grid3">${PHET.map(([slug, n, m]) => ext(`https://phet.colorado.edu/en/simulations/${slug}`, `<span class="kotak" style="background:var(--tosca)">${ic("atom")}</span><b>${esc(n)}</b><span class="chip t">${esc(m)}</span>`, "tool")).join("")}</div><p class="sumber">Simulasi oleh PhET Interactive Simulations, University of Colorado Boulder, lisensi CC BY 4.0. Dibuka di situs PhET.</p></section>
   <section class="sec">${sh("Member &amp; AI", "", "Terbuka otomatis setelah jadi member")}<div class="grid3">${ALAT.filter(a => !a.free).map(kartuAlat).join("")}</div></section>`;
 
@@ -1117,6 +1143,7 @@ function gameJalan(root, m, j) {
 /* ---------- Game seru: Panjat Pinang, Pecah Balon, Brankas Harta ---------- */
 const TIM = [["Merah", "#E5484D"], ["Biru", "#2F66D0"], ["Hijau", "#1E9E5A"], ["Kuning", "#E8A400"]];
 const GB = {
+  ular: `<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#FFF3C4"/><path d="M0 20h120M0 40h120M0 60h120M24 0v80M48 0v80M72 0v80M96 0v80" stroke="#E8C96A"/><g stroke-linecap="round"><path d="M18 72L40 10M30 76L52 14" stroke="#7A4A22" stroke-width="3"/><path d="M23 62l11 4M27 50l11 4M31 38l11 4M35 26l11 4" stroke="#B0743A" stroke-width="2.4"/><path d="M98 14q-22 10-6 24t-14 26q-10 6-20 8" fill="none" stroke="#14325E" stroke-width="9"/><path d="M98 14q-22 10-6 24t-14 26q-10 6-20 8" fill="none" stroke="#1E9E5A" stroke-width="6.5"/></g><circle cx="98" cy="14" r="7" fill="#1E9E5A" stroke="#14325E" stroke-width="2"/><circle cx="100" cy="12" r="1.6" fill="#14325E"/><rect x="66" y="44" width="16" height="16" rx="3" fill="#fff" stroke="#14325E" stroke-width="2"/><circle cx="70" cy="48" r="1.6" fill="#14325E"/><circle cx="78" cy="56" r="1.6" fill="#14325E"/><circle cx="74" cy="52" r="1.6" fill="#14325E"/></svg>`,
   pinang: `<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#BFE6FF"/><circle cx="102" cy="16" r="9" fill="#FFD23F"/><rect y="66" width="120" height="14" fill="#7CC96B"/><g stroke="#14325E" stroke-width="2" stroke-linejoin="round"><path d="M28 14h64" stroke="#8B5A2B" stroke-width="4"/><path d="M36 14v6M60 14v4M84 14v6" fill="none"/><rect x="30" y="20" width="12" height="11" rx="2" fill="#E5484D"/><circle cx="60" cy="23" r="6" fill="#FFD23F"/><rect x="78" y="20" width="12" height="13" rx="2" fill="#2F66D0"/><rect x="55" y="14" width="10" height="54" rx="5" fill="#C98A4B"/><path d="M54 48l3-10M66 48l-3-10" fill="none"/><rect x="52" y="46" width="16" height="14" rx="5" fill="#E5484D"/><circle cx="60" cy="42" r="6" fill="#FFD9B8"/></g></svg>`,
   balon: `<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#CDEBFF"/><g stroke="#14325E" stroke-width="2"><path d="M34 46q-4 14 2 30M62 36q4 16-2 40M88 50q-3 12 3 26" fill="none" stroke-width="1.4"/><ellipse cx="34" cy="32" rx="14" ry="17" fill="#E5484D"/><ellipse cx="62" cy="22" rx="15" ry="18" fill="#FFD23F"/><ellipse cx="88" cy="36" rx="13" ry="16" fill="#2F66D0"/></g><path d="M26 22q3-6 8-6M55 11q3-5 8-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#F5C518"><path d="M100 14l2 5 5 1-5 2-2 5-2-5-5-2 5-1z"/><path d="M14 58l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg>`,
   brankas: `<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#17305A"/><ellipse cx="60" cy="74" rx="46" ry="6" fill="#0E1D36"/><g stroke="#14325E" stroke-width="2"><rect x="30" y="12" width="60" height="60" rx="8" fill="#9AA8BC"/><rect x="36" y="18" width="48" height="48" rx="5" fill="#B9C5D6"/><circle cx="60" cy="48" r="10" fill="#E3E9F1"/><path d="M60 40v6"/><rect x="42" y="23" width="36" height="12" rx="2" fill="#0E1D36"/></g><text x="60" y="33" font-family="monospace" font-weight="700" font-size="10" fill="#7CFFB2" text-anchor="middle">4 ? ? 7</text><g fill="#F5C518" stroke="#B8860B"><circle cx="96" cy="66" r="5"/><circle cx="104" cy="62" r="5"/><circle cx="22" cy="66" r="5"/></g></svg>`,
@@ -1391,10 +1418,121 @@ function brankasHarta(m) {
     setup();
   }, { alat: true });
 }
+/* Ular Tangga: papan permainan tim */
+const PAPAN_UT = {
+  30: { c: 6, r: 5, tangga: [[3, 11], [8, 16], [14, 24], [19, 27]], ular: [[13, 4], [22, 10], [26, 17], [29, 20]], bintang: [5, 18, 25] },
+  50: { c: 10, r: 5, tangga: [[2, 15], [7, 18], [12, 31], [21, 38], [28, 44], [36, 47]], ular: [[17, 5], [25, 9], [33, 20], [40, 26], [46, 29], [49, 32]], bintang: [10, 23, 35, 42] },
+};
+const WARNA_ULAR = ["#1E9E5A", "#9B5DE5", "#E5484D", "#F2711C", "#2F66D0", "#D6336C"];
+const PIP = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+const mukaDadu = n => `<div class="muka">${PIP[n].map(k => `<i style="grid-area:${Math.ceil(k / 3)}/${(k - 1) % 3 + 1}"></i>`).join("")}</div>`;
+function ularTangga(m) {
+  const g = GAME[m]; let nT = ambil("ut-tim", 2), uk = ambil("ut-papan", 30), mode = ambil("ut-mode", 1);
+  sheet(`Ular Tangga · ${g.nama}`, `${barGame()}<div class="arena ut-ar" id="ar"><div class="papan-ut" id="up"></div><div class="layar" id="ux"></div></div><div class="tanya" id="uq"></div><p class="sumber">Soal diambil dari Kuis Pilihan Ganda dan Benar atau Salah di folder ini. Ubah soalnya di sana.</p>`, root => {
+    const S = s => root.querySelector(s), ar = S("#ar"), up = S("#up"), ux = S("#ux"), uq = S("#uq");
+    wireBar(root, m);
+    let P, N, pos = [], gil = 0, next, main = false;
+    nanti(() => { main = false; });
+    const tunggu = ms => new Promise(r => setTimeout(r, ms));
+    const pusat = n => { const i = n - 1, r = Math.floor(i / P.c), k = i % P.c, col = r % 2 ? P.c - 1 - k : k; return [(col + .5) * 10, (P.r - 1 - r + .5) * 10]; };
+    const garis = ([a, b]) => { const [x1, y1] = pusat(a), [x2, y2] = pusat(b); return Array.from({ length: 24 }, (_, i) => [x1 + (x2 - x1) * i / 23, y1 + (y2 - y1) * i / 23]); };
+    const ularPts = ([a, b]) => {
+      const [x1, y1] = pusat(a), [x2, y2] = pusat(b), dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, gel = Math.max(2, Math.round(L / 9));
+      return Array.from({ length: 41 }, (_, i) => { const t = i / 40, w = Math.sin(t * Math.PI * gel) * 2.4 * Math.sqrt(Math.sin(t * Math.PI)); return [x1 + dx * t + nx * w, y1 + dy * t + ny * w]; });
+    };
+    const svgTangga = ([a, b]) => {
+      const [x1, y1] = pusat(a), [x2, y2] = pusat(b), dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L * 2, ny = dx / L * 2, k = Math.max(3, Math.round(L / 3.5));
+      let s = `<line x1="${x1 + nx}" y1="${y1 + ny}" x2="${x2 + nx}" y2="${y2 + ny}"/><line x1="${x1 - nx}" y1="${y1 - ny}" x2="${x2 - nx}" y2="${y2 - ny}"/>`;
+      for (let i = 1; i < k; i++) { const t = i / k; s += `<line class="anak" x1="${x1 + dx * t + nx}" y1="${y1 + dy * t + ny}" x2="${x1 + dx * t - nx}" y2="${y1 + dy * t - ny}"/>`; }
+      return `<g class="tg">${s}</g>`;
+    };
+    const svgUlar = (u, i) => {
+      const pts = ularPts(u), d = "M" + pts.map(p => p.map(v => v.toFixed(2)).join(" ")).join("L"), w = WARNA_ULAR[i % WARNA_ULAR.length], [hx, hy] = pts[0], [bx, by] = pts[3], ang = Math.atan2(hy - by, hx - bx) * 180 / Math.PI;
+      return `<g class="ul"><path d="${d}" stroke="#14325E" stroke-width="3.3"/><path d="${d}" stroke="${w}" stroke-width="2.5"/><path d="${d}" stroke="rgba(255,255,255,.5)" stroke-width=".9" stroke-dasharray="1 2.2"/><g transform="translate(${hx} ${hy}) rotate(${ang})"><path d="M2 0h1.6l.8-.6M3.6 0l.8.6" stroke="#E5484D" stroke-width=".35"/><ellipse rx="2.4" ry="1.9" fill="${w}" stroke="#14325E" stroke-width=".4"/><circle cx=".7" cy="-.8" r=".5" fill="#fff"/><circle cx=".7" cy=".8" r=".5" fill="#fff"/><circle cx=".9" cy="-.8" r=".25" fill="#14325E"/><circle cx=".9" cy=".8" r=".25" fill="#14325E"/></g></g>`;
+    };
+    const OFS = [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]];
+    const bidak = i => up.querySelector(`[data-b="${i}"]`);
+    const taruh = (i, [x, y]) => { const b = bidak(i); b.style.left = (x + OFS[i][0]) / (P.c * 10) * 100 + "%"; b.style.top = (y + OFS[i][1]) / (P.r * 10) * 100 + "%"; };
+    const gambar = () => {
+      P = PAPAN_UT[uk]; N = P.c * P.r;
+      up.style.setProperty("--c", P.c); up.style.setProperty("--r", P.r);
+      let sel = "";
+      for (let r = P.r - 1; r >= 0; r--) for (let col = 0; col < P.c; col++) {
+        const n = r * P.c + (r % 2 ? P.c - col : col + 1), bin = P.bintang.includes(n);
+        sel += `<div class="sel w${n % 5}${n === 1 ? " mulai" : ""}${n === N ? " fin" : ""}"><small>${n === 1 ? "Mulai" : n === N ? "Finis" : n}</small>${bin ? "<b>★</b>" : ""}</div>`;
+      }
+      up.innerHTML = `<div class="sel-grid">${sel}</div><svg class="ut-svg" viewBox="0 0 ${P.c * 10} ${P.r * 10}" preserveAspectRatio="none" aria-hidden="true">${P.tangga.map(svgTangga).join("")}${P.ular.map(svgUlar).join("")}</svg>${TIM.slice(0, nT).map(([n, c], i) => `<div class="bidak" style="--tc:${c}" data-b="${i}" aria-label="Tim ${n}">${n[0]}</div>`).join("")}`;
+      pos = Array(nT).fill(1); pos.forEach((_, i) => taruh(i, pusat(1)));
+    };
+    const efekB = (i, t, k) => { const b = bidak(i); efek(up, b.offsetLeft, b.offsetTop, t, k); };
+    const langkah = async (i, ke) => { while (pos[i] !== ke && main) { pos[i] += ke > pos[i] ? 1 : -1; taruh(i, pusat(pos[i])); nada(900 + pos[i] * 8, .05, "triangle", 0, .12); await tunggu(240); } };
+    const luncur = async (i, ke, pts) => { const b = bidak(i); b.classList.add("luncur"); for (const p of pts) { if (!main) return; taruh(i, p); await tunggu(40); } pos[i] = ke; taruh(i, pusat(ke)); b.classList.remove("luncur"); };
+    const setup = () => {
+      main = false; uq.innerHTML = ""; gambar(); ux.hidden = false;
+      ux.innerHTML = `<div class="layar-k"><b class="judul-g">Ular Tangga</b><p>Tim bergantian melempar dadu. Naik tangga dan lolos dari ular dengan menjawab soal. Tim pertama yang sampai Finis menang!</p>
+        ${opsiG("Jumlah tim", "tim", [[2, "2 tim"], [3, "3 tim"], [4, "4 tim"]], nT)}
+        ${opsiG("Ukuran papan", "papan", [[30, "30 petak"], [50, "50 petak"]], uk)}
+        ${opsiG("Soal muncul", "mode", [[1, "Di petak tangga, ular, bintang"], [2, "Setiap giliran"]], mode)}
+        <button class="tombol besar-m" id="umulai">Mulai!</button></div>`;
+      opsiWire(ux, "tim", v => { nT = v; simpan("ut-tim", v); setup(); });
+      opsiWire(ux, "papan", v => { uk = v; simpan("ut-papan", v); setup(); });
+      opsiWire(ux, "mode", v => { mode = v; simpan("ut-mode", v); setup(); });
+      S("#umulai").addEventListener("click", mulai);
+    };
+    const mulai = () => { gambar(); gil = 0; next = bankSoal(m); ux.hidden = true; main = true; hitungMundur(ar, giliran); };
+    const kepala = (i, info) => `<span class="badge-t" style="background:${TIM[i][1]}">Tim ${TIM[i][0]}</span>${info ? `<span class="tanya-info">${info}</span>` : ""}`;
+    const giliran = () => {
+      if (!main) return;
+      up.querySelectorAll(".bidak").forEach((b, i) => b.classList.toggle("aktif", i === gil));
+      if (mode === 2) tanyakan(uq, next(), kepala(gil, "Jawab benar untuk melempar dadu"), async ok => { await tunggu(900); if (!main) return; if (ok) tombolDadu(); else { efekB(gil, "Giliran hangus", "min"); await tunggu(900); lanjut(); } });
+      else tombolDadu();
+    };
+    const tombolDadu = () => {
+      uq.innerHTML = `<div class="tanya-k">${kepala(gil, "Giliranmu! Lempar dadunya")}</div><div class="lempar"><div class="dadu" id="ud">${mukaDadu(1 + Math.random() * 6 | 0)}</div><button class="tombol besar-m" id="ulempar">Lempar dadu</button></div>`;
+      S("#ulempar").addEventListener("click", lempar);
+    };
+    const lempar = async () => {
+      const b = S("#ulempar"); if (!b || b.disabled) return; b.disabled = true;
+      const d = S("#ud"); d.classList.add("guling"); let n = 1;
+      for (let k = 0; k < 10; k++) { n = 1 + Math.random() * 6 | 0; d.innerHTML = mukaDadu(n); nada(260 + k * 45, .04, "square", 0, .06); await tunggu(70); }
+      d.classList.remove("guling"); b.textContent = `Dapat ${n}!`; await tunggu(450); if (!main) return;
+      await langkah(gil, Math.min(N, pos[gil] + n)); if (!main) return;
+      if (pos[gil] >= N) return menang(gil);
+      petak(gil);
+    };
+    const petak = async i => {
+      const n = pos[i], t = P.tangga.find(x => x[0] === n), u = P.ular.find(x => x[0] === n), bin = P.bintang.includes(n);
+      if (!t && !u && !bin) { await tunggu(500); return lanjut(); }
+      const aksi = async ok => {
+        await tunggu(mode === 2 ? 300 : 800); if (!main) return;
+        if (t && ok) { efekB(i, "Naik tangga!", "plus"); await luncur(i, t[1], garis(t)); }
+        else if (t) efekB(i, "Gagal naik", "min");
+        else if (u && ok) efekB(i, "Lolos dari ular!", "plus");
+        else if (u) { efekB(i, "Dipatuk ular!", "min"); await tunggu(400); await luncur(i, u[1], ularPts(u)); }
+        else if (ok) { efekB(i, "Bonus maju 3", "plus"); await langkah(i, Math.min(N, n + 3)); if (pos[i] >= N) return menang(i); }
+        else efekB(i, "Bonus lewat", "min");
+        await tunggu(900); lanjut();
+      };
+      if (mode === 2) { (u ? BUNYI.salah : BUNYI.benar)(); return aksi(!u); }
+      tanyakan(uq, next(), kepala(i, t ? `Tangga! Jawab benar untuk naik ke ${t[1]}` : u ? `Awas ular! Jawab benar agar tidak turun ke ${u[1]}` : "Petak bintang! Jawab benar untuk maju 3"), aksi);
+    };
+    const lanjut = () => { if (!main || !root.isConnected) return; gil = (gil + 1) % nT; giliran(); };
+    const menang = i => {
+      main = false; if (!root.isConnected) return;
+      uq.innerHTML = ""; konfeti(ar); BUNYI.tepuk();
+      const urut = TIM.slice(0, nT).map((t, k) => [t, pos[k]]).sort((a, b) => b[1] - a[1]);
+      ux.hidden = false;
+      ux.innerHTML = `<div class="layar-k"><b class="judul-g">Tim ${TIM[i][0]} juara!</b><ol class="peringkat">${urut.map(([[n, c], p]) => `<li><span style="background:${c}"></span>Tim ${n}<b>petak ${p}</b></li>`).join("")}</ol><div class="two"><button class="tombol" id="ulagi">Main lagi</button><button class="tombol garis" id="uatur">Atur ulang</button></div></div>`;
+      S("#ulagi").addEventListener("click", mulai); S("#uatur").addEventListener("click", setup);
+    };
+    setup();
+  }, { alat: true });
+}
 const SERU = [
   ["pinang", "Panjat Pinang", "Balapan 2–4 tim. Jawab benar naik, salah merosot", panjatPinang],
   ["balon", "Pecah Balon", "Arcade 60 detik. Pecahkan balon yang sesuai misi", pecahBalon],
   ["brankas", "Brankas Harta", "Lawan waktu. Jawab soal untuk membuka sandi", brankasHarta],
+  ["ular", "Ular Tangga", "Lempar dadu, naik tangga, hindari ular", ularTangga],
 ];
 function bukaMapel(m) {
   const g = GAME[m];
@@ -1409,7 +1547,7 @@ function bukaMapel(m) {
 const INDEX = [
   ...DATA.perangkat.map(p => ({ t: p.nama, k: "Perangkat AI", ik: p.ik, dok: p.id, s: `${p.nama} ${p.ket} perangkat ai` })),
   ...ALAT.map(a => ({ t: a.nama, k: "Alat kelas", ik: a.ik, tool: a.id, s: `${a.nama} ${a.ket || ""} alat kelas ${a.ai ? "ai" : ""}` })),
-  ...Object.entries(GAME).map(([m, g]) => ({ t: `Game ${g.nama}`, k: "Game kit per mapel", ik: "folder", mapel: m, s: `game ${g.nama} kuis benar salah tebak kata pasangkan permainan panjat pinang pecah balon brankas harta` })),
+  ...Object.entries(GAME).map(([m, g]) => ({ t: `Game ${g.nama}`, k: "Game kit per mapel", ik: "folder", mapel: m, s: `game ${g.nama} kuis benar salah tebak kata pasangkan permainan panjat pinang pecah balon brankas harta ular tangga` })),
   ...DATA.live.map(l => ({ t: l.judul, k: "Live", ik: "cal", go: "komunitas", to: "live-k", s: `${l.judul} ${l.jenis} live` })),
   { t: "Paket member", k: "Komunitas", ik: "bintang", go: "komunitas", to: "paket", s: "member premium eksklusif langganan harga komunitas" },
   { t: "Isi kredit", k: "Kredit", ik: "dompet", sheet: "kredit", s: "kredit isi beli saldo bayar" },
