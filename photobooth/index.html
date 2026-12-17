@@ -458,7 +458,7 @@ async function susun(t, tema, foto = jepretan) {
     await RETRO.siapFont();
     const c = document.createElement("canvas"); c.width = RETRO.W; c.height = RETRO.H;
     tema.gambar(c.getContext("2d"), { tata: atur.tata }, foto);
-    return c;
+    return tandaGenesis(c, true);
   }
   try { await Promise.all([document.fonts.load('800 40px "Plus Jakarta Sans"'), document.fonts.load('600 20px "Plus Jakarta Sans"')]); } catch {}
   const c = document.createElement("canvas");
@@ -486,6 +486,28 @@ async function susun(t, tema, foto = jepretan) {
   // garis aksen kuning
   x.fillStyle = "#F5B400";
   x.fillRect(tengah - 40, t.teksY + tinggiArea * .42 - (sempit ? 58 : 76), 80, 8);
+  return tandaGenesis(c);
+}
+// Tanda kecil "by Genesis" di pojok kanan bawah; warnanya menyesuaikan latar di pojok itu.
+function tandaGenesis(c, label = false) {
+  const x = c.getContext("2d"), u = Math.round(Math.max(16, c.width * .018)), m = Math.round(u * 1.1);
+  x.save();
+  x.font = `600 ${u}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  x.textAlign = "right"; x.textBaseline = "alphabetic";
+  if (label) {
+    // bingkai bertema punya garis tepi ramai: beri label kecil agar tetap terbaca
+    const lw = x.measureText("by Genesis").width, ph = u * .45, pw = u * .7, kanan = c.width - m * 1.6, dasar = c.height - m * .95;
+    x.fillStyle = "rgba(23,33,58,.78)";
+    x.beginPath(); x.roundRect(kanan - lw - pw, dasar - u - ph * .6, lw + pw * 2, u + ph * 1.6, u); x.fill();
+    x.fillStyle = "rgba(255,255,255,.92)"; x.fillText("by Genesis", kanan, dasar + ph * .1);
+    x.restore(); return c;
+  }
+  const d = x.getImageData(c.width - m * 4, c.height - m - u, m * 3, u).data;
+  let l = 0; for (let i = 0; i < d.length; i += 4) l += .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2];
+  l /= d.length / 4;
+  x.fillStyle = l < 140 ? "rgba(255,255,255,.6)" : "rgba(23,33,58,.5)";
+  x.fillText("by Genesis", c.width - m, c.height - m);
+  x.restore();
   return c;
 }
 
