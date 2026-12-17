@@ -41,6 +41,8 @@ main{display:grid;grid-template-rows:minmax(0,1fr);min-height:0;padding:0 18px 1
 .kilat{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .kilat.on{animation:kilat .5s ease-out}
 @keyframes kilat{0%{opacity:1}100%{opacity:0}}
+.pose{position:absolute;top:58px;left:50%;transform:translateX(-50%);background:#F5B400;color:#17213A;border-radius:16px;padding:10px 22px;font-size:clamp(20px,4.2vh,34px);font-weight:800;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:posein .45s ease-out both;pointer-events:none}
+@keyframes posein{0%{transform:translateX(-50%) scale(1.4);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
 .ke{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(14,21,40,.75);backdrop-filter:blur(8px);border-radius:999px;padding:6px 16px;font-size:15px;font-weight:700}
 .pesan{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--muted)}
 .pesan b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
@@ -140,6 +142,7 @@ label.c input{width:20px;height:20px;accent-color:var(--b2)}
         <canvas id="pratinjau" hidden></canvas>
         <div class="pesan" id="pesanKamera"><div><b>Menyalakan kamera…</b>Izinkan akses kamera bila browser bertanya.</div></div>
         <div class="ke" id="ke" hidden></div>
+        <div class="pose" id="pose" hidden></div>
         <div class="thumbs" id="thumbs"></div>
         <div class="hitung" id="hitung"></div>
         <div class="kilat" id="kilat"></div>
@@ -200,6 +203,7 @@ label.c input{width:20px;height:20px;accent-color:var(--b2)}
     </div>
     <label class="c"><input type="checkbox" name="cermin"> Cerminkan kamera (seperti melihat cermin)</label>
     <label class="c"><input type="checkbox" name="suara"> Bunyi hitung mundur &amp; jepret</label>
+    <label class="c"><input type="checkbox" name="pose"> Petunjuk pose berbeda tiap foto (tata letak lebih dari 1 foto)</label>
     <label class="c"><input type="checkbox" name="pratinjau"> Tampilkan bingkai langsung di layar kamera</label>
     <label class="c"><input type="checkbox" name="online"> Unggah &amp; tampilkan QR code untuk unduh</label>
     <label class="c"><input type="checkbox" name="simpanLokal"> Simpan salinan setiap foto ke perangkat booth</label>
@@ -222,7 +226,15 @@ const TATA = {
   strip3:  { nama: "Strip 3", w: 600, h: 1800, slot: [0, 1, 2].map(i => [40, 40 + i * 455, 520, 430]), teksY: 1385 },
   strip4:  { nama: "Strip 4", w: 600, h: 1800, slot: [0, 1, 2, 3].map(i => [40, 40 + i * 360, 520, 340]), teksY: 1460 },
   grid:    { nama: "Grid 2×2", w: 1200, h: 1500, slot: [[50, 50, 535, 560], [615, 50, 535, 560], [50, 640, 535, 560], [615, 640, 535, 560]], teksY: 1200 },
+  strip2:  { nama: "Strip 2", w: 600, h: 1500, slot: [0, 1].map(i => [40, 40 + i * 540, 520, 510]), teksY: 1120 },
+  duo:     { nama: "Duo", w: 1500, h: 1100, slot: [[50, 50, 685, 800], [765, 50, 685, 800]], teksY: 870 },
+  besar3:  { nama: "1 Besar + 2", w: 1200, h: 1500, slot: [[50, 50, 1100, 620], [50, 690, 535, 490], [615, 690, 535, 490]], teksY: 1200 },
+  grid6:   { nama: "Grid 6", w: 1200, h: 1500, slot: [0, 1, 2].flatMap(r => [[50, 50 + r * 380, 535, 360], [615, 50 + r * 380, 535, 360]]), teksY: 1200 },
+  lanskap: { nama: "Lanskap", w: 1500, h: 1100, slot: [[50, 50, 1400, 800]], teksY: 870 },
 };
+// Petunjuk gaya untuk tiap jepretan (tata letak lebih dari 1 foto). Diacak, tidak berulang dalam satu sesi.
+const POSE = ["😁 Senyum lebar!", "✌️ Peace!", "🤪 Wajah lucu", "😮 Ekspresi kaget", "🫶 Love pakai tangan", "😎 Gaya keren", "🤔 Pose berpikir", "💪 Pose kuat", "👍 Dua jempol!", "🤗 Rangkul teman", "🙌 Tangan ke atas", "🦸 Gaya pahlawan", "🙈 Tutup mata", "🥳 Heboh bareng!"];
+const acakPose = n => { const a = POSE.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
 const FILTER = {
   normal: { nama: "Normal", css: "none" },
   bw:     { nama: "Hitam putih", css: "grayscale(1) contrast(1.1)" },
@@ -233,7 +245,7 @@ const FILTER = {
 };
 const WARNA = ["#FFFFFF", "#17213A", "#2F66D0", "#F5B400", "#FF5A5F", "#DAF5F0", "#FCE4EC", "#111111"];
 
-const BAWAAN = { tata: "strip3", filter: "normal", bingkai: "polos", warna: "#FFFFFF", acara: "Digital Teacher Club", sub: "", kamera: "", hitung: "3", kembali: "90", cermin: true, suara: true, online: true, simpanLokal: false, kunci: "", pratinjau: true };
+const BAWAAN = { tata: "strip3", filter: "normal", bingkai: "polos", warna: "#FFFFFF", acara: "Digital Teacher Club", sub: "", kamera: "", hitung: "3", kembali: "90", cermin: true, suara: true, online: true, simpanLokal: false, kunci: "", pratinjau: true, pose: true };
 let atur = { ...BAWAAN };
 try { atur = { ...BAWAAN, ...JSON.parse(localStorage.getItem("photobooth") || "{}") }; } catch {}
 const simpanAtur = () => localStorage.setItem("photobooth", JSON.stringify(atur));
@@ -276,7 +288,7 @@ function miniPolos() {
 
 function isiPilihan() {
   const retro = !!temaAktif();
-  $("pilTata").innerHTML = Object.entries(TATA).map(([k, t]) => { const mati = retro && !RETRO.tata.includes(k); return `<button type="button" data-k="${k}" aria-pressed="${atur.tata === k}"${mati ? ` disabled title="Bingkai ini hanya untuk 1 Foto dan Grid 2×2"` : ""}>${ikonTata(t)}${t.nama}</button>`; }).join("");
+  $("pilTata").innerHTML = Object.entries(TATA).map(([k, t]) => { const mati = retro && !RETRO.tata.includes(k); return `<button type="button" data-k="${k}" aria-pressed="${atur.tata === k}"${mati ? ` disabled title="Bingkai bertema hanya untuk 1 Foto dan Grid 2×2"` : ""}>${ikonTata(t)}${t.nama}</button>`; }).join("");
   $("pilBingkai").innerHTML = [["polos", "Polos", miniPolos()], ...Object.entries(RETRO.TEMA).map(([k, t]) => [k, t.nama, gambarMini[k]])].map(([k, n, src]) => `<button type="button" data-k="${k}" aria-pressed="${atur.bingkai === k}">${src ? `<img src="${src}" alt="">` : `<span class="ph"></span>`}${n}</button>`).join("");
   $("pilWarna").hidden = retro;
   $("pilFilter").innerHTML = Object.entries(FILTER).map(([k, f]) => `<button type="button" data-k="${k}" aria-pressed="${atur.filter === k}">${f.nama}</button>`).join("");
@@ -412,10 +424,13 @@ async function mulai() {
   $("btnMulai").disabled = true;
   $("thumbs").innerHTML = "";
   const t = TATA[atur.tata], tema = temaAktif(), slot = tema ? tema.slot(atur.tata) : t.slot, n = slot.length;
+  const pose = n > 1 && atur.pose !== false ? acakPose(n) : [];
   try {
     for (let i = 0; i < n; i++) {
       if (n > 1) { $("ke").hidden = false; $("ke").textContent = `Foto ${i + 1} dari ${n}`; }
-      await hitungMundur(i === 0 ? Number(atur.hitung) : Math.min(3, Number(atur.hitung)));
+      if (pose[i]) { const el = $("pose"); el.hidden = true; void el.offsetWidth; el.textContent = pose[i]; el.hidden = false; }
+      // beri waktu sedikit lebih lama untuk ganti gaya bila ada petunjuk pose
+      await hitungMundur(i === 0 ? Number(atur.hitung) : (pose[i] ? 4 : Math.min(3, Number(atur.hitung))));
       const [, , w, h] = slot[i];
       const c = ambilBingkai(w, h);
       jepretan.push(c);
@@ -426,7 +441,7 @@ async function mulai() {
     }
     await tampilkanHasil(await susun(t, tema));
   } finally {
-    $("ke").hidden = true;
+    $("ke").hidden = true; $("pose").hidden = true;
     sibuk = false;
     $("btnMulai").disabled = !aliran;
   }
