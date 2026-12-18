@@ -557,6 +557,29 @@ details.ubah[open]{display:grid;gap:10px}
 @keyframes guling{to{transform:rotate(720deg)}}
 .muka{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:100%;height:100%}
 .muka i{width:11px;height:11px;border-radius:50%;background:#14325E;place-self:center}
+
+/* ---- penataan ulang: Hari ini, Kelas, Member ---- */
+.halo{padding:6px var(--gut) 0}.halo .tgl{font-size:13px;font-weight:700;color:var(--pri);letter-spacing:.02em}
+.halo h1{font:800 clamp(24px,5vw,32px)/1.15 var(--fj);letter-spacing:-.02em;margin:4px 0}.halo p{color:var(--redup);font-weight:600}
+.aksi-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-inline:var(--gut)}
+.aksi{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--putih);border-radius:18px;box-shadow:var(--sh);padding:14px;cursor:pointer;color:var(--ink);font:inherit}
+.aksi .kotak{grid-row:span 2}.aksi b{font-size:15px;line-height:1.2}.aksi small{font-size:12.5px;color:var(--redup);font-weight:600}
+@media(max-width:520px){.aksi{grid-template-columns:1fr;grid-template-rows:auto;row-gap:6px;justify-items:start}.aksi .kotak{grid-row:auto}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-inline:var(--gut)}
+@media(max-width:420px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.odos-k{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1D2B5C,#2F4A9A);border-radius:20px;padding:16px;box-shadow:0 12px 26px rgba(29,43,92,.25)}
+.sec>.odos-k,.view>.odos-k{margin-inline:var(--gut)}
+.odos-k .ok-ik{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#6EA8FF,#2F66D0)}.odos-k .ok-ik img{width:26px;height:auto}
+.odos-k .ok-tx{display:grid;gap:4px;justify-items:start}.odos-k b{font:800 17px var(--fj)}.odos-k small{color:#C9D3F0;font-size:13px;font-weight:600;line-height:1.4}
+.odos-k.besar{padding:20px}.odos-k.besar b{font-size:20px}
+.filter{display:flex;gap:8px;overflow-x:auto;padding:2px var(--gut) 6px;scrollbar-width:none}.filter::-webkit-scrollbar{display:none}
+.filter button{flex:none;border:1px solid var(--line);background:var(--putih);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;color:var(--redup);cursor:pointer;min-height:38px}
+.filter button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.row-link{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:0 var(--gut);border:1px dashed #C7D3EA;background:var(--putih);border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.row-link small{display:block;color:var(--redup);font-size:12.5px;font-weight:600}
+.side-kaki{margin-top:auto;display:grid;gap:2px;border-top:1px solid var(--line);padding-top:10px}.side-kaki .sn{text-decoration:none;font-size:13.5px}
+.link.kembali{display:inline-flex;align-items:center;gap:6px;margin:0 var(--gut);justify-self:start}
+.seg.versi{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -565,7 +588,7 @@ details.ubah[open]{display:grid;gap:10px}
     <button class="merek" data-go="beranda" aria-label="GuruSiap, beranda"><img src="img/logo-umum.svg" alt=""><span><b>GuruSiap</b><small>by denypm.id</small></span></button>
     <span class="lbl">MENU</span>
     <div id="sidenav" style="display:grid;gap:4px"></div>
-    <div class="promo"><img src="img/dtc-biru.svg" alt="Logo DTC"><b>Digital Teacher Club</b><p>Kredit tiap bulan, live 2× sebulan, dan semua alat kelas.</p><button class="tombol biru" data-go="komunitas" data-to="paket">Lihat paket</button></div>
+    <div class="side-kaki"><button class="sn" data-go="sekolah"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5"/></svg>Untuk sekolah</button><a class="sn" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Halaman utama denypm</a></div>
   </aside>
   <div class="mainwrap">
     <header class="topbar">
@@ -686,7 +709,9 @@ const IK = {
   cari: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
 };
 const ic = (k, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IK[k] || ""}</svg>`;
-const TABS = [["beranda", "Beranda", "home"], ["perangkat", "Perangkat", "doc"], ["kelas", "Alat Kelas", "alat"], ["komunitas", "Komunitas", "kom"], ["profil", "Profil", "user"]];
+const TABS = [["beranda", "Hari ini", "home"], ["perangkat", "Perangkat", "doc"], ["kelas", "Kelas", "alat"], ["member", "Member", "bintang"], ["akun", "Akun", "user"]];
+// Alamat lama tetap berfungsi
+const ALIAS = { komunitas: ["member"], profil: ["akun"], paket: ["member", "paket"], live: ["member", "live-k"] };
 const ALAT = [
   { id: "roda", nama: "Roda Putar Nama", ik: "roda", w: "var(--kuning)", free: true, k: "acak", ket: "Pilih siswa secara acak" },
   { id: "grup", nama: "Pembagi Kelompok", ik: "grup", w: "var(--biru)", free: true, k: "acak", ket: "Bagi kelas jadi kelompok acak" },
@@ -758,32 +783,52 @@ const jadwal = () => `<div class="dates" role="group" aria-label="Tanggal live">
 const kartuKlub = () => `<section class="club" data-edit="paket"><div class="top"><span class="dtc-t"><img src="img/dtc-putih.svg" alt="Logo DTC"></span><div><small>SOLUSI GURU DIGITAL</small><h3>Digital Teacher Club</h3></div></div>
   <p>Kredit bulanan, live praktik, alat kelas, dan template sistem administrasi untuk guru yang ingin mengajar lebih tenang.</p>
   <ul>${["Kredit masuk otomatis tiap bulan", "Live praktik 2× sebulan", "Template sistem administrasi"].map(x => `<li>${ic("cek", "s")}${x}</li>`).join("")}</ul>
-  <div class="two"><button class="tombol biru" data-go="komunitas" data-to="paket">Premium<small>${rp(DATA.paket[0].bulan)}/bln</small></button><button class="tombol kuning" data-go="komunitas" data-to="paket">Eksklusif<small>${rp(DATA.paket[1].bulan)}/bln</small></button></div>
-  <button class="u" data-go="komunitas">Gabung grup info gratis dulu</button></section>`;
+  <div class="two"><button class="tombol biru" data-go="member" data-to="paket">Premium<small>${rp(DATA.paket[0].bulan)}/bln</small></button><button class="tombol kuning" data-go="member" data-to="paket">Eksklusif<small>${rp(DATA.paket[1].bulan)}/bln</small></button></div>
+  <button class="u" data-go="member">Gabung grup info gratis dulu</button></section>`;
 const kartuSekolah = () => `<section class="sekolah"><span class="chip">Untuk sekolah, bimbel &amp; lembaga</span><h3>Butuh sistem yang bekerja otomatis?</h3><p>GuruSiap untuk semua guru di sekolahmu, atau sistem khusus yang dirancang Deny sesuai kebutuhan.</p>
   <div class="layanan">${DATA.layananSekolah.map(x => `<span>${esc(x)}</span>`).join("")}</div>
   <button class="tombol" data-go="sekolah" data-to="konsul">${ic("chat")}Ceritakan masalah Anda</button></section>`;
 
 const V = {};
+/* ---- data lokal: alat terakhir dipakai, versi GuruSiap, ringkasan ODOS ---- */
+const POPULER = ["roda", "timer", "grup", "suara"];
+const terakhir = () => { const t = ambil("terakhir", []).filter(id => ALAT.some(a => a.id === id && a.free)); return (t.length ? t : POPULER).slice(0, 4); };
+const versiKu = () => ambil("versi", "");
+const urlVersi = (v, path = "") => (v === "jsit" ? APP_JSIT : APP) + path;
+function ringkasOdos() {
+  try {
+    const d = JSON.parse(localStorage.getItem("odos_v1") || "null");
+    if (!d || !Array.isArray(d.siswa) || !d.siswa.length) return null;
+    const hari = new Date().toISOString().slice(0, 10), sesi = Array.isArray(d.sesi) ? d.sesi : [];
+    const sudah = new Set(sesi.map(x => x.siswaId));
+    return { siswa: d.siswa.length, hariIni: sesi.filter(x => String(x.tgl || "").slice(0, 10) === hari).length, belum: d.siswa.filter(x => !sudah.has(x.id)).length };
+  } catch { return null; }
+}
+const salamWaktu = () => { const j = new Date().getHours(); return j < 11 ? "Selamat pagi" : j < 15 ? "Selamat siang" : j < 18 ? "Selamat sore" : "Selamat malam"; };
+const tglHariIni = () => new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const kartuOdos = (besar = false) => { const o = ringkasOdos();
+  return `<a class="odos-k${besar ? " besar" : ""}" href="/odos/"><span class="ok-ik"><img src="img/dtc-putih.svg" alt=""></span><span class="ok-tx"><span class="chip k">${ic("bintang", "s")}Eksklusif member</span><b>One Day One Student</b><small>${o ? `${o.hariIni ? `${o.hariIni} obrolan hari ini` : "Belum ada obrolan hari ini"} · ${o.belum} dari ${o.siswa} siswa belum diajak ngobrol` : "Satu hari, satu anak, satu cerita. Conversation deck &amp; jurnal wali kelas."}</small></span>${ic("kanan")}</a>`; };
+const aksi = (ik, w, judul, ket, attr) => `<button class="aksi" ${attr}><span class="kotak" style="background:${w}">${ic(ik)}</span><b>${judul}</b><small>${ket}</small></button>`;
+
 V.beranda = () => `
-  <section class="hero"><div class="tx"><span class="eb">KURIKULUM MERDEKA · PEMBELAJARAN MENDALAM</span><h1>Selamat datang, Bapak/Ibu Guru</h1><p>Perangkat ajar jadi dalam hitungan menit, siap diunduh Word dan PDF.</p>
-    <div class="btns"><button class="tombol putih" data-dok="modul">${ic("buku", "s")}Buat Modul Ajar</button><button class="tombol tr" data-go="komunitas" data-to="paket">Jadi member</button></div></div>
-    <img class="art" src="img/doodle-clumsy.svg" alt=""></section>
-  <label class="search">${ic("cari")}<input id="q" type="search" placeholder="Cari perangkat, alat kelas, live…" autocomplete="off" aria-label="Cari"><button class="go" type="button" data-go="perangkat" aria-label="Buka perangkat">${ic("kanan")}</button></label>
+  <section class="halo"><div><p class="tgl">${tglHariIni()}</p><h1>${salamWaktu()}, Bapak/Ibu Guru</h1><p>Mau mengerjakan apa hari ini?</p></div></section>
+  <label class="search">${ic("cari")}<input id="q" type="search" placeholder="Cari perangkat, alat kelas, game, live…" autocomplete="off" aria-label="Cari"><button class="go" type="button" data-go="kelas" aria-label="Buka kelas">${ic("kanan")}</button></label>
   <div class="results" id="res" hidden></div>
-  <div class="stats">
-    <div class="stat"><span class="lbl">${ic("dompet", "s")}Saldo kredit</span><span class="n" style="font-size:18px">Cek di aplikasi</span><button class="act" data-sheet="kredit">${ic("plus", "s")}Isi kredit</button></div>
-    <div class="stat"><span class="lbl">${ic("bintang", "s")}Status</span><span class="n" style="font-size:22px">Gratis</span><button class="act" data-go="komunitas" data-to="paket">Jadi member</button></div>
-    <div class="stat wide"><span class="lbl">${ic("cal", "s")}Live berikutnya</span><span class="n" style="font-size:22px">${DATA.live[0].hari}, ${DATA.live[0].tgl} ${DATA.live[0].bln}</span><span class="ket">${esc(DATA.live[0].judul)}</span></div>
+  <div class="aksi-g">
+    ${aksi("buku", "var(--biru)", "Buat Modul Ajar", "Perangkat ajar AI", 'data-dok="modul"')}
+    ${aksi("roda", "var(--kuning)", "Roda Putar Nama", "Pilih siswa acak", 'data-tool="roda"')}
+    ${aksi("timer", "var(--pink)", "Timer Kelas", "Hitung mundur", 'data-tool="timer"')}
+    ${aksi("folder", "var(--tosca)", "Game kit", "Soal siap main", 'data-go="kelas" data-to="game-kit"')}
   </div>
-  <section class="sec">${sh("Buat perangkat ajar", "perangkat", "Sesuai Kurikulum Merdeka, lengkap dengan kop sekolah")}<div class="grid2">${DATA.perangkat.map(kartuPerangkat).join("")}</div></section>
-  <section class="sec">${sh("Alat kelas", "kelas", `${nFree} gratis, siap ditampilkan di proyektor`)}<div class="grid3">${ALAT.slice(0, 6).map(kartuAlat).join("")}</div></section>
-  ${kartuKlub()}
-  <section class="sec m-only">${sh("Jadwal live terdekat", "komunitas")}${jadwal()}</section>
-  ${kartuSekolah()}`;
+  <section class="sec">${sh("Wali kelas", "", "Kenali satu anak setiap hari")}${kartuOdos(true)}</section>
+  <section class="sec">${sh("Terakhir dipakai", "kelas", ambil("terakhir", []).length ? "Alat kelas yang baru kamu buka" : "Alat yang paling sering dipakai guru")}<div class="grid4">${terakhir().map(id => kartuAlat(ALAT.find(a => a.id === id))).join("")}</div></section>
+  <section class="sec">${sh("Perangkat ajar", "perangkat", versiKu() ? `Versi ${versiKu() === "jsit" ? "GuruSiap Terpadu (JSIT)" : "GuruSiap Umum"}` : "Sesuai Kurikulum Merdeka")}<div class="kartu mx rows">${DATA.perangkat.map(p => `<button class="row" data-dok="${p.id}"><span class="ri" style="background:${p.warna}">${ic(p.ik)}</span><span><b>${esc(p.nama)}</b><small>${esc(p.ket)}</small></span><span class="chip b">${esc(p.kredit)}</span></button>`).join("")}</div></section>
+  <section class="sec">${sh("Live praktik terdekat", "member", "Bersama Kak Deny")}<div class="kartu live mx">${liveIsi(0)}</div></section>
+  ${kartuKlub()}`;
 
 V.perangkat = () => `
-  <div class="vh"><h1>Perangkat ajar</h1><p>Dibuat di situs GuruSiap Umum atau GuruSiap Terpadu (JSIT). Kamu akan dialihkan ke sana.</p></div>
+  <div class="vh"><h1>Perangkat ajar</h1><p>Dibuat dengan AI di situs GuruSiap. Pilih versi sekolahmu sekali, selanjutnya langsung terbuka.</p></div>
+  <div class="seg versi" role="group" aria-label="Versi GuruSiap"><button data-versi="umum" aria-pressed="${versiKu() === "umum"}">GuruSiap Umum</button><button data-versi="jsit" aria-pressed="${versiKu() === "jsit"}">Terpadu · JSIT</button></div>
   <div class="grid2">${DATA.perangkat.map(kartuPerangkat).join("")}</div>
   <section class="kartu mx rows">
     <button class="row" data-sheet="kredit"><span class="ri" style="background:var(--kuning)">${ic("dompet")}</span><span><b>Isi kredit</b><small>${DATA.paketKredit.map(p => `${p.nama} ${rp(p.harga)}`).join(" · ")}</small></span>${ic("kanan")}</button>
@@ -791,23 +836,23 @@ V.perangkat = () => `
     ${ext(APP + "/tutorial", `<span class="ri" style="background:var(--pink)">${ic("video")}</span><span><b>Tutorial video</b><small>Cara memakai tiap alat</small></span>${ic("luar")}`, "row")}
   </section>`;
 
+const FILTER_KELAS = [["semua", "Semua"], ["kelola", "Kelola kelas"], ["acak", "Acak & giliran"], ["nilai", "Nilai"], ["main", "Permainan"], ["bahasa", "Bahasa"], ["game", "Game kit"], ["sains", "Sains PhET"]];
 V.kelas = () => `
-  <div class="vh"><h1>Alat kelas</h1><p>${ALAT.length} alat untuk ditampilkan di proyektor. ${nFree} gratis untuk semua guru, tanpa daftar.</p></div>
-  <section class="feat"><div><span class="chip">Paling sering dipakai</span><h3>Roda Putar Nama</h3><button class="tombol kecil" data-tool="roda">Buka alat</button></div><span class="roda" aria-hidden="true"></span></section>
-  ${KAT_ALAT.map(([k, j, sub]) => `<section class="sec">${sh(j, "", sub)}<div class="grid3">${ALAT.filter(a => a.k === k).map(kartuAlat).join("")}</div></section>`).join("")}
-  <section class="sec" id="game-kit">${sh("Game kit per mapel", "", "Folder soal siap main di kelas. Soal bisa diubah")}<div class="grid3">${Object.entries(GAME).map(([m, g]) => `<button class="tool" data-mapel="${m}"><span class="kotak" style="background:${g.w}">${ic("folder")}</span><b>${esc(g.nama)}</b><span class="chip t">4 game + kuis</span></button>`).join("")}</div></section>
-  <section class="sec">${sh("Simulasi sains PhET", "", "Gratis dari University of Colorado, bisa berbahasa Indonesia")}<div class="grid3">${PHET.map(([slug, n, m]) => ext(`https://phet.colorado.edu/en/simulations/${slug}`, `<span class="kotak" style="background:var(--tosca)">${ic("atom")}</span><b>${esc(n)}</b><span class="chip t">${esc(m)}</span>`, "tool")).join("")}</div><p class="sumber">Simulasi oleh PhET Interactive Simulations, University of Colorado Boulder, lisensi CC BY 4.0. Dibuka di situs PhET.</p></section>
-  <section class="sec">${sh("Member &amp; AI", "", "Terbuka otomatis setelah jadi member")}<div class="grid3">${ALAT.filter(a => !a.free).map(kartuAlat).join("")}</div></section>`;
+  <div class="vh"><h1>Kelas</h1><p>${ALAT.filter(a => a.free).length} alat gratis untuk proyektor, game kit per mapel, dan simulasi sains. Tanpa daftar.</p></div>
+  <div class="filter" role="group" aria-label="Saring">${FILTER_KELAS.map(([k, l], i) => `<button data-fil="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
+  ${KAT_ALAT.map(([k, j, sub]) => `<section class="sec" data-kat="${k}">${sh(j, "", sub)}<div class="grid3">${ALAT.filter(a => a.k === k && a.free).map(kartuAlat).join("")}</div></section>`).join("")}
+  <section class="sec" id="game-kit" data-kat="game">${sh("Game kit per mapel", "", "Folder soal siap main di kelas. Soal bisa diubah")}<div class="grid3">${Object.entries(GAME).map(([m, g]) => `<button class="tool" data-mapel="${m}"><span class="kotak" style="background:${g.w}">${ic("folder")}</span><b>${esc(g.nama)}</b><span class="chip t">4 game + kuis</span></button>`).join("")}</div></section>
+  <section class="sec" data-kat="sains">${sh("Simulasi sains PhET", "", "Gratis dari University of Colorado, bisa berbahasa Indonesia")}<div class="grid3">${PHET.map(([slug, n, m]) => ext(`https://phet.colorado.edu/en/simulations/${slug}`, `<span class="kotak" style="background:var(--tosca)">${ic("atom")}</span><b>${esc(n)}</b><span class="chip t">${esc(m)}</span>`, "tool")).join("")}</div><p class="sumber">Simulasi oleh PhET Interactive Simulations, University of Colorado Boulder, lisensi CC BY 4.0. Dibuka di situs PhET.</p></section>
+  <button class="row-link" data-go="member" data-to="alat-member">${ic("ai")}<span><b>Alat AI khusus member</b><small>${ALAT.filter(a => !a.free).map(a => a.nama).join(", ")}</small></span>${ic("kanan")}</button>`;
 
-V.komunitas = () => `
-  <div class="vh"><h1 class="dtc-h"><img src="img/dtc-biru.svg" alt="">Digital Teacher Club</h1><p>Grup info, live praktik, rekaman, dan paket member.</p></div>
-  <section class="kartu mx rows">
-    ${ext(DATA.grupInfo || wa("Halo Kak Deny, saya mau gabung grup info GuruSiap (gratis)."), `<span class="ri" style="background:var(--wa)">${ic("chat")}</span><span><b>Grup info gratis</b><small>Jadwal live, alat baru, dan pengumuman</small></span>${ic("luar")}`, "row")}
-    <button class="row" data-scroll="paket"><span class="ri" style="background:var(--kuning)">${ic("bintang")}</span><span><b>Paket member</b><small>Benefit dan perbandingan</small></span>${ic("kanan")}</button>
-    <a class="row" href="/odos/"><span class="ri" style="background:#1D2B5C;color:#F5B400">${ic("bintang")}</span><span><b>One Day One Student <span class="chip k">Eksklusif</span></b><small>Conversation deck &amp; jurnal wali kelas, khusus member</small></span>${ic("kanan")}</a>
-  </section>
+V.member = () => `
+  <div class="vh"><h1 class="dtc-h"><img src="img/dtc-biru.svg" alt="">Member Digital Teacher Club</h1><p>Semua fitur eksklusif ada di sini. Yang bergembok terbuka setelah langganan aktif.</p></div>
+  ${kartuOdos(true)}
+  <section class="sec" id="alat-member">${sh("Alat AI member", "", "Kuis, LKPD, dan refleksi dibuat otomatis")}<div class="grid3">${ALAT.filter(a => !a.free).map(kartuAlat).join("")}</div></section>
   <section class="sec" id="live-k" data-edit="live">${sh("Live praktik 2× sebulan", "", "AI untuk mengajar · otomasi administrasi")}${jadwal()}</section>
-  <section class="sec" data-edit="rekaman">${sh("Rekaman live", "", "Khusus member")}<div class="kartu mx rows">${DATA.rekaman.map(r => `<button class="row" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu);color:#5B47D6">${ic("play")}</span><span><b>${esc(r.judul)}</b><small>${esc(r.durasi)}</small></span>${ic("kunci")}</button>`).join("")}</div></section>
+  <section class="sec" data-edit="rekaman">${sh("Rekaman live", "", "Tonton ulang kapan saja")}<div class="kartu mx rows">${DATA.rekaman.map(r => `<button class="row" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu);color:#5B47D6">${ic("play")}</span><span><b>${esc(r.judul)}</b><small>${esc(r.durasi)}</small></span>${ic("kunci")}</button>`).join("")}
+    <button class="row" data-kunci="Template sistem administrasi"><span class="ri" style="background:var(--kuning)">${ic("folder")}</span><span><b>Template sistem administrasi</b><small>Rekap nilai, absensi, dan laporan otomatis</small></span>${ic("kunci")}</button></div></section>
+  <section class="kartu mx rows">${ext(DATA.grupInfo || wa("Halo Kak Deny, saya mau gabung grup info GuruSiap (gratis)."), `<span class="ri" style="background:var(--wa)">${ic("chat")}</span><span><b>Grup info gratis</b><small>Jadwal live, alat baru, dan pengumuman. Terbuka untuk semua guru</small></span>${ic("luar")}`, "row")}</section>
   <section class="sec" id="paket" data-edit="paket">${sh("Pilih paket member", "", "Pilih paket yang paling pas")}
     <div class="seg" role="group" aria-label="Periode"><button data-per="bulan" aria-pressed="${periode === "bulan"}">Bulanan</button><button data-per="tahun" aria-pressed="${periode === "tahun"}">Tahunan · hemat 2 bln</button></div>
     <div class="plans">${DATA.paket.map(p => `<section class="kartu plan mx${p.id === "eksklusif" ? " ex" : ""}"><div class="ph"><b>${esc(p.nama)}</b>${p.id === "eksklusif" ? `<span class="chip k">${ic("bintang", "s")}Paling lengkap</span>` : `<span class="chip b">Populer</span>`}</div>
@@ -816,10 +861,10 @@ V.komunitas = () => `
       <button class="tombol ${p.id === "eksklusif" ? "kuning" : "biru"}" data-bayar="${p.id}">Gabung ${esc(p.nama)}</button></section>`).join("")}</div>
     <section class="kartu mx"><h3 style="font-size:17px">Perbandingan paket</h3><div class="tbl"><table><thead><tr><th>Fitur</th><th>Gratis</th><th>Premium</th><th>Eksklusif</th></tr></thead><tbody>${DATA.banding.map(r => `<tr><td>${esc(r[0])}</td>${r.slice(1).map(v => `<td>${v === 1 ? "✓" : v === 0 ? "–" : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
   </section>
-  ${kartuSekolah()}`;
+`;
 
-V.profil = () => `
-  <div class="vh"><h1>Profil</h1><p>Akun, kredit, langganan, dan bantuan.</p></div>
+V.akun = () => `
+  <div class="vh"><h1>Akun</h1><p>Akun GuruSiap, kredit, dokumen, dan bantuan.</p></div>
   <section class="kartu login mx"><img src="img/doodle-avatar.svg" alt=""><h2>Masuk ke GuruSiap</h2><p>Akun baru langsung dapat kredit gratis. Masuk dengan Google atau email.</p>
     ${ext(APP + "/masuk", `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.7 9.3 5.9 12 5.9z"/></svg>Masuk dengan Google`, "gbtn")}
     <p style="font-size:12.5px">Tombol ini membuka GuruSiap yang asli.</p></section>
@@ -830,9 +875,14 @@ V.profil = () => `
     ${ext(APP + "/profil", `<span class="ri" style="background:var(--tosca)">${ic("sekolah")}</span><span><b>Profil Sekolah</b><small>Kop, logo, tanda tangan</small></span>${ic("luar")}`, "row")}
     ${ext(DATA.tiktok, `<span class="ri" style="background:var(--pink)">${ic("chat")}</span><span><b>Bantuan</b><small>TikTok @denypm.id atau WhatsApp admin</small></span>${ic("luar")}`, "row")}
   </section>
+  <section class="kartu mx rows">
+    <button class="row" data-go="sekolah"><span class="ri" style="background:var(--ungu)">${ic("sekolah")}</span><span><b>Untuk sekolah &amp; lembaga</b><small>GuruSiap untuk semua guru, atau sistem khusus</small></span>${ic("kanan")}</button>
+    <a class="row" href="/"><span class="ri" style="background:var(--biru-l)">${ic("home")}</span><span><b>Halaman utama denypm</b><small>Profil Deny, portofolio, dan layanan</small></span>${ic("kanan")}</a>
+  </section>
   <p class="px" style="font-size:13px;color:var(--redup);font-weight:600">GuruSiap by denypm.id · dipakai ${DATA.pengguna} guru di Indonesia.</p>`;
 
 V.sekolah = () => `
+  <button class="link kembali" data-go="akun">${ic("kiri", "s")}Akun</button>
   <div class="vh"><h1>Untuk sekolah &amp; lembaga</h1><p>Satu langganan untuk semua guru, atau sistem khusus yang bekerja otomatis.</p></div>
   <section class="kartu mx"><span class="chip b" style="justify-self:start">GuruSiap Sekolah</span><h3 style="font-size:20px">Semua guru di sekolahmu memakai GuruSiap</h3>
     <ul class="cek">${["Satu tagihan untuk sekolah, kuota kredit dibagi ke guru", "Kop & logo sekolah seragam di semua dokumen", "Pelatihan daring untuk seluruh guru", "Laporan pemakaian untuk kepala sekolah"].map(x => `<li>${ic("cek")}${x}</li>`).join("")}</ul>
@@ -1549,8 +1599,9 @@ const INDEX = [
   ...DATA.perangkat.map(p => ({ t: p.nama, k: "Perangkat AI", ik: p.ik, dok: p.id, s: `${p.nama} ${p.ket} perangkat ai` })),
   ...ALAT.map(a => ({ t: a.nama, k: "Alat kelas", ik: a.ik, tool: a.id, s: `${a.nama} ${a.ket || ""} alat kelas ${a.ai ? "ai" : ""}` })),
   ...Object.entries(GAME).map(([m, g]) => ({ t: `Game ${g.nama}`, k: "Game kit per mapel", ik: "folder", mapel: m, s: `game ${g.nama} kuis benar salah tebak kata pasangkan permainan panjat pinang pecah balon brankas harta ular tangga` })),
-  ...DATA.live.map(l => ({ t: l.judul, k: "Live", ik: "cal", go: "komunitas", to: "live-k", s: `${l.judul} ${l.jenis} live` })),
-  { t: "Paket member", k: "Komunitas", ik: "bintang", go: "komunitas", to: "paket", s: "member premium eksklusif langganan harga komunitas" },
+  ...DATA.live.map(l => ({ t: l.judul, k: "Live", ik: "cal", go: "member", to: "live-k", s: `${l.judul} ${l.jenis} live` })),
+  { t: "One Day One Student", k: "Member · wali kelas", ik: "bintang", href: "/odos/", s: "one day one student odos wali kelas jurnal siswa ngobrol conversation deck" },
+  { t: "Paket member", k: "Member", ik: "bintang", go: "member", to: "paket", s: "member premium eksklusif langganan harga komunitas" },
   { t: "Isi kredit", k: "Kredit", ik: "dompet", sheet: "kredit", s: "kredit isi beli saldo bayar" },
   { t: "GuruSiap untuk sekolah", k: "Sekolah", ik: "sekolah", go: "sekolah", s: "sekolah lembaga bimbel sistem otomasi website dashboard chatbot" },
 ];
@@ -1566,27 +1617,31 @@ function cari(q) {
     if (x.dok) return bukaDok(x.dok);
     if (x.mapel) return bukaMapel(x.mapel);
     if (x.sheet) return sheetKredit();
+    if (x.href) return void (location.href = x.href);
     buka(x.go, { to: x.to });
   }));
 }
 
 /* ---------- navigasi ---------- */
-const JUDUL = { beranda: "", perangkat: "Perangkat", kelas: "Alat Kelas", komunitas: "Komunitas", profil: "Profil", sekolah: "Untuk Sekolah" };
+const JUDUL = { beranda: "", perangkat: "Perangkat", kelas: "Kelas", member: "Member", akun: "Akun", sekolah: "Untuk Sekolah" };
 let cur = null, pendingInstall = null;
 $("#nav").innerHTML = TABS.map(([id, l, k]) => `<button class="bn" data-nav="${id}">${ic(k)}${l}</button>`).join("");
-$("#sidenav").innerHTML = [...TABS.slice(0, 4), ["sekolah", "Untuk Sekolah", "sekolah"], TABS[4]].map(([id, l, k]) => `<button class="sn" data-nav="${id}">${ic(k)}${l}</button>`).join("");
+$("#sidenav").innerHTML = TABS.map(([id, l, k]) => `<button class="sn" data-nav="${id}">${ic(k)}${l}</button>`).join("");
 function buka(tab, opt = {}) {
+  if (ALIAS[tab]) { opt = { to: ALIAS[tab][1], ...opt }; tab = ALIAS[tab][0]; }
   if (!V[tab]) tab = "beranda";
   if (location.hash.slice(1) !== tab) history.pushState(null, "", "#" + tab);
   render(tab, opt);
 }
 function render(tab, opt = {}) {
+  if (ALIAS[tab]) { opt = { to: ALIAS[tab][1], ...opt }; tab = ALIAS[tab][0]; history.replaceState(null, "", "#" + tab); }
   if (!V[tab]) tab = "beranda";
   cur = tab;
   $("#app").innerHTML = `<div class="view">${V[tab]()}</div>`;
   const t = $("#ttl"); t.hidden = !JUDUL[tab]; t.textContent = JUDUL[tab];
   document.querySelectorAll("[data-nav]").forEach(b => b.dataset.nav === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  $("#dtitle").textContent = JUDUL[tab] || "Beranda";
+  $("#dtitle").textContent = JUDUL[tab] || "Hari ini";
+  $("#rail").hidden = tab === "beranda" || tab === "member";
   wire($("#app"));
   scrollTo(0, 0);
   if (opt.to) { const el = $("#" + opt.to); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - 76); }
@@ -1605,8 +1660,17 @@ function wire(root) {
     b.parentElement.querySelectorAll("[data-date]").forEach(x => x.setAttribute("aria-pressed", x === b));
     b.parentElement.nextElementSibling.innerHTML = liveIsi(+b.dataset.date);
   }));
-  root.querySelectorAll("[data-per]").forEach(b => b.addEventListener("click", () => { periode = b.dataset.per; const y = scrollY; render("komunitas"); scrollTo(0, y); }));
+  root.querySelectorAll("[data-per]").forEach(b => b.addEventListener("click", () => { periode = b.dataset.per; const y = scrollY; render("member"); scrollTo(0, y); }));
   const q = root.querySelector("#q"); if (q) q.addEventListener("input", () => cari(q.value));
+  root.querySelectorAll("[data-fil]").forEach(b => b.addEventListener("click", () => {
+    root.querySelectorAll("[data-fil]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    root.querySelectorAll("[data-kat]").forEach(sec => sec.hidden = b.dataset.fil !== "semua" && sec.dataset.kat !== b.dataset.fil);
+  }));
+  root.querySelectorAll("[data-versi]").forEach(b => b.addEventListener("click", () => {
+    simpan("versi", b.dataset.versi); root.querySelectorAll("[data-versi]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    toast(`Perangkat akan dibuka di ${b.dataset.versi === "jsit" ? "GuruSiap Terpadu (JSIT)" : "GuruSiap Umum"}`); tutup();
+    if (b.dataset.lanjut) window.open(urlVersi(b.dataset.versi, b.dataset.lanjut), "_blank", "noopener");
+  }));
   root.querySelector("#btn-pasang")?.addEventListener("click", pasang);
   root.querySelector("#kf")?.addEventListener("submit", e => {
     e.preventDefault();
@@ -1621,12 +1685,11 @@ function wire(root) {
 document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => { tutup(); b.dataset.nav === cur ? scrollTo({ top: 0, behavior: "smooth" }) : buka(b.dataset.nav); }));
 wire(document.querySelector(".side"));
 /* panel kanan di laptop lebar */
-$("#rail").innerHTML = `<section class="saldo"><div><div class="lbl">SALDO KREDIT</div><div class="n"><span style="font-size:18px">Cek di aplikasi</span></div></div><button class="isi" data-sheet="kredit">${ic("plus", "s")}Isi</button></section>
-  <section><div class="rh"><h3>Live terdekat</h3><button class="link" data-go="komunitas" data-to="live-k">Lihat semua</button></div>
+$("#rail").innerHTML = `<section><div class="rh"><h3>Hari ini</h3></div><p style="font-size:13.5px;color:var(--redup);font-weight:600">${tglHariIni()}</p></section>
+  <section>${kartuOdos()}</section>
+  <section><div class="rh"><h3>Live terdekat</h3><button class="link" data-go="member" data-to="live-k">Semua</button></div>
     ${DATA.live.map(l => ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), `<span class="dt"><b>${l.tgl}</b><small>${l.bln}</small></span><span><span class="t">${esc(l.judul)}</span><span class="m">${l.hari} · ${esc(l.jam.split(" · ")[0])} · ${l.akses}</span></span><span class="pill">Ikut</span>`, "ritem")).join("")}</section>
-  <section><div class="rh"><h3>Rekaman terbaru</h3><span class="chip u">Member</span></div>
-    ${DATA.rekaman.map(r => `<button class="ritem" data-kunci="Rekaman live"><span class="ri" style="background:var(--ungu)">${ic("play")}</span><span><span class="t">${esc(r.judul)}</span><span class="m">${esc(r.durasi)}</span></span>${ic("kunci", "s")}</button>`).join("")}</section>
-  <section class="kartu" style="background:var(--latar);box-shadow:none"><b>Untuk sekolah &amp; lembaga</b><p style="font-size:13.5px;color:var(--redup)">GuruSiap untuk semua guru, atau sistem khusus yang bekerja otomatis.</p><button class="tombol garis kecil" data-go="sekolah">Lihat</button></section>`;
+  <section class="kartu" style="background:var(--latar);box-shadow:none"><b>Butuh bantuan?</b><p style="font-size:13.5px;color:var(--redup)">Tanya cara pakai alat atau perangkat ajar.</p>${ext(wa("Halo Kak Deny, saya butuh bantuan memakai GuruSiap."), `${ic("chat", "s")}Chat WhatsApp`, "tombol garis kecil")}</section>`;
 wire($("#rail"));
 $("#home-btn").addEventListener("click", () => buka("beranda"));
 $("#btn-menu").addEventListener("click", menu);
@@ -1653,14 +1716,15 @@ function sheet(judul, html, onOpen, opt = {}) {
 }
 addEventListener("keydown", e => { if (e.key === "Escape") tutup(); });
 function menu() {
-  const it = [["beranda", "Beranda", "home", "var(--biru)"], ["perangkat", "Perangkat ajar", "doc", "var(--kuning)"], ["kelas", "Alat kelas", "alat", "var(--pink)"], ["komunitas", "Komunitas & member", "kom", "var(--tosca)"], ["sekolah", "Untuk sekolah", "sekolah", "var(--ungu)"], ["profil", "Profil", "user", "var(--oranye)"]];
+  const it = [["beranda", "Hari ini", "home", "var(--biru)"], ["perangkat", "Perangkat ajar", "doc", "var(--kuning)"], ["kelas", "Kelas", "alat", "var(--pink)"], ["member", "Member DTC", "bintang", "var(--tosca)"], ["akun", "Akun", "user", "var(--oranye)"], ["sekolah", "Untuk sekolah", "sekolah", "var(--ungu)"]];
   sheet("Menu", `<div class="menu">${it.map(([id, l, k, w]) => `<button data-go="${id}"><span class="ri" style="background:${w}">${ic(k)}</span>${l}</button>`).join("")}${ext(APP, `<span class="ri" style="background:var(--putih)">${ic("luar")}</span>GuruSiap Umum`)}${ext(APP_JSIT, `<span class="ri" style="background:var(--putih)">${ic("luar")}</span>GuruSiap Terpadu (JSIT)`)}</div>`);
 }
 function bukaDok(id) {
-  const p = DATA.perangkat.find(x => x.id === id);
+  const p = DATA.perangkat.find(x => x.id === id), v = versiKu();
+  if (v) { window.open(urlVersi(v, p.path), "_blank", "noopener"); toast(`Membuka ${p.nama} di ${v === "jsit" ? "GuruSiap Terpadu" : "GuruSiap Umum"}`); return; }
   sheet(p.nama, `<div class="kartu" style="background:${p.warna}"><span class="kotak" style="background:#fff">${ic(p.ik)}</span><b style="font:700 18px var(--fj)">${esc(p.ket)}</b><span class="chip" style="justify-self:start">${esc(p.kredit)}</span></div>
-    <p style="font-weight:600">Perangkat ajar dibuat di situs GuruSiap. Pilih versi sesuai sekolahmu, kamu akan dialihkan ke sana.</p>
-    ${ext(APP + p.path, `GuruSiap Umum ${ic("luar", "s")}`, "tombol")}${ext(APP_JSIT + p.path, `GuruSiap Terpadu · JSIT ${ic("luar", "s")}`, "tombol garis")}<button class="tombol garis" data-go="komunitas" data-to="paket">Hemat kredit dengan member</button>`);
+    <p style="font-weight:600">Sekolahmu memakai versi yang mana? Pilihan ini diingat, jadi berikutnya langsung terbuka. Bisa diganti di menu Perangkat.</p>
+    <button class="tombol" data-versi="umum" data-lanjut="${p.path}">GuruSiap Umum ${ic("luar", "s")}</button><button class="tombol garis" data-versi="jsit" data-lanjut="${p.path}">GuruSiap Terpadu · JSIT ${ic("luar", "s")}</button>`);
 }
 function sheetKredit() {
   sheet("Kredit & langganan", `<div class="saldo" style="margin:0"><div><div class="lbl">SALDO KREDIT</div><div class="n"><span style="font-size:18px">Cek di aplikasi</span></div></div>${ext(APP + "/kredit", `Buka`, "isi")}</div>
@@ -1675,7 +1739,7 @@ function bayar(id) {
     <ol><li>Ketuk tombol di bawah untuk chat WhatsApp</li><li>Kak Deny kirimkan cara pembayaran</li><li>Status member dan ${p.kredit} kredit aktif setelah pembayaran dikonfirmasi</li></ol>
     ${ext(wa(`Halo Kak Deny, saya mau gabung member ${p.nama} (per ${periode}).`), `${ic("chat")}Lanjut via WhatsApp`, `tombol ${id === "eksklusif" ? "kuning" : "biru"}`)}`);
 }
-function kunci(nama) { sheet(nama, `<p style="font-weight:600">${esc(nama)} khusus member. Terbuka setelah langganan member aktif.</p><button class="tombol kuning" data-go="komunitas" data-to="paket">Lihat paket member</button>`); }
+function kunci(nama) { sheet(nama, `<p style="font-weight:600">${esc(nama)} khusus member. Terbuka setelah langganan member aktif.</p><button class="tombol kuning" data-go="member" data-to="paket">Lihat paket member</button>`); }
 function pasang() {
   if (pendingInstall) { pendingInstall.prompt(); pendingInstall = null; return; }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1724,6 +1788,7 @@ function bukaAlat(id) {
   const a = ALAT.find(x => x.id === id);
   if (!a.free) return kunci(a.nama);
   const f = ALAT_UI[id]; if (!f) return;
+  simpan("terakhir", [id, ...ambil("terakhir", []).filter(x => x !== id)].slice(0, 8));
   const [html, init] = f();
   sheet(a.nama, html, root => {
     root.querySelectorAll("[data-nama]").forEach(t => t.addEventListener("input", () => simpan("nama", t.value)));
