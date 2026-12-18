@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ruang GuruSiap · denypm.app</title>
+<title>Ruang GuruSiap · denypm.id</title>
 <meta name="theme-color" content="#F3F5FA">
 <link rel="icon" type="image/svg+xml" href="img/dtc-ikon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -762,7 +762,7 @@ const kartuKlub = () => `<section class="club" data-edit="paket"><div class="top
   <button class="u" data-go="komunitas">Gabung grup info gratis dulu</button></section>`;
 const kartuSekolah = () => `<section class="sekolah"><span class="chip">Untuk sekolah, bimbel &amp; lembaga</span><h3>Butuh sistem yang bekerja otomatis?</h3><p>GuruSiap untuk semua guru di sekolahmu, atau sistem khusus yang dirancang Deny sesuai kebutuhan.</p>
   <div class="layanan">${DATA.layananSekolah.map(x => `<span>${esc(x)}</span>`).join("")}</div>
-  <button class="tombol" data-go="sekolah" data-to="konsul">${ic("chat")}Isi formulir konsultasi</button></section>`;
+  <button class="tombol" data-go="sekolah" data-to="konsul">${ic("chat")}Ceritakan masalah Anda</button></section>`;
 
 const V = {};
 V.beranda = () => `
@@ -837,12 +837,12 @@ V.sekolah = () => `
     <ul class="cek">${["Satu tagihan untuk sekolah, kuota kredit dibagi ke guru", "Kop & logo sekolah seragam di semua dokumen", "Pelatihan daring untuk seluruh guru", "Laporan pemakaian untuk kepala sekolah"].map(x => `<li>${ic("cek")}${x}</li>`).join("")}</ul>
     <p class="contoh">Harga per sekolah dibicarakan sesuai jumlah guru.</p>
     <button class="tombol biru" data-scroll="konsul">Tanya paket sekolah</button></section>
-  <section class="kartu mx" id="konsul"><span class="chip t" style="justify-self:start">${ic("chat", "s")}Konsultasi gratis</span><h3 style="font-size:20px">Ceritakan kebutuhan sekolah atau lembagamu</h3><p style="color:var(--redup)">Isi formulir, pesan WhatsApp langsung tersusun rapi. Tinggal kirim.</p>
+  <section class="kartu mx" id="konsul"><span class="chip t" style="justify-self:start">${ic("chat", "s")}Diskusikan kebutuhan Anda</span><h3 style="font-size:20px">Ceritakan kebutuhan sekolah atau lembagamu</h3><p style="color:var(--redup)">Isi formulir, pesan WhatsApp langsung tersusun rapi. Tinggal kirim.</p>
     <form class="kf" id="kf" novalidate>
       <label class="fl" for="k-nama">Nama<input class="in" id="k-nama" name="nama" autocomplete="name"></label>
       <div class="two"><label class="fl" for="k-jabatan">Jabatan<select class="in" id="k-jabatan" name="jabatan"><option value="">Pilih</option>${["Guru", "Kepala sekolah", "Waka kurikulum", "Pengurus yayasan", "Pemilik usaha / bimbel", "Lainnya"].map(x => `<option>${x}</option>`).join("")}</select></label><label class="fl" for="k-jumlah">Jumlah guru<input class="in" id="k-jumlah" name="jumlah" inputmode="numeric" placeholder="25"></label></div>
       <label class="fl" for="k-lembaga">Sekolah / lembaga<input class="in" id="k-lembaga" name="lembaga" autocomplete="organization"></label>
-      <label class="fl" for="k-jenis">Kebutuhan<select class="in" id="k-jenis" name="jenis">${["GuruSiap untuk sekolah", ...DATA.layananSekolah, "Belum tahu, ingin konsultasi"].map(x => `<option>${esc(x)}</option>`).join("")}</select></label>
+      <label class="fl" for="k-jenis">Kebutuhan<select class="in" id="k-jenis" name="jenis">${["GuruSiap untuk sekolah", ...DATA.layananSekolah, "Belum tahu, ingin cerita dulu"].map(x => `<option>${esc(x)}</option>`).join("")}</select></label>
       <label class="fl" for="k-detail">Masalah yang ingin dituntaskan<textarea class="in" id="k-detail" name="detail" placeholder="Contoh: 30 guru menyusun modul ajar sendiri-sendiri, formatnya tidak seragam."></textarea></label>
       <p class="kerr" id="k-err" hidden>Nama dan masalahnya diisi dulu ya.</p>
       <button class="tombol" type="submit">Susun pesan</button>

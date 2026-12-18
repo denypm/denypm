@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deny · Digital Teacher Club</title>
+<title>Deny · Digital Solutions Architect &amp; Founder GuruSiap</title>
 <meta name="description" content="Deny, Digital Solutions Architect dan Founder GuruSiap. Membantu guru, sekolah, dan lembaga punya perangkat ajar, aplikasi, dan sistem kerja yang berjalan otomatis.">
 <meta name="theme-color" content="#F3F5FA">
-<meta name="description" content="Deny · Digital Teacher Club, solusi guru digital. Buka Ruang GuruSiap untuk perangkat ajar dan alat kelas.">
-<meta property="og:title" content="Deny · Digital Teacher Club">
-<meta property="og:description" content="Solusi guru digital: Ruang GuruSiap, komunitas, live praktik, dan layanan untuk sekolah.">
+<meta property="og:title" content="Deny · Digital Solutions Architect &amp; Founder GuruSiap">
+<link rel="canonical" href="https://denypm.pages.dev/">
+<meta property="og:description" content="Saya bantu guru, sekolah, dan lembaga punya perangkat ajar, aplikasi, dan sistem kerja yang berjalan otomatis. GuruSiap sudah dipakai 823 guru.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://denypm.pages.dev/img/og.jpg">
 <link rel="icon" type="image/svg+xml" href="img/dtc-ikon.svg">
@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
 /* VOICE ramah dan meyakinkan, seperti kartu nama digital: "Saya bantu ..."
-   IDEA pintu masuk satu layar: siapa Deny, lalu langsung ke GuruSiap
-   PICTURE foto berbingkai putih di atas gradasi krem oranye, kalimat bantuan dengan kata kunci oranye, mitra bergeser pelan
+   IDEA kartu nama Digital Solutions Architect: siapa Deny, bukti (823 guru), lalu satu ajakan utama: diskusikan kebutuhan
+   PICTURE foto kemeja putih berbingkai di atas gradasi biru muda–tosca, kata kunci biru, mitra bergeser pelan
    COLOUR identitas GuruSiap: latar #F3F5FA bertekstur halus, tinta #17213A, biru utama #2F66D0, biru muda #6EA8FF, tosca segar #DAF5F0, kuning #F5B400 hanya untuk sorotan Eksklusif
    TYPE Plus Jakarta Sans 800 nama, 600/500 isi
    LAYOUT satu kolom 560px di tengah, sama di HP dan laptop */
@@ -121,6 +121,16 @@ main.wrap{padding-top:60px}
 details{border-color:#DCE6F5}
 summary .ic{background:#E3F0FF;color:#14325E;border:2px solid #14325E}
 @media(max-width:420px){.cerita{grid-template-columns:1fr}}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dua .btn{min-height:50px;font-size:15px;padding:0 12px}
+@media(max-width:420px){.dua{grid-template-columns:1fr}}
+.bukti{margin-top:26px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 18px;background:linear-gradient(135deg,#2F66D0,#17418F);color:#fff;border-radius:24px;padding:22px 24px;box-shadow:0 14px 30px rgba(47,102,208,.25);text-decoration:none}
+.bukti strong{grid-row:span 2;font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.bukti span{font-size:16px;font-weight:600;line-height:1.35}
+.bukti span b{color:#FFC83D}
+.bukti small{font-size:13.5px;font-weight:700;opacity:.85}
+.lain{display:flex;justify-content:center;margin-top:22px}
+.lain a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;border:1px dashed #C7D3EA;border-radius:999px;padding:8px 16px;background:rgba(255,255,255,.6)}
 .fb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#E3F0FF}
 </style>
 </head>
@@ -134,31 +144,34 @@ summary .ic{background:#E3F0FF;color:#14325E;border:2px solid #14325E}
     <div class="role"><span id="p-peran1">Digital Solutions Architect</span><span class="l" id="p-peran2">Founder GuruSiap</span></div>
     <p class="tag" id="p-kalimat">Saya bantu guru, sekolah &amp; lembaga punya <em>perangkat ajar, aplikasi, dan sistem kerja</em> yang berjalan otomatis.</p>
     <div class="ctas">
-      <a class="btn p" href="ruang.html"><span id="p-tombol1">Buka Ruang GuruSiap</span> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn s" href="ruang.html#komunitas"><span class="dtc-s"><img src="img/dtc-biru.svg" alt="" width="16" height="18"></span><span id="p-tombol2">Digital Teacher Club</span></a>
-      <a class="btn s" href="/photobooth/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Photobooth</a>
+      <a class="btn p" href="#kontak" id="cta-kontak">Diskusikan kebutuhan Anda <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="dua">
+        <a class="btn s" href="ruang.html"><span id="p-tombol1">Ruang GuruSiap</span></a>
+        <a class="btn s" href="ruang.html#komunitas"><span class="dtc-s"><img src="img/dtc-biru.svg" alt="" width="16" height="18"></span><span id="p-tombol2">Digital Teacher Club</span></a>
+      </div>
     </div>
   </header>
 </div></div>
 
 <main class="wrap">
-  <section class="mitra" aria-labelledby="h-mitra" data-edit="mitra"><h2 id="h-mitra">PERNAH KERJA SAMA</h2><div class="marq" id="marq"></div></section>
+  <a class="bukti" href="https://gurusiap.pages.dev" target="_blank" rel="noopener"><strong id="n-guru">823</strong><span>guru sudah memakai <b>GuruSiap</b> untuk menyusun perangkat ajar</span><small>Lihat GuruSiap ↗</small></a>
+  <section class="mitra" aria-labelledby="h-mitra" data-edit="mitra"><h2 id="h-mitra">PERNAH KERJA SAMA</h2><div class="marq" id="marq"><span>YPIT Insan Kamil Sidoarjo</span><span>YPDSM Al Mufidah</span><span>JSIT Sidoarjo</span><span>JSIT Jawa Timur</span><span>ABC Kopi</span><span>Kopi Kapal Api</span><span>Khanin Skincare</span><span>Yupi Gummy Indonesia</span><span>Gramedia Edu</span><span>Bellfood</span><span aria-hidden="true" style="display:contents"><span>YPIT Insan Kamil Sidoarjo</span><span>YPDSM Al Mufidah</span><span>JSIT Sidoarjo</span><span>JSIT Jawa Timur</span><span>ABC Kopi</span><span>Kopi Kapal Api</span><span>Khanin Skincare</span><span>Yupi Gummy Indonesia</span><span>Gramedia Edu</span><span>Bellfood</span></span></div></section>
 
   <section class="cerita"><h2>Dari kewalahan jadi <em>beres</em></h2>
     <figure><img src="img/doodle-clumsy.svg" alt="" width="996" height="796"><figcaption><b>SEBELUM</b>Administrasi menumpuk, kertas di mana-mana</figcaption></figure>
     <figure><img src="img/doodle-sittingreading.svg" alt="" width="916" height="732"><figcaption><b>SESUDAH</b>Perangkat ajar dan rekap jalan otomatis</figcaption></figure></section>
   <p class="lbl"><span>KENALI LEBIH JAUH</span></p>
   <div class="acc">
-    <details id="porto" data-edit="porto"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><span><b>Portofolio Deny</b><small>GuruSiap, GuruSiap Terpadu, dan 2 lainnya</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="porto-b"></div></details>
-    <details id="layanan" data-edit="layanan"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span><b>Layanan untuk sekolah &amp; lembaga</b><small>Otomasi, aplikasi, pembayaran, dan 3 lainnya</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="layanan-b"></div></details>
-    <details id="member" data-edit="paket"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span><b>Digital Teacher Club</b><small>Solusi guru digital: kredit tiap bulan, live 2× sebulan, alat kelas</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="member-b"></div></details>
-    <details id="akun" data-edit="akun"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M15 15c2.5 0 4.5 1.5 5 4"/></svg></span><span><b>Akun &amp; produk</b><small>TikTok, Instagram, Lynk, Benang Merah</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="akun-b"></div></details>
-    <details id="kontak"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></span><span><b>Konsultasi gratis</b><small>Ceritakan masalahnya lewat WhatsApp</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <details id="porto" data-edit="porto"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><span><b>Portofolio Deny</b><small>GuruSiap, GuruSiap Terpadu, dan 2 lainnya</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="porto-b"><img class="fb" src="img/foto/promo-aplikasi.webp" alt="Deny menunjukkan web denypm di HP" loading="lazy" style="object-position:50% 34%"><a class="item" href="https://gurusiap.pages.dev" target="_blank" rel="noopener"><b>GuruSiap<span class="pill">823 guru</span></b><small>Perangkat ajar AI untuk guru Kurikulum Merdeka</small><span class="go">Buka ↗</span></a><a class="item" href="https://gurusiap-terpadu.pages.dev" target="_blank" rel="noopener"><b>GuruSiap Terpadu<span class="pill">JSIT</span></b><small>Versi khusus sekolah Islam terpadu</small><span class="go">Buka ↗</span></a><div class="item"><b>Eduvara</b><small>Website try out online</small></div><a class="item" href="https://www.instagram.com/penerbitbenangmerah/" target="_blank" rel="noopener"><b>Penerbit Benang Merah</b><small>Penerbitan buku, @penerbitbenangmerah</small><span class="go">Buka ↗</span></a></div></details>
+    <details id="layanan" data-edit="layanan"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span><b>Layanan untuk sekolah &amp; lembaga</b><small>Otomasi, aplikasi, pembayaran, dan 3 lainnya</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="layanan-b"><img class="fb" src="img/foto/ruang-kerja.webp" alt="Deny bekerja di depan laptop" loading="lazy" style="object-position:50% 30%"><a class="item" href="https://wa.me/6285895732319?text=Halo%20Kak%20Deny%2C%20saya%20tertarik%20layanan%20Workflow%20Automation.%20Saya%20ingin%20mendiskusikan%20kebutuhan%20kami." target="_blank" rel="noopener"><b>Workflow Automation</b><small>Pekerjaan rutin berjalan sendiri, dari input data sampai laporan terkirim</small><span class="go">Tanya ↗</span></a><a class="item" href="https://wa.me/6285895732319?text=Halo%20Kak%20Deny%2C%20saya%20tertarik%20layanan%20Web%20App%20%26%20SaaS.%20Saya%20ingin%20mendiskusikan%20kebutuhan%20kami." target="_blank" rel="noopener"><b>Web App &amp; SaaS</b><small>Aplikasi khusus sesuai cara kerja lembaga</small><span class="go">Tanya ↗</span></a><a class="item" href="https://wa.me/6285895732319?text=Halo%20Kak%20Deny%2C%20saya%20tertarik%20layanan%20Payment%20%26%20Membership.%20Saya%20ingin%20mendiskusikan%20kebutuhan%20kami." target="_blank" rel="noopener"><b>Payment &amp; Membership</b><small>Bayar online, status lunas dan member aktif otomatis</small><span class="go">Tanya ↗</span></a><a class="item" href="https://wa.me/6285895732319?text=Halo%20Kak%20Deny%2C%20saya%20tertarik%20layanan%20Website%20%26%20Landing%20Page.%20Saya%20ingin%20mendiskusikan%20kebutuhan%20kami." target="_blank" rel="noopener"><b>Website &amp; Landing Page</b><small>Profil sekolah dan halaman PPDB yang nyaman di HP</small><span class="go">Tanya ↗</span></a><a class="item" href="https://wa.me/6285895732319?text=Halo%20Kak%20Deny%2C%20saya%20tertarik%20layanan%20Dashboard%20%26%20Reporting.%20Saya%20ingin%20mendiskusikan%20kebutuhan%20kami." target="_blank" rel="noopener"><b>Dashboard &amp; Reporting</b><small>Angka penting dalam satu layar untuk pimpinan</small><span class="go">Tanya ↗</span></a><a class="item" href="https://wa.me/6285895732319?text=Halo%20Kak%20Deny%2C%20saya%20tertarik%20layanan%20Chatbot.%20Saya%20ingin%20mendiskusikan%20kebutuhan%20kami." target="_blank" rel="noopener"><b>Chatbot</b><small>Pertanyaan yang sama dijawab otomatis 24 jam</small><span class="go">Tanya ↗</span></a></div></details>
+    <details id="member" data-edit="paket"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span><b>Digital Teacher Club</b><small>Solusi guru digital: kredit tiap bulan, live 2× sebulan, alat kelas</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="member-b"><img class="fb" src="img/foto/banner-navy-stripe.webp" alt="Deny menunjuk ke paket Digital Teacher Club" loading="lazy" style="object-position:50% 52%"><div class="plans"><div class="plan"><b>Premium</b><strong>Rp35.000</strong><small>per bulan</small><small>20 kredit/bulan · live 2× sebulan · semua alat kelas</small></div><div class="plan ex"><b>Eksklusif</b><strong>Rp69.000</strong><small>per bulan</small><small>50 kredit/bulan · semua rekaman &amp; template · klinik otomasi</small></div></div><p class="note">Langganan dan kredit aktif setelah pembayaran dikonfirmasi.</p><a class="btn p" style="min-height:52px;font-size:16px" href="https://wa.me/6285895732319?text=Halo%20Kak%20Deny%2C%20saya%20mau%20gabung%20Digital%20Teacher%20Club." target="_blank" rel="noopener">Gabung lewat WhatsApp</a></div></details>
+    <details id="akun" data-edit="akun"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c.5-3 3-5 6-5s5.5 2 6 5M15 15c2.5 0 4.5 1.5 5 4"/></svg></span><span><b>Akun &amp; produk</b><small>TikTok, Instagram, Lynk, Benang Merah</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body" id="akun-b"><a class="item" href="https://www.tiktok.com/@denypm.id" target="_blank" rel="noopener"><b>TikTok @denypm.id</b><small>2.123 pengikut</small><span class="go">Buka ↗</span></a><a class="item" href="https://www.instagram.com/denypm.id/" target="_blank" rel="noopener"><b>Instagram @denypm.id</b><small>1.400 pengikut</small><span class="go">Buka ↗</span></a><a class="item" href="https://lynk.id/denypm" target="_blank" rel="noopener"><b>lynk.id/denypm</b><small>Produk digital</small><span class="go">Buka ↗</span></a></div></details>
+    <details id="kontak"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></span><span><b>Diskusikan kebutuhan Anda</b><small>Ceritakan masalah Anda lewat WhatsApp</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="body"><img class="fb" src="img/foto/testimoni-jempol.webp" alt="Deny mengacungkan jempol" loading="lazy" style="object-position:50% 40%"><form class="form" id="form" novalidate>
         <label for="f-nama">Nama<input id="f-nama" name="nama" autocomplete="name"></label>
         <label for="f-lembaga">Sekolah / lembaga / usaha<input id="f-lembaga" name="lembaga" autocomplete="organization"></label>
         <label for="f-jabatan">Jabatan<select id="f-jabatan" name="jabatan"><option value="">Pilih</option><option>Guru</option><option>Kepala sekolah</option><option>Waka kurikulum</option><option>Pengurus yayasan</option><option>Pemilik usaha / bimbel</option><option>Lainnya</option></select></label>
-        <label for="f-jenis">Kebutuhan<select id="f-jenis" name="jenis"></select></label>
+        <label for="f-jenis">Kebutuhan<select id="f-jenis" name="jenis"><option>Workflow Automation</option><option>Web App &amp; SaaS</option><option>Payment &amp; Membership</option><option>Website &amp; Landing Page</option><option>Dashboard &amp; Reporting</option><option>Chatbot</option><option>GuruSiap untuk sekolah</option><option>Belum tahu, ingin cerita dulu</option></select></label>
         <label for="f-jumlah">Jumlah guru/staf (opsional)<input id="f-jumlah" name="jumlah" inputmode="numeric" placeholder="Contoh: 25"></label>
         <label for="f-detail">Masalah yang ingin dituntaskan<textarea id="f-detail" name="detail" placeholder="Contoh: rekap nilai 12 kelas masih manual dan sering telat."></textarea></label>
         <p class="err" id="err" hidden>Nama dan masalahnya diisi dulu ya.</p>
@@ -167,6 +180,7 @@ summary .ic{background:#E3F0FF;color:#14325E;border:2px solid #14325E}
         <a class="btn wa" id="wa-go" hidden target="_blank" rel="noopener">Pesan siap, buka WhatsApp ↗</a>
       </form></div></details>
   </div>
+  <p class="lain"><a href="/photobooth/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Photobooth acara sekolah</a></p>
 </main>
 <footer>© 2026 Deny · denypm.id</footer>
 
@@ -202,13 +216,15 @@ const DATA = {
 };
 /* ========================================================= */
 /* Isi dari panel admin (/admin). Kalau gagal dimuat, isi bawaan di atas yang dipakai. */
-const PROFIL = { nama: "Deny", handle: "@denypm.id", peran1: "Digital Solutions Architect", peran2: "Founder GuruSiap", kalimat: "", tombol1: "Buka Ruang GuruSiap", tombol2: "Digital Teacher Club" };
+const PROFIL = { nama: "Deny", handle: "@denypm.id", peran1: "Digital Solutions Architect", peran2: "Founder GuruSiap", kalimat: "", tombol1: "Ruang GuruSiap", tombol2: "Digital Teacher Club" };
+let jumlahGuru = "823";
 try {
   const ctl = new AbortController(); setTimeout(() => ctl.abort(), 2500);
   const r = await fetch("/api/konten", { signal: ctl.signal });
   const K = r.ok ? await r.json() : {};
   const rpx = n => "Rp" + Number(n || 0).toLocaleString("id-ID");
   if (K.umum?.whatsapp) DATA.whatsapp = K.umum.whatsapp;
+  if (K.umum?.pengguna) jumlahGuru = String(K.umum.pengguna);
   if (Array.isArray(K.mitra) && K.mitra.length) DATA.mitra = K.mitra;
   if (Array.isArray(K.portofolio)) DATA.portofolio = K.portofolio;
   if (Array.isArray(K.layanan)) DATA.layanan = K.layanan.map(l => [l.nama, l.ket]);
@@ -216,6 +232,8 @@ try {
   if (Array.isArray(K.paket) && K.paket.length) DATA.member = K.paket.map(p => ({ nama: p.nama, harga: rpx(p.bulan), isi: (p.poin || []).slice(0, 3).join(" · ") }));
   if (K.profil) Object.assign(PROFIL, Object.fromEntries(Object.entries(K.profil).filter(([, v]) => v)));
 } catch {}
+document.getElementById("n-guru").textContent = jumlahGuru;
+PROFIL.tombol1 = String(PROFIL.tombol1).replace(/^Buka\s+/i, ""); // tombol kedua kini setengah lebar
 for (const k of ["nama", "handle", "peran1", "peran2", "tombol1", "tombol2"]) { const el = document.getElementById("p-" + k); if (el && PROFIL[k]) el.textContent = PROFIL[k]; }
 if (PROFIL.kalimat) { // *teks* = disorot biru
   const el = document.getElementById("p-kalimat"); el.textContent = "";
@@ -225,6 +243,7 @@ const lainnya = (arr, f) => arr.length > 2 ? `${arr.slice(0, 2).map(f).join(", "
 document.querySelector("#porto summary small").textContent = lainnya(DATA.portofolio, p => p.nama);
 document.querySelector("#layanan summary small").textContent = lainnya(DATA.layanan, l => l[0]);
 const $ = s => document.querySelector(s);
+$("#cta-kontak").addEventListener("click", e => { e.preventDefault(); const k = $("#kontak"); k.open = true; k.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("#f-nama").focus({ preventScroll: true }), 500); });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const wa = t => `https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(t)}`;
 const item = (nama, ket, url, go = "Buka ↗", label = "") => {
@@ -234,10 +253,10 @@ const item = (nama, ket, url, go = "Buka ↗", label = "") => {
 const m = DATA.mitra.map(x => `<span>${esc(x)}</span>`).join("");
 $("#marq").innerHTML = m + `<span aria-hidden="true" style="display:contents">${m}</span>`;
 $("#porto-b").innerHTML = `<img class="fb" src="img/foto/promo-aplikasi.webp" alt="Deny menunjukkan web denypm di HP" loading="lazy" style="object-position:50% 34%">` + DATA.portofolio.map(p => item(p.nama, p.ket, p.url, "Buka ↗", p.label)).join("");
-$("#layanan-b").innerHTML = `<img class="fb" src="img/foto/ruang-kerja.webp" alt="Deny bekerja di depan laptop" loading="lazy" style="object-position:50% 30%">` + DATA.layanan.map(([n, k]) => item(n, k, wa(`Halo Kak Deny, saya tertarik layanan ${n}. Boleh konsultasi?`), "Tanya ↗")).join("");
+$("#layanan-b").innerHTML = `<img class="fb" src="img/foto/ruang-kerja.webp" alt="Deny bekerja di depan laptop" loading="lazy" style="object-position:50% 30%">` + DATA.layanan.map(([n, k]) => item(n, k, wa(`Halo Kak Deny, saya tertarik layanan ${n}. Saya ingin mendiskusikan kebutuhan kami.`), "Tanya ↗")).join("");
 $("#member-b").innerHTML = `<img class="fb" src="img/foto/banner-navy-stripe.webp" alt="Deny menunjuk ke paket Digital Teacher Club" loading="lazy" style="object-position:50% 52%"><div class="plans">${DATA.member.map((p, i) => `<div class="plan${i ? " ex" : ""}"><b>${esc(p.nama)}</b><strong>${esc(p.harga)}</strong><small>per bulan</small><small>${esc(p.isi)}</small></div>`).join("")}</div><p class="note">Langganan dan kredit aktif setelah pembayaran dikonfirmasi.</p><a class="btn p" style="min-height:52px;font-size:16px" href="${esc(wa("Halo Kak Deny, saya mau gabung Digital Teacher Club."))}" target="_blank" rel="noopener">Gabung lewat WhatsApp</a>`;
 $("#akun-b").innerHTML = DATA.akun.map(a => item(a.nama, a.ket, a.url)).join("");
-$("#f-jenis").innerHTML = [...DATA.layanan.map(l => l[0]), "GuruSiap untuk sekolah", "Belum tahu, ingin konsultasi"].map(x => `<option>${esc(x)}</option>`).join("");
+$("#f-jenis").innerHTML = [...DATA.layanan.map(l => l[0]), "GuruSiap untuk sekolah", "Belum tahu, ingin cerita dulu"].map(x => `<option>${esc(x)}</option>`).join("");
 const susunPesan = d => [`Halo Kak Deny, saya ${d.nama}${d.jabatan ? ` (${d.jabatan})` : ""}${d.lembaga ? ` dari ${d.lembaga}` : ""}.`, "", `Kebutuhan: ${d.jenis}`, d.jumlah ? `Jumlah guru/staf: ${d.jumlah}` : "", "", "Masalah yang ingin dituntaskan:", d.detail, "", "(dikirim dari formulir denypm.id)"].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
