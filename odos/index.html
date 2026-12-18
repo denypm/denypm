@@ -35,6 +35,7 @@ button{cursor:pointer}
 /* kerangka */
 .top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
 .top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.top .dtc{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6EA8FF,#2F66D0);box-shadow:0 4px 12px rgba(0,0,0,.25)}.top .dtc img{display:block;height:auto}
 .top b{font:800 17px/1 var(--fk);letter-spacing:.01em}.top b em{font-style:normal;color:var(--amber)}
 .top small{display:block;font-size:11.5px;color:#B9C4E6;font-weight:600;margin-top:2px}
 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
@@ -245,7 +246,7 @@ canvas.prev{width:100%;border-radius:16px;box-shadow:var(--sh)}
 </head>
 <body>
 <header class="top"><div class="in">
-  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l1.6 3.3 3.6.5-2.6 2.5.6 3.6L20 11.2l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#F5B400"/><circle cx="20" cy="17.5" r="3.6" fill="#fff"/><path d="M12 31c2.7-1.4 5.3-1.7 8-.5 2.7-1.2 5.3-.9 8 .5v-8c-2.7-1.4-5.3-1.7-8-.5-2.7-1.2-5.3-.9-8 .5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M20 22.5v8" stroke="#fff" stroke-width="2"/><path d="M8 21c0 8 5 14 12 14s12-6 12-14" fill="none" stroke="#6EA8FF" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <span class="dtc" aria-label="Digital Teacher Club"><img src="/img/dtc-putih.svg" alt="DTC" width="22" height="24"></span>
   <div style="flex:1"><b>ONE DAY <em>ONE STUDENT</em></b><small id="infoKelas">Berakhlak · Adaptif · Interaktif · Kreatif</small></div>
   <span class="chip k">★ Eksklusif</span>
 </div></header>
