@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Day One Student · Conversation Deck & Teacher Journal</title>
+<meta name="theme-color" content="#1D2B5C">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/img/dtc-ikon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap">
+<style>
+/* One Day One Student (ODOS) — Conversation Deck (kartu obrolan + dadu) & Teacher Journal.
+   Fitur Eksklusif GuruSiap. Semua data tersimpan di perangkat guru (localStorage), tidak dikirim ke server. */
+:root{
+  --ink:#17213A;--redup:#6A7390;--latar:#F3F5FA;--line:#E6EAF2;
+  --navy:#1D2B5C;--navy2:#2A3F80;--pri:#2F66D0;--pri-l:#EAF1FF;--amber:#F5B400;--merah:#D92D20;
+  --kuning:#FFF1C4;--pink:#FFE3EC;--ungu:#ECE8FF;--tosca:#DAF5F0;--oranye:#FFE7DA;--hijau:#DCF7E6;
+  --sh:0 1px 2px rgba(23,33,58,.04),0 6px 20px rgba(23,33,58,.06);
+  --m1:#E5484D;--m2:#F08A1C;--m3:#F5B400;--m4:#7BC043;--m5:#22A06B;
+  --f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fk:"Baloo 2","Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--latar);color:var(--ink);font:500 15px/1.55 var(--f);-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-weight:800;margin:0;line-height:1.2;letter-spacing:-.02em}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i.s{width:16px;height:16px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+
+/* kerangka */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.top b{font:800 17px/1 var(--fk);letter-spacing:.01em}.top b em{font-style:normal;color:var(--amber)}
+.top small{display:block;font-size:11.5px;color:#B9C4E6;font-weight:600;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.chip.k{background:var(--amber);color:#3B2A00}.chip.b{background:var(--pri-l);color:var(--pri)}.chip.r{background:#FDE7E7;color:#B42318}.chip.t{background:var(--tosca);color:#0F766E}.chip.g{background:#EEF1F6;color:var(--redup)}.chip.o{background:var(--oranye);color:#9A3B12}
+main{max-width:760px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:10px 4px 9px;font-size:11.5px;font-weight:700;color:var(--redup)}
+.nav button[aria-current=true]{color:var(--navy)}
+.nav .plus span{display:grid;place-items:center;width:48px;height:48px;margin-top:-26px;border-radius:16px;background:var(--amber);color:var(--navy);box-shadow:0 8px 20px rgba(245,180,0,.4);font-size:24px}
+
+/* komponen */
+.kartu{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px}
+.kartu h2{font-size:17px}.kartu .sub{font-size:13px;color:var(--redup);margin-top:2px}
+.kep{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:800;font-size:15px;background:var(--navy);color:#fff;text-decoration:none}
+.tombol.p2{background:var(--pri-l);color:var(--navy)}.tombol.lite{background:#fff;border:1px solid var(--line);color:var(--ink)}.tombol.kn{background:var(--amber);color:var(--navy)}
+.tombol.kecil{padding:8px 12px;font-size:13px;border-radius:11px}
+.tombol:disabled{opacity:.45;cursor:not-allowed}
+.lebar{width:100%}
+.baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ava{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;font-weight:800;font-size:15px}
+.mut{color:var(--redup);font-size:13px}
+.lbl{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+.isian{width:100%;border:1px solid #D5DBE7;border-radius:14px;padding:11px 14px;background:#fff;outline:none;resize:vertical}
+.isian:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-l)}
+.ket{font-size:12px;color:var(--redup);margin:-2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid #D5DBE7;background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button:disabled{opacity:.4}
+.ruang>*+*{margin-top:16px}
+.kosong{text-align:center;padding:22px 10px;color:var(--redup)}
+.bag{display:inline-block;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:4px 10px;margin-bottom:8px}
+
+/* beranda */
+.sapa{background:var(--navy);color:#fff;border:0;position:relative;overflow:hidden}
+.sapa::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.12) 1.5px,transparent 2px) 0 0/18px 18px;pointer-events:none}
+.sapa>*{position:relative;z-index:1}
+.sapa h1{font-size:21px;padding-right:30px}.sapa p{opacity:.9;font-size:14px}
+.sapa .bintang{position:absolute;right:16px;top:12px;font-size:22px;opacity:.9;z-index:1}
+.cincin{display:flex;align-items:center;gap:16px;margin-top:14px}
+.cincin svg{flex:none}.cincin b{font-size:15px;display:block}
+.api{display:inline-flex;align-items:center;gap:6px;background:rgba(245,180,0,.2);color:#FFD866;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;margin-top:10px}
+.api span{display:inline-block;animation:nyala 1.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes nyala{50%{transform:scale(1.18) rotate(-6deg)}}
+.hari{display:flex;align-items:center;gap:14px}
+.hari .nm{font-size:20px;font-weight:800}
+.alasan{font-size:13px;color:var(--redup)}
+.list{display:grid;gap:4px}
+.item{display:flex;align-items:center;gap:12px;padding:10px;margin:0 -10px;border-radius:14px;border:0;background:none;text-align:left;width:calc(100% + 20px)}
+.item:hover{background:#F5F7FB}
+.item .tx{flex:1}.item .tx b{display:block;font-size:14.5px}.item .tx small{color:var(--redup);font-size:12.5px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.cuaca{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:10px 0 8px;background:#EEF1F6}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--redup)}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.alertK{border:1px solid #F7C9C6;background:linear-gradient(180deg,#FFF5F4,#fff 70%)}
+.alertK h2{color:#B42318}
+.status{border:0;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;letter-spacing:.03em;flex:none}
+.status.OPEN{background:#FDE7E7;color:#B42318}.status.ON{background:var(--kuning);color:#8A5A00}.status.CLOSED{background:var(--tosca);color:#0F766E}
+
+/* taman kelas */
+.taman{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:12px;padding:12px 8px 6px;border-radius:18px;background:linear-gradient(#F4FBF6 70%,#E2F3E7)}
+.bunga{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:14px;position:relative}
+.bunga .e{font-size:34px;line-height:1;transform-origin:50% 100%;animation:goyang 3.2s ease-in-out infinite}
+.bunga:nth-child(3n) .e{animation-delay:-1s}.bunga:nth-child(3n+1) .e{animation-delay:-2s}
+.bunga.layu .e{animation:none;filter:saturate(.6);opacity:.85}
+.bunga small{font-size:11.5px;font-weight:700;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bunga .tn{position:absolute;top:2px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--merah);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.bunga .air{position:absolute;top:0;right:8px;font-size:14px;animation:tetes 1.6s ease-in infinite}
+@keyframes tetes{0%{opacity:0;transform:translateY(-6px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@keyframes goyang{50%{transform:rotate(5deg)}}
+.legT{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--redup);margin-top:8px}
+
+/* siswa & profil */
+.cari{position:relative}.cari .i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--redup)}.cari input{padding-left:40px}
+.gridS{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.sis{display:grid;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.sis b{font-size:15px}.sis small{font-size:12px;color:var(--redup)}
+.bar{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;margin-top:8px}
+.bar .t{width:130px;flex:none}.bar .b{flex:1;height:10px;border-radius:99px;background:#EEF1F6;overflow:hidden}.bar .b i{display:block;height:100%;border-radius:99px;background:var(--m5)}.bar .n{width:26px;text-align:right;color:var(--redup)}
+.lanjut{background:var(--oranye);border:1px dashed #F0A780;border-radius:16px;padding:14px}
+.lanjut b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9A3B12}
+details.ses{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+details.ses+details.ses{margin-top:8px}
+details.ses summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:700}
+details.ses summary::-webkit-details-marker{display:none}
+.isi{display:grid;gap:8px;margin-top:10px;font-size:14px}
+.isi dt{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--redup)}
+.isi dd{margin:0 0 4px}
+
+/* sesi */
+.lang{display:flex;gap:5px;margin-bottom:12px}.lang i{flex:1;height:6px;border-radius:9px;background:#E3E8F0}.lang i.on{background:var(--amber)}
+.tahap{font-size:12.5px;font-weight:700;color:var(--redup);display:flex;justify-content:space-between}
+.waktu{font-variant-numeric:tabular-nums;color:var(--navy)}
+.judulS{font-size:21px;margin:4px 0 16px}
+.mood{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mood button{border:2px solid transparent;background:#F5F7FB;border-radius:18px;padding:12px 4px 10px;display:grid;justify-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--redup)}
+.mood button span{font-size:34px;line-height:1}
+.mood button[aria-pressed=true]{border-color:var(--navy);background:#fff;color:var(--ink);transform:translateY(-3px)}
+.navS{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.navS .balik{border:0;background:none;font-weight:700;color:var(--redup);padding:10px}
+.tips{display:flex;gap:10px;align-items:center;background:#FFF8E1;border:1px solid #FBE3A1;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;color:#5B4300}
+.fakta{background:#EEF4FF;border:1px solid #D3E2FF;border-radius:16px;padding:14px}
+.fakta .peringatan{font-size:12.5px;font-weight:800;color:var(--pri);margin-bottom:10px}
+.mic{display:inline-flex;align-items:center;gap:6px;border:1px solid #D5DBE7;background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--redup)}
+.mic.on{background:#FDE7E7;border-color:#F5B5B5;color:#B42318;animation:den 1s infinite}
+@keyframes den{50%{opacity:.6}}
+.lblr{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:6px}.lblr .lbl{margin:0}
+.ring{font-size:15px;line-height:1.7}.ring p+p{margin-top:10px}
+.perub{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#F5F7FB;border-radius:16px;padding:12px;margin:4px 0 14px;font-weight:800}
+.perub span{font-size:34px}
+.alertBox{border:2px dashed #F3A29C;border-radius:16px;padding:14px;background:#FFF7F6}
+.alertBox .judulA{display:flex;align-items:center;gap:8px;font-weight:800;color:#B42318;flex-wrap:wrap}
+.pri{display:flex;gap:8px}.pri button{flex:1;border:1px solid #D5DBE7;background:#fff;border-radius:12px;padding:8px 4px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pri button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.saklar{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:800}
+.saklar input{appearance:none;width:46px;height:28px;border-radius:99px;background:#D5DBE7;position:relative;transition:background .2s;flex:none;margin:0}
+.saklar input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.saklar input:checked{background:var(--merah)}.saklar input:checked::after{transform:translateX(18px)}
+
+/* dadu 3D */
+.panggung{display:grid;justify-items:center;gap:14px;padding:10px 0 4px}
+.adegan{width:130px;height:130px;perspective:700px;cursor:pointer}
+.dadu{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(30deg);transition:transform 1.4s cubic-bezier(.15,.9,.25,1)}
+.sisi{position:absolute;inset:0;border-radius:22px;background:#fff;border:2px solid #E3E8F0;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 18px rgba(23,33,58,.08);backface-visibility:hidden}
+.sisi div{display:grid;justify-items:center;gap:2px}.sisi .e{font-size:46px;line-height:1}.sisi b{font:800 13px var(--fk);letter-spacing:.06em}
+.s1{transform:rotateY(0) translateZ(65px)}.s2{transform:rotateY(180deg) translateZ(65px)}.s3{transform:rotateY(90deg) translateZ(65px)}
+.s4{transform:rotateY(-90deg) translateZ(65px)}.s5{transform:rotateX(90deg) translateZ(65px)}.s6{transform:rotateX(-90deg) translateZ(65px)}
+.bayang{width:110px;height:14px;border-radius:50%;background:radial-gradient(rgba(23,33,58,.25),transparent 70%);margin-top:-6px}
+.adegan.lempar{animation:lompat 1.4s cubic-bezier(.3,.6,.3,1)}
+@keyframes lompat{20%{transform:translateY(-60px)}45%{transform:translateY(0)}60%{transform:translateY(-18px)}75%{transform:translateY(0)}}
+.seri{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.seri button{border:0;border-radius:12px;padding:8px 1px;color:#fff;font:800 10px/1.15 var(--fk);letter-spacing:0;overflow:hidden;opacity:.45;display:grid;justify-items:center;gap:2px}
+.seri button span{font-size:18px}
+.seri button[aria-pressed=true]{opacity:1;transform:translateY(-2px);box-shadow:0 6px 14px rgba(23,33,58,.18)}
+/* kartu obrolan */
+.dek{position:relative;height:330px;max-width:300px;margin:6px auto 10px}
+.dek .blkg{position:absolute;inset:0;border-radius:24px;border:4px solid currentColor;background:#fff}
+.dek .blkg.b1{transform:rotate(-4deg) translate(-6px,6px);opacity:.55}.dek .blkg.b2{transform:rotate(3deg) translate(7px,10px);opacity:.3}
+.geser{position:absolute;inset:0;touch-action:pan-y;user-select:none}
+.geser.terbang{transition:transform .35s ease-in,opacity .35s}
+.geser.masuk{animation:masukK .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes masukK{from{transform:translateY(30px) scale(.9);opacity:0}}
+.kartuP{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:pointer}
+.kartuP.balik{transform:rotateY(180deg)}
+.muka{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;display:grid;place-items:center;padding:20px;text-align:center;box-shadow:0 14px 34px rgba(23,33,58,.16)}
+.muka.dpn{background:var(--navy);color:#fff;border:5px solid}
+.muka.dpn .logoK{font:800 24px/1.05 var(--fk);color:#fff}.muka.dpn .logoK em{font-style:normal;color:var(--amber)}
+.muka.dpn .sr{display:inline-block;margin-top:14px;border-radius:10px;padding:6px 14px;font:800 15px var(--fk);color:#fff}
+.muka.dpn small{display:block;margin-top:10px;color:#B9C4E6;font-weight:600}
+.muka.blk{transform:rotateY(180deg);background:#fff;border:6px solid currentColor;align-content:center;gap:8px}
+.muka.blk .ilus{font-size:64px;line-height:1}
+.muka.blk h3{font:800 28px/1 var(--fk);letter-spacing:.02em;color:currentColor}
+.muka.blk p{font-size:16.5px;font-weight:700;line-height:1.4;color:var(--ink)}
+.muka.blk .ht{font-size:20px;color:currentColor;font-weight:800;font-family:var(--fk)}
+.muka.blk .vs{display:grid;gap:6px;font-weight:800;font-size:17px;color:var(--ink)}.muka.blk .vs span{font-size:34px;vertical-align:middle;margin-right:6px}.muka.blk .vs i{font-style:normal;font-size:13px;color:var(--redup)}
+.petunjuk{text-align:center;font-size:12.5px;color:var(--redup);font-weight:600;margin-bottom:6px}
+.gali{background:#F5F7FB;border-radius:16px;padding:12px 14px;font-size:13.5px}
+.gali b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--redup)}
+.gali ul{margin:6px 0 0;padding-left:18px}
+
+/* lapisan */
+.anak{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#FFF6D8,#FFE3EC 55%,#E3EEFF);display:grid;place-items:center;padding:24px;text-align:center}
+.anak h2{font-size:clamp(24px,5vw,38px);font-family:var(--fk)}
+.anak .mood{max-width:720px;margin:28px auto 0;gap:12px}
+.anak .mood button{background:#fff;border-radius:24px;padding:18px 6px 14px;font-size:14px;box-shadow:0 8px 20px rgba(23,33,58,.08)}
+.anak .mood button span{font-size:clamp(44px,9vw,72px)}
+.anak .tutup{position:absolute;top:16px;right:16px;border:0;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;color:var(--redup)}
+.terima{font-size:80px;animation:mekar .7s cubic-bezier(.3,1.5,.5,1)}
+.lembar{position:fixed;inset:0;z-index:70;background:rgba(15,22,40,.45);display:grid;place-items:end center}
+.lembar .pn{background:#fff;width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.lembar{place-items:center}.lembar .pn{border-radius:24px}}
+.kunci{position:fixed;inset:0;z-index:90;background:var(--latar);display:grid;place-items:center;text-align:center;padding:24px}
+.pinT{display:flex;gap:12px;justify-content:center;margin:20px 0}.pinT i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}.pinT i.on{background:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
+.pad button{height:64px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:22px;font-weight:800}
+.goyang{animation:goy .4s}@keyframes goy{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+canvas.prev{width:100%;border-radius:16px;box-shadow:var(--sh)}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:95;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:var(--sh);max-width:90vw;text-align:center}
+.rayakan{position:fixed;inset:0;z-index:80;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#FFFFFF,#FFF4D1 75%)}
+.rayakan canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rayakan .tumbuh{font-size:110px;line-height:1;animation:mekar 1.1s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes mekar{0%{transform:scale(0) translateY(40px)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.rayakan h2{font-size:26px;margin-top:14px;animation:naik .5s .4s both}.rayakan p{animation:naik .5s .55s both}.rayakan .tombol{animation:naik .5s .7s both}
+
+/* interaksi & animasi */
+.tombol,.item,.sis,.chips button,.mood button,.seri button,.bunga,.pri button{transition:transform .12s ease,background .2s,box-shadow .2s,opacity .2s}
+.tombol:active,.item:active,.sis:active,.chips button:active,.seri button:active,.bunga:active,.pri button:active{transform:scale(.95)}
+#app.anim>*{animation:naik .45s cubic-bezier(.2,.8,.2,1) both}
+#app.anim>*:nth-child(2){animation-delay:.05s}#app.anim>*:nth-child(3){animation-delay:.1s}#app.anim>*:nth-child(4){animation-delay:.15s}#app.anim>*:nth-child(5){animation-delay:.2s}#app.anim>*:nth-child(n+6){animation-delay:.25s}
+@keyframes naik{from{opacity:0;transform:translateY(16px)}}
+.dariKanan{animation:geserK .38s cubic-bezier(.2,.8,.2,1) both}.dariKiri{animation:geserKi .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes geserK{from{opacity:0;transform:translateX(40px)}}@keyframes geserKi{from{opacity:0;transform:translateX(-40px)}}
+.chips button.pop,.mood button.pop{animation:popC .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popC{40%{transform:scale(1.15)}}
+.mood button.pop span{display:inline-block;animation:loncat .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes loncat{30%{transform:translateY(-14px) scale(1.25) rotate(-8deg)}60%{transform:translateY(0) scale(.95)}}
+.kartuSesi{transition:background .5s,border-color .5s}
+.hari .nm.kocok{animation:kedip .08s linear infinite}@keyframes kedip{50%{opacity:.55}}
+.hari.mendarat .ava{animation:popC .5s cubic-bezier(.3,1.6,.5,1)}
+.kaki{text-align:center;font-size:12px;color:var(--redup);padding:4px 0 8px}.kaki b{font-family:var(--fk);color:var(--navy)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.top,.nav,.navS,.noprint{display:none!important}body{background:#fff;padding:0}.kartu{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l1.6 3.3 3.6.5-2.6 2.5.6 3.6L20 11.2l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#F5B400"/><circle cx="20" cy="17.5" r="3.6" fill="#fff"/><path d="M12 31c2.7-1.4 5.3-1.7 8-.5 2.7-1.2 5.3-.9 8 .5v-8c-2.7-1.4-5.3-1.7-8-.5-2.7-1.2-5.3-.9-8 .5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M20 22.5v8" stroke="#fff" stroke-width="2"/><path d="M8 21c0 8 5 14 12 14s12-6 12-14" fill="none" stroke="#6EA8FF" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <div style="flex:1"><b>ONE DAY <em>ONE STUDENT</em></b><small id="infoKelas">Berakhlak · Adaptif · Interaktif · Kreatif</small></div>
+  <span class="chip k">★ Eksklusif</span>
+</div></header>
+<main id="app"></main>
+<nav class="nav"><div class="in">
+  <button data-go="beranda"><svg class="i"><use href="#i-rumah"/></svg>Beranda</button>
+  <button data-go="siswa"><svg class="i"><use href="#i-orang"/></svg>Siswa</button>
+  <button data-go="pilih" class="plus"><span>🎲</span>Ngobrol</button>
+  <button data-go="atur"><svg class="i"><use href="#i-atur"/></svg>Atur</button>
+</div></nav>
+<div id="lapis"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-orang" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+  <symbol id="i-atur" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-kanan" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-kiri" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-bel" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-hati" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-cetak" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
+  <symbol id="i-kilat" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-dok" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-gembok" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-unduh" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-centang" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+</svg>
+
+<script>
+"use strict";
+/* ================= DATA & PENYIMPANAN ================= */
+const KUNCI_DB = "odos_v1", KUNCI_DRAF = "odos_draf3";
+const KOSONG = () => ({ kelas: { nama: "", guru: "", sekolah: "" }, siswa: [], sesi: [], pin: "" });
+let db; try { db = { ...KOSONG(), ...JSON.parse(localStorage.getItem(KUNCI_DB) || "{}") }; } catch { db = KOSONG(); }
+const simpan = () => localStorage.setItem(KUNCI_DB, JSON.stringify(db));
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ic = (n, c = "") => `<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+const uid = () => Math.random().toString(36).slice(2, 10);
+const getar = (p = 12) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+// Tanggal lokal (WIB), bukan UTC, agar sesi pagi tidak tercatat "kemarin".
+const tglLokal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const keTgl = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const tambahHari = (s, n) => { const d = keTgl(s); d.setDate(d.getDate() + n); return tglLokal(d); };
+const selisih = (a, b = tglLokal()) => Math.round((keTgl(b) - keTgl(a)) / 864e5);
+const fmtTgl = (s, opt = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) => keTgl(s).toLocaleDateString("id-ID", opt);
+const fmtPendek = s => fmtTgl(s, { day: "numeric", month: "short" });
+const kapan = s => { const n = selisih(s); return n === 0 ? "hari ini" : n === 1 ? "kemarin" : n < 0 ? `${-n} hari lagi` : `${n} hari lalu`; };
+
+/* ================= ISI KARTU & PILIHAN ================= */
+const MOOD = [null,
+  { e: "😣", t: "Sangat kurang baik", w: "var(--m1)" }, { e: "😟", t: "Kurang baik", w: "var(--m2)" },
+  { e: "😐", t: "Biasa saja", w: "var(--m3)" }, { e: "🙂", t: "Baik", w: "var(--m4)" }, { e: "😄", t: "Sangat baik", w: "var(--m5)" }];
+const TOPIK = [["Sekolah", "🏫"], ["Teman", "🧑‍🤝‍🧑"], ["Rumah", "🏠"], ["Keluarga", "👨‍👩‍👧"], ["Ibadah", "🕌"], ["Hobi", "⚽"], ["Belajar", "📖"], ["Prestasi", "🏆"], ["Konflik", "⚠️"], ["Perasaan", "❤️"], ["Impian", "⭐"]];
+const KEKUATAN = ["Jujur", "Mandiri", "Bertanggung jawab", "Percaya diri", "Komunikatif", "Kreatif", "Empati", "Peduli teman", "Pantang menyerah", "Mampu merefleksi diri", "Disiplin", "Rajin ibadah", "Sabar", "Pemimpin"];
+const KEBUTUHAN = ["Akademik", "Pertemanan", "Emosi", "Kedisiplinan", "Kepercayaan diri", "Kemandirian", "Kebiasaan belajar", "Komunikasi", "Kebiasaan baik", "Tidak ada hal khusus"];
+const TINDAKAN = ["Observasi lebih lanjut", "Duduk dekat guru", "Komunikasi dengan orang tua", "Beri apresiasi", "Beri amanah / tugas", "Pendampingan belajar", "Percakapan lanjutan"];
+const FU = [["Tidak perlu", null], ["Besok", 1], ["3 hari lagi", 3], ["Minggu depan", 7], ["2 minggu lagi", 14]];
+const PIHAK = ["Orang tua", "Guru BK", "Kepala sekolah", "Guru mapel", "Wali kelas paralel"];
+const PRIOR = [["Tinggi", "#E5484D"], ["Sedang", "#F5B400"], ["Rendah", "#22A06B"]];
+const STATUS = ["OPEN", "ON PROCESS", "CLOSED"];
+
+/* Conversation Deck: 5 seri kartu, sesuai kartu fisik ODOS. Tiap kartu: judul, ilustrasi, pertanyaan.
+   Seri PILIHAN berbentuk "Lebih suka … atau …?". */
+const DEK = {
+  emosi:    { n: "EMOSI", d: "Kenali Perasaan", ik: "❤️", w: "#E5484D", k: [
+    ["SENANG", "😄", "Ceritakan sesuatu yang membuatmu merasa sangat bahagia minggu ini."], ["KESAL", "😤", "Kalau sedang kesal, biasanya apa yang kamu lakukan?"],
+    ["TENANG", "😌", "Apa yang membuatmu merasa tenang?"], ["BANGGA", "🏅", "Kapan terakhir kali kamu merasa bangga pada dirimu sendiri?"],
+    ["CUACA HATI", "🌦️", "Kalau perasaanmu hari ini adalah cuaca, cuacanya seperti apa?"], ["SYUKUR", "🤲", "Apa satu hal yang paling kamu syukuri minggu ini?"]] },
+  hidup:    { n: "KEHIDUPAN", d: "Tentang Dirimu", ik: "🏠", w: "#3FA34D", k: [
+    ["RUMAH", "🏠", "Hal apa yang paling kamu sukai ketika berada di rumah?"], ["SEKOLAH", "🏫", "Kegiatan apa yang paling kamu sukai di sekolah?"],
+    ["TEMAN", "🧑‍🤝‍🧑", "Siapa orang yang paling sering membuatmu tertawa? Ceritakan!"], ["HOBI", "🎨", "Kegiatan apa yang membuatmu lupa waktu?"],
+    ["JAGOAN", "💪", "Menurutmu, hal apa yang paling kamu kuasai?"]] },
+  pilih:    { n: "PILIHAN", d: "This or That", ik: "⚖️", w: "#2F7DE1", k: [
+    ["⚽", "Main bola", "🎮", "Main game"], ["📖", "Membaca", "📺", "Menonton"], ["🙋", "Belajar sendiri", "👥", "Belajar bersama teman"],
+    ["🧭", "Memimpin", "🤝", "Membantu"], ["🧪", "Mencoba dulu", "🤔", "Berpikir dulu"], ["🌅", "Pagi yang tenang", "🎉", "Pagi yang ramai"]] },
+  skenario: { n: "SKENARIO", d: "Bayangkan Kalau…", ik: "🤔", w: "#7C4DCC", k: [
+    ["JADI GURU", "🧑‍🏫", "Kalau kamu jadi guru sehari… apa yang akan kamu lakukan?"], ["TEMAN SENDIRIAN", "🧍", "Kalau melihat temanmu sendirian saat istirahat, apa yang terlintas di pikiranmu?"],
+    ["SALAH LANGKAH", "😬", "Kalau kamu melakukan kesalahan dan takut dimarahi, apa yang kamu rasakan?"], ["BEDA PENDAPAT", "💬", "Kalau berbeda pendapat dengan sahabatmu, biasanya apa yang terjadi?"],
+    ["KEKUATAN SUPER", "🦸", "Kalau kamu punya satu kekuatan super untuk membantu orang lain, apa itu?"]] },
+  harapan:  { n: "HARAPAN", d: "Mimpi & Tujuan", ik: "⭐", w: "#F08A1C", k: [
+    ["TAHUN INI", "🌠", "Hal apa yang paling ingin kamu capai tahun ini?"], ["MINGGU INI", "✅", "Apa satu hal yang ingin kamu buat lebih baik minggu ini?"],
+    ["CITA-CITA", "🚀", "Cita-cita apa yang sedang kamu pikirkan? Kenapa itu?"], ["BELAJAR BARU", "💡", "Hal apa yang ingin kamu pelajari, walau tidak ada di pelajaran sekolah?"],
+    ["DOA", "🤲", "Doa apa yang paling sering kamu panjatkan akhir-akhir ini?"]] },
+};
+const SERI = Object.keys(DEK);
+// Sisi dadu: 5 seri + 1 sisi "BEBAS" (ananda memilih seri sendiri).
+const SISI = [...SERI, "bebas"];
+const ROT = [[0, 0], [0, 180], [0, -90], [0, 90], [-90, 0], [90, 0]]; // rotasi X,Y agar sisi ke-i menghadap depan
+const GALI = ["Ceritakan lebih banyak tentang itu…", "Lalu, apa yang kamu rasakan saat itu?", "Menurutmu, kenapa bisa begitu?", "Kalau terjadi lagi, apa yang ingin kamu lakukan?", "Siapa yang bisa membantumu?"];
+const teksKartu = (s, i) => { const k = DEK[s].k[i]; return s === "pilih" ? `Lebih suka ${k[1].toLowerCase()} atau ${k[3].toLowerCase()}? Kenapa?` : k[2]; };
+
+/* ================= STATISTIK ================= */
+const md = s => s.moodAkhir || s.moodAwal || s.mood || 3; // mood utama sebuah sesi = mood akhir
+const sesiSiswa = id => db.sesi.filter(s => s.siswaId === id).sort((a, b) => a.tgl < b.tgl ? -1 : a.tgl > b.tgl ? 1 : (a.dibuat || 0) - (b.dibuat || 0));
+const terakhir = id => { const s = sesiSiswa(id); return s[s.length - 1] || null; };
+const terakhirLengkap = id => sesiSiswa(id).filter(s => s.jenis === "lengkap").pop() || null;
+const siswaById = id => db.siswa.find(s => s.id === id);
+// Nama panggilan: lewati "Muhammad/Muh./M./Ahmad" di depan agar "Muhammad Rafi" dipanggil "Rafi".
+const panggil = nama => { const k = nama.trim().split(/\s+/); return k.length > 1 && /^(muhammad|muhamad|mohammad|muh\.?|moh\.?|m\.?|ahmad|achmad|siti|nur)$/i.test(k[0]) ? k[1] : k[0]; };
+const WARNA_AVA = ["var(--pri-l)", "var(--kuning)", "var(--pink)", "var(--ungu)", "var(--tosca)", "var(--oranye)", "var(--hijau)"];
+const ava = (s, uk = 42) => `<span class="ava" style="width:${uk}px;height:${uk}px;background:${WARNA_AVA[[...s.nama].reduce((a, c) => a + c.charCodeAt(0), 0) % WARNA_AVA.length]}">${esc(s.nama.split(" ").map(x => x[0]).join("").slice(0, 2).toUpperCase())}</span>`;
+const bulanIni = () => tglLokal().slice(0, 7);
+const sudahDisapaBulanIni = () => new Set(db.sesi.filter(s => s.tgl.startsWith(bulanIni())).map(s => s.siswaId));
+function siapaHariIni() {
+  const hariIni = new Set(db.sesi.filter(s => s.tgl === tglLokal()).map(s => s.siswaId));
+  return db.siswa.filter(s => !hariIni.has(s.id)).map(s => ({ s, t: terakhir(s.id) }))
+    .sort((a, b) => (a.t ? a.t.tgl : "") < (b.t ? b.t.tgl : "") ? -1 : (a.t ? a.t.tgl : "") > (b.t ? b.t.tgl : "") ? 1 : a.s.nama.localeCompare(b.s.nama));
+}
+function pengingat() { const batas = tambahHari(tglLokal(), 1); return db.sesi.filter(s => s.fu && s.fu.tgl && !s.fu.selesai && s.fu.tgl <= batas).sort((a, b) => a.fu.tgl < b.fu.tgl ? -1 : 1); }
+const alertAktif = () => db.sesi.filter(s => s.alert && s.alert.status !== "CLOSED").sort((a, b) => PRIOR.findIndex(p => p[0] === a.alert.prioritas) - PRIOR.findIndex(p => p[0] === b.alert.prioritas));
+// Penanda lembut "perlu perhatian": aturan sederhana, bukan diagnosis.
+function perhatian(id) {
+  const ss = sesiSiswa(id), r = [], dua = ss.slice(-2), tiga = ss.slice(-3);
+  if (dua.length === 2 && dua.every(s => md(s) <= 2)) r.push("Mood kurang baik 2× berturut-turut");
+  const t = ss[ss.length - 1];
+  if (t && t.moodAwal && t.moodAkhir && t.moodAkhir < t.moodAwal) r.push("Mood turun di akhir obrolan terakhir");
+  for (const k of ["Konflik", "Keluarga"]) if (tiga.filter(s => (s.topik || []).includes(k)).length >= 2) r.push(`Topik "${k}" muncul berulang`);
+  if (tiga.filter(s => (s.kebutuhan || []).includes("Emosi")).length >= 2) r.push("Kebutuhan emosi muncul berulang");
+  return r;
+}
+const hitung = arr => { const m = {}; arr.forEach(x => m[x] = (m[x] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+const pertanyaanLanjutan = id => {
+  const t = terakhirLengkap(id); if (!t) return null;
+  if (t.target && t.target.trim().length > 3) return { teks: `Pertemuan lalu kita sepakat: "${t.target.trim()}". Bagaimana perkembangannya?`, dari: t };
+  if (t.seri === "harapan" && t.catatan) return { teks: `Pertemuan lalu kamu bercerita tentang harapanmu. Sudah sejauh mana?`, dari: t };
+  if ((t.topik || []).length) return { teks: `Pertemuan lalu kita mengobrol tentang ${t.topik[0].toLowerCase()}. Ada cerita baru tentang itu?`, dari: t };
+  return { teks: "Bagaimana rasanya setelah melewati minggu lalu? Ada hal menarik yang terjadi?", dari: t };
+};
+// Rekor beruntun: hari sekolah (Senin–Jumat) berturut-turut dengan minimal satu sapaan.
+function beruntun() {
+  const ada = new Set(db.sesi.map(s => s.tgl)); let d = tglLokal(), n = 0;
+  if (!ada.has(d)) d = tambahHari(d, -1);
+  for (let i = 0; i < 400; i++) { const h = keTgl(d).getDay(); if (h === 0 || h === 6) { d = tambahHari(d, -1); continue; } if (!ada.has(d)) break; n++; d = tambahHari(d, -1); }
+  return n;
+}
+// Taman kelas: setiap sapaan = menyiram tanaman ananda.
+function tanaman(id) {
+  const ss = sesiSiswa(id), bln = ss.filter(s => s.tgl.startsWith(bulanIni())).length;
+  if (!ss.length) return { e: "🌰", t: "Belum pernah disapa", layu: true };
+  if (!bln) return { e: "🌱", t: "Perlu disiram bulan ini", layu: true, air: true };
+  return ss.length >= 5 ? { e: "🌻", t: "Mekar penuh" } : ss.length >= 3 ? { e: "🌸", t: "Sedang mekar" } : { e: "🌷", t: "Mulai tumbuh" };
+}
+
+/* ================= KERANGKA TAMPILAN ================= */
+let V = { v: "beranda" }, S = null; // S: obrolan yang sedang berjalan
+try { const d = JSON.parse(localStorage.getItem(KUNCI_DRAF) || "null"); if (d && siswaById(d.d.siswaId)) S = d; } catch {}
+const simpanDraf = () => S ? localStorage.setItem(KUNCI_DRAF, JSON.stringify(S)) : localStorage.removeItem(KUNCI_DRAF);
+function ke(v, ext = {}) {
+  V = { v, ...ext }; render(); window.scrollTo({ top: 0, behavior: "instant" });
+  const app = $("#app"); app.classList.remove("anim"); void app.offsetWidth; if (!ext.arah) app.classList.add("anim");
+  if (ext.arah) { const k = app.querySelector(".kartuSesi"); k && k.classList.add(ext.arah > 0 ? "dariKanan" : "dariKiri"); }
+}
+function toast(t) { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+function render() {
+  $("#infoKelas").textContent = db.kelas.nama ? `Wali Kelas ${db.kelas.nama}${db.kelas.sekolah ? " · " + db.kelas.sekolah : ""}` : "Berakhlak · Adaptif · Interaktif · Kreatif";
+  const tab = { beranda: "beranda", siswa: "siswa", profil: "siswa", pilih: "pilih", sesi: "pilih", cepat: "pilih", hasil: "pilih", atur: "atur" }[V.v];
+  document.querySelectorAll(".nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab));
+  $("#app").innerHTML = (VIEW[V.v] || VIEW.beranda)();
+  if (V.v === "sesi" && S.step === 1) siapkanKartu();
+}
+const VIEW = {};
+const salam = () => `Assalamu'alaikum${db.kelas.guru ? ", " + esc(db.kelas.guru.split(",")[0]) : ""} 👋`;
+const KAKI = `<p class="kaki"><b>ONE DAY ONE STUDENT</b> · Setiap anak, cerita berharga<br>Berakhlak · Adaptif · Interaktif · Kreatif</p>`;
+
+/* ---------- Beranda ---------- */
+VIEW.beranda = () => {
+  if (!db.siswa.length) return `<section class="kartu sapa"><span class="bintang">⭐</span><h1>${salam()}</h1><p style="margin-top:6px">Satu hari, satu anak, satu cerita. Mulai dengan memasukkan daftar siswa kelasmu.</p></section>
+    <section class="kartu"><h2>Cara pakai</h2><div class="ruang" style="margin-top:12px">
+      <div class="hari"><span class="ava" style="background:var(--kuning)">🎲</span><div><b>1. Lempar dadu</b><div class="alasan">Dadu menentukan seri kartu: emosi, kehidupan, pilihan, skenario, atau harapan.</div></div></div>
+      <div class="hari"><span class="ava" style="background:var(--pink)">🃏</span><div><b>2. Ambil kartu</b><div class="alasan">Biarkan ananda membuka kartunya sendiri.</div></div></div>
+      <div class="hari"><span class="ava" style="background:var(--tosca)">💬</span><div><b>3. Ajak bercerita</b><div class="alasan">Dengarkan dengan penuh perhatian, lalu isi jurnal ±3 menit.</div></div></div></div>
+    <div class="baris" style="margin-top:16px"><button class="tombol" data-go="atur">Masukkan daftar siswa</button><button class="tombol kn" data-act="contoh">Coba dengan data contoh</button></div></section>${KAKI}`;
+  const sudah = sudahDisapaBulanIni(), tot = db.siswa.length, n = db.siswa.filter(s => sudah.has(s.id)).length, pr = n / tot, br = beruntun();
+  const C = 2 * Math.PI * 30, calon = siapaHariIni(), pil = calon.find(c => c.s.id === V.pilih) || calon[0];
+  const ingat = pengingat(), al = alertAktif(), flag = db.siswa.map(s => ({ s, r: perhatian(s.id) })).filter(x => x.r.length);
+  const minggu = db.sesi.filter(s => selisih(s.tgl) <= 7 && selisih(s.tgl) >= 0), dist = [1, 2, 3, 4, 5].map(m => minggu.filter(s => md(s) === m).length);
+  const bulan = new Date().toLocaleDateString("id-ID", { month: "long" });
+  return `<section class="kartu sapa"><span class="bintang">⭐</span><h1>${salam()}</h1><p style="margin-top:4px">${fmtTgl(tglLokal())}</p>
+    <div class="cincin"><svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="30" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/><circle cx="37" cy="37" r="30" fill="none" stroke="#F5B400" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C * pr).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 37 37)"/><text x="37" y="42" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">${Math.round(pr * 100)}%</text></svg>
+    <div><b>${n} dari ${tot} anak sudah disapa bulan ${bulan}</b><p>${tot - n ? `${tot - n} anak lagi menunggu ceritanya didengar.` : "MasyaAllah, semua anak sudah disapa bulan ini! 🎉"}</p>${br ? `<span class="api"><span>🔥</span>${br} hari sekolah beruntun</span>` : ""}</div></div></section>
+
+  ${S ? `<section class="kartu" style="border-color:var(--amber)"><div class="hari">${ava(siswaById(S.d.siswaId))}<div style="flex:1"><b>Obrolan belum selesai: ${esc(siswaById(S.d.siswaId).nama)}</b><div class="alasan">Langkah ${S.step + 1} dari 6 · tersimpan otomatis</div></div><button class="tombol kecil kn" data-act="lanjutDraf">Lanjutkan</button></div></section>` : ""}
+
+  ${pil ? `<section class="kartu"><div class="kep"><div><h2>Siapa hari ini?</h2><p class="sub">Disarankan: anak yang paling lama belum diajak ngobrol</p></div>${calon.length > 1 ? `<button class="tombol kecil kn" data-act="kocok">🎲 Kocok</button>` : ""}</div>
+    <div class="hari" id="hariIni">${ava(pil.s, 56)}<div style="flex:1"><div class="nm">${esc(pil.s.nama)}</div><div class="alasan">${pil.t ? `Terakhir disapa ${kapan(pil.t.tgl)} · ${sesiSiswa(pil.s.id).length} obrolan` : "Belum pernah disapa"}</div></div></div>
+    <div class="grid2" style="margin-top:14px"><button class="tombol" data-act="mulai" data-id="${pil.s.id}">🎲 Mulai ngobrol</button><button class="tombol p2" data-act="cepat" data-id="${pil.s.id}">${ic("kilat", "s")}Sapa cepat</button></div>
+    ${calon.length > 1 ? `<p class="mut" style="margin-top:12px">Berikutnya: ${calon.filter(c => c !== pil).slice(0, 3).map(c => `<button class="chip g" style="border:0" data-act="profil" data-id="${c.s.id}">${esc(panggil(c.s.nama))}</button>`).join(" ")}</p>` : ""}</section>` : ""}
+
+  ${al.length ? `<section class="kartu alertK"><div class="kep"><div><h2>🚨 Alert card</h2><p class="sub">Ketuk status untuk memperbarui</p></div><span class="chip r">${al.length} aktif</span></div><div class="list">
+    ${al.map(x => { const sw = siswaById(x.siswaId), a = x.alert, w = (PRIOR.find(p => p[0] === a.prioritas) || PRIOR[1])[1]; return sw ? `<div class="item"><span class="dot" style="background:${w};width:12px;height:12px"></span><button class="tx" style="border:0;background:none;text-align:left;padding:0" data-act="profil" data-id="${sw.id}"><b>${esc(sw.nama)} · ${esc(a.isu)}</b><small>Prioritas ${esc(a.prioritas)}${a.oleh && a.oleh.length ? " · " + esc(a.oleh.join(", ")) : ""}${a.target ? ` · target ${fmtPendek(a.target)}` : ""}</small></button><button class="status ${a.status.split(" ")[0]}" data-act="status" data-sid="${x.id}">${a.status}</button></div>` : ""; }).join("")}</div></section>` : ""}
+
+  <section class="kartu"><div class="kep"><div><h2>${ic("bel", "s")} Tindak lanjut</h2><p class="sub">Janji kecil yang perlu ditepati</p></div>${ingat.length ? `<span class="chip o">${ingat.length}</span>` : ""}</div>
+    ${ingat.length ? `<div class="list">${ingat.map(s => { const sw = siswaById(s.siswaId); return sw ? `<div class="item">${ava(sw, 38)}<span class="tx"><b>${esc(sw.nama)}</b><small>${esc((s.tindakan || [])[0] || "Percakapan lanjutan")}${s.target ? " · " + esc(s.target) : ""} · <b style="display:inline;color:${s.fu.tgl < tglLokal() ? "var(--merah)" : "var(--pri)"}">${s.fu.tgl < tglLokal() ? "terlewat " + kapan(s.fu.tgl) : s.fu.tgl === tglLokal() ? "hari ini" : "besok"}</b></small></span><button class="tombol kecil p2" data-act="fuSelesai" data-sid="${s.id}">${ic("centang", "s")}Selesai</button></div>` : ""; }).join("")}</div>` : `<p class="kosong">Tidak ada tindak lanjut untuk hari ini.</p>`}</section>
+
+  <section class="kartu"><h2>🌿 Taman kelas</h2><p class="sub">Setiap obrolan menyiram tanaman ananda. Ketuk untuk membuka.</p>
+    <div class="taman">${db.siswa.map(s => { const t = tanaman(s.id), f = perhatian(s.id).length || db.sesi.some(x => x.siswaId === s.id && x.alert && x.alert.status !== "CLOSED"); return `<button class="bunga ${t.layu ? "layu" : ""}" data-act="profil" data-id="${s.id}" title="${esc(s.nama)}: ${t.t}"><span class="e">${t.e}</span><small>${esc(panggil(s.nama))}</small>${f ? `<span class="tn">!</span>` : t.air ? `<span class="air">💧</span>` : ""}</button>`; }).join("")}</div>
+    <div class="legT"><span>🌰 belum pernah</span><span>🌱 perlu disiram</span><span>🌷 tumbuh</span><span>🌸 mekar</span><span>🌻 mekar penuh</span><span style="color:var(--merah)">● perlu perhatian</span></div></section>
+
+  ${flag.length ? `<section class="kartu"><h2>Perlu perhatian</h2><p class="sub">Tanda lembut dari pola catatan, bukan diagnosis</p><div class="list" style="margin-top:8px">
+    ${flag.map(({ s, r }) => `<button class="item" data-act="profil" data-id="${s.id}">${ava(s, 38)}<span class="tx"><b>${esc(s.nama)}</b><small>${r.map(esc).join(" · ")}</small></span>${ic("kanan", "s")}</button>`).join("")}</div></section>` : ""}
+
+  <section class="kartu"><h2>Cuaca hati kelas</h2><p class="sub">Mood akhir dari ${minggu.length} obrolan 7 hari terakhir</p>
+    ${minggu.length ? `<div class="cuaca">${dist.map((v, i) => v ? `<i style="flex:${v};background:${MOOD[i + 1].w}" title="${MOOD[i + 1].t}: ${v}"></i>` : "").join("")}</div>
+    <div class="leg">${dist.map((v, i) => v ? `<span><i class="dot" style="background:${MOOD[i + 1].w}"></i>${MOOD[i + 1].e} ${MOOD[i + 1].t} (${v})</span>` : "").join("")}</div>` : `<p class="kosong">Belum ada obrolan minggu ini.</p>`}</section>${KAKI}`;
+};
+
+/* ---------- Daftar siswa ---------- */
+VIEW.siswa = () => {
+  const q = (V.q || "").toLowerCase(), sudah = sudahDisapaBulanIni(), ls = db.siswa.filter(s => s.nama.toLowerCase().includes(q));
+  return `<section><div class="kep"><div><h2 style="font-size:21px">Siswa</h2><p class="sub">${db.siswa.length} anak · ${sudah.size} sudah disapa bulan ini</p></div><button class="tombol kecil p2" data-go="atur">Kelola</button></div>
+    <div class="cari"><svg class="i"><use href="#i-cari"/></svg><input class="isian" id="cariSiswa" placeholder="Cari nama…" value="${esc(V.q || "")}"></div></section>
+    ${ls.length ? `<section class="gridS">${ls.map(s => { const t = terakhir(s.id), f = perhatian(s.id), tn = tanaman(s.id); return `<button class="sis" data-act="profil" data-id="${s.id}">
+      <span class="baris" style="justify-content:space-between">${ava(s)}<span style="font-size:26px" title="${tn.t}">${tn.e}</span></span>
+      <span><b>${esc(s.nama)}</b><br><small>${t ? `Terakhir ${kapan(t.tgl)} · ${MOOD[md(t)].e} · ${sesiSiswa(s.id).length} obrolan` : "Belum pernah disapa"}</small></span>
+      ${f.length ? `<span class="chip r">Perlu perhatian</span>` : sudah.has(s.id) ? `<span class="chip t">✓ Bulan ini</span>` : `<span class="chip g">Belum bulan ini</span>`}</button>`; }).join("")}</section>`
+    : `<p class="kosong">${db.siswa.length ? "Nama tidak ditemukan." : "Belum ada siswa. Tambahkan di menu Atur."}</p>`}`;
+};
+
+/* ---------- Profil anak ---------- */
+function grafikMood(ss) {
+  if (ss.length < 2) return `<p class="mut">Grafik muncul setelah 2 obrolan.</p>`;
+  const W = 640, H = 160, p = 26, x = i => p + i * (W - 2 * p) / (ss.length - 1), y = m => H - p - (m - 1) * (H - 2 * p) / 4;
+  const garis = ss.map((s, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(md(s)).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H + 18}" style="width:100%;height:auto">${[1, 3, 5].map(m => `<line x1="${p}" x2="${W - p}" y1="${y(m)}" y2="${y(m)}" stroke="#EEF1F6"/>`).join("")}
+    ${ss.map((s, i) => s.moodAwal && s.moodAkhir && s.moodAwal !== s.moodAkhir ? `<line x1="${x(i)}" x2="${x(i)}" y1="${y(s.moodAwal)}" y2="${y(s.moodAkhir)}" stroke="${s.moodAkhir > s.moodAwal ? "#22A06B" : "#E5484D"}" stroke-width="3" stroke-dasharray="3 4"/><circle cx="${x(i)}" cy="${y(s.moodAwal)}" r="5" fill="#fff" stroke="#94A3B8" stroke-width="2"/>` : "").join("")}
+    <path d="${garis}" fill="none" stroke="#1D2B5C" stroke-width="3" stroke-linejoin="round"/>
+    ${ss.map((s, i) => `<circle cx="${x(i)}" cy="${y(md(s))}" r="7.5" fill="${MOOD[md(s)].w}" stroke="#fff" stroke-width="2.5"><title>${fmtPendek(s.tgl)}: ${s.moodAwal ? MOOD[s.moodAwal].t + " → " : ""}${MOOD[md(s)].t}</title></circle>`).join("")}
+    ${ss.map((s, i) => (i === 0 || i === ss.length - 1 || ss.length <= 8) ? `<text x="${x(i)}" y="${H + 12}" text-anchor="middle" font-size="12" fill="#6A7390">${fmtPendek(s.tgl)}</text>` : "").join("")}</svg>
+    <div class="leg"><span><i class="dot" style="border:2px solid #94A3B8;background:#fff"></i>mood awal</span><span><i class="dot" style="background:#1D2B5C"></i>mood akhir</span><span>garis hijau: hati membaik setelah ngobrol</span></div>`;
+}
+VIEW.profil = () => {
+  const s = siswaById(V.id); if (!s) return VIEW.siswa();
+  const ss = sesiSiswa(s.id), lanj = pertanyaanLanjutan(s.id), f = perhatian(s.id), tn = tanaman(s.id), al = ss.filter(x => x.alert);
+  const kek = hitung(ss.flatMap(x => x.kekuatan || [])), top = hitung(ss.flatMap(x => x.topik || [])), mx = kek[0] ? kek[0][1] : 1;
+  const naik = ss.filter(x => x.moodAwal && x.moodAkhir && x.moodAkhir > x.moodAwal).length;
+  return `<button class="tombol kecil lite" data-go="siswa">${ic("kiri", "s")}Siswa</button>
+  <section class="kartu"><div class="hari">${ava(s, 60)}<div style="flex:1"><h1 style="font-size:22px">${esc(s.nama)}</h1><p class="mut">${ss.length} obrolan${ss.length ? ` · terakhir ${kapan(ss[ss.length - 1].tgl)}` : ""}</p></div><span style="font-size:44px" title="${tn.t}">${tn.e}</span></div>
+    ${f.length ? `<div class="baris" style="margin-top:12px">${f.map(r => `<span class="chip r">${esc(r)}</span>`).join("")}</div>` : ""}
+    <div class="grid2" style="margin-top:14px"><button class="tombol" data-act="mulai" data-id="${s.id}">🎲 Mulai ngobrol</button><button class="tombol p2" data-act="cepat" data-id="${s.id}">${ic("kilat", "s")}Sapa cepat</button></div></section>
+  ${al.length ? `<section class="kartu alertK"><h2>🚨 Alert card</h2><div class="list" style="margin-top:8px">${al.map(x => `<div class="item"><span class="dot" style="background:${(PRIOR.find(p => p[0] === x.alert.prioritas) || PRIOR[1])[1]};width:12px;height:12px"></span><span class="tx"><b>${esc(x.alert.isu)}</b><small>${fmtPendek(x.tgl)} · prioritas ${esc(x.alert.prioritas)}${x.alert.oleh && x.alert.oleh.length ? " · " + esc(x.alert.oleh.join(", ")) : ""}</small></span><button class="status ${x.alert.status.split(" ")[0]}" data-act="status" data-sid="${x.id}">${x.alert.status}</button></div>`).join("")}</div></section>` : ""}
+  ${lanj ? `<section class="lanjut"><b>Pemantik untuk obrolan berikutnya</b><p style="margin-top:6px;font-weight:700;font-style:italic">${esc(lanj.teks)}</p></section>` : ""}
+  <section class="kartu"><h2>Perjalanan hati</h2><p class="sub">${naik ? `Hati ananda membaik setelah ${naik} dari ${ss.length} obrolan 💚` : "Mood awal dan akhir di setiap obrolan"}</p><div style="margin-top:10px">${grafikMood(ss)}</div></section>
+  <section class="kartu"><h2>Peta potensi & kekuatan</h2><p class="sub">Kekuatan yang paling sering terlihat</p>
+    ${kek.length ? kek.slice(0, 6).map(([k, v]) => `<div class="bar"><span class="t">${esc(k)}</span><span class="b"><i style="width:${v / mx * 100}%"></i></span><span class="n">${v}×</span></div>`).join("") : `<p class="kosong">Belum ada catatan kekuatan.</p>`}
+    ${top.length ? `<p class="lbl" style="margin-top:16px">Topik yang sering muncul</p><div class="chips">${top.slice(0, 6).map(([k, v]) => `<span class="chip b">${(TOPIK.find(t => t[0] === k) || [0, ""])[1]} ${esc(k)} · ${v}</span>`).join("")}</div>` : ""}
+    <div class="grid2" style="margin-top:16px"><button class="tombol lite" data-act="apresiasi" data-id="${s.id}" ${kek.length ? "" : "disabled"}>${ic("hati", "s")}Kartu apresiasi</button><button class="tombol lite" data-act="rapor" data-id="${s.id}" ${ss.length ? "" : "disabled"}>${ic("dok", "s")}Draf catatan rapor</button></div></section>
+  <section class="kartu"><h2>Riwayat jurnal</h2><div style="margin-top:12px">${ss.length ? ss.slice().reverse().map(kartuRiwayat).join("") : `<p class="kosong">Belum ada obrolan.</p>`}</div></section>`;
+};
+function kartuRiwayat(x) {
+  const r = [["Mood", x.moodAwal ? `${MOOD[x.moodAwal].e} ${MOOD[x.moodAwal].t} → ${MOOD[md(x)].e} ${MOOD[md(x)].t}` : `${MOOD[md(x)].e} ${MOOD[md(x)].t}`],
+    ["Kartu obrolan", x.pertanyaan && `${x.seri && DEK[x.seri] ? DEK[x.seri].ik + " " : ""}${esc(x.pertanyaan)}`], ["Ringkasan cerita", x.catatan && esc(x.catatan)], ["Kalimat ananda", x.kutipan && `<i>“${esc(x.kutipan)}”</i>`],
+    ["Topik", [...(x.topik || []), ...(x.topikLain ? [x.topikLain] : [])].map(esc).join(", ")], ["Insight · yang terlihat", x.fakta && esc(x.fakta)], ["Insight · yang dirasakan", x.tafsir && esc(x.tafsir)],
+    ["Potensi & kekuatan", (x.kekuatan || []).map(esc).join(", ")], ["Sedang diperjuangkan", (x.kebutuhan || []).map(esc).join(", ")],
+    ["Rencana tindak lanjut", [(x.tindakan || []).map(esc).join(", "), x.target && "Target: " + esc(x.target)].filter(Boolean).join(" — ")],
+    ["Alert card", x.alert && `${esc(x.alert.isu)} (prioritas ${esc(x.alert.prioritas)}, ${x.alert.status})`]].filter(a => a[1]);
+  return `<details class="ses"><summary><span style="font-size:22px">${MOOD[md(x)].e}</span><span style="flex:1">${fmtTgl(x.tgl, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}<br><small class="mut" style="font-weight:600">${x.jenis === "cepat" ? "Sapa cepat" : `Obrolan${x.durasi ? " · " + x.durasi + " menit" : ""}${x.seri && DEK[x.seri] ? " · seri " + DEK[x.seri].n.toLowerCase() : ""}`}</small></span>${x.alert ? "🚨" : ""}${ic("kanan", "s")}</summary>
+    <dl class="isi">${r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></details>`;
+}
+
+/* ---------- Pilih anak ---------- */
+VIEW.pilih = () => {
+  if (!db.siswa.length) return VIEW.beranda();
+  const c = siapaHariIni();
+  return `<section><h2 style="font-size:21px">Mulai ngobrol</h2><p class="sub">Urutan: yang paling lama belum disapa ada di atas</p></section>
+  ${S ? `<section class="kartu" style="border-color:var(--amber)"><div class="hari">${ava(siswaById(S.d.siswaId))}<div style="flex:1"><b>Lanjutkan obrolan ${esc(siswaById(S.d.siswaId).nama)}</b><div class="alasan">Langkah ${S.step + 1} dari 6</div></div><button class="tombol kecil kn" data-act="lanjutDraf">Lanjutkan</button></div></section>` : ""}
+  <section class="kartu"><div class="list">${c.map(({ s, t }) => `<div class="item">${ava(s, 40)}<span class="tx"><b>${esc(s.nama)}</b><small>${t ? "Terakhir " + kapan(t.tgl) : "Belum pernah disapa"}</small></span><button class="tombol kecil p2" data-act="cepat" data-id="${s.id}" title="Sapa cepat">${ic("kilat", "s")}</button><button class="tombol kecil" data-act="mulai" data-id="${s.id}">🎲 Ngobrol</button></div>`).join("")}</div></section>`;
+};
+
+/* ---------- Obrolan: Conversation Deck + Teacher Journal ---------- */
+const sesiBaru = id => ({ step: 0, mulai: Date.now(), kartu: { seri: null, idx: -1, balik: false, sisi: -1 },
+  d: { id: uid(), siswaId: id, tgl: tglLokal(), jenis: "lengkap", moodAwal: 0, moodAkhir: 0, seri: "", pertanyaan: "", catatan: "", kutipan: "", topik: [], topikLain: "", fakta: "", tafsir: "", kekuatan: [], kebutuhan: [], tindakan: [], target: "", fuPilih: "", adaAlert: false, alert: { isu: "", prioritas: "Sedang", oleh: [], target: "", status: "OPEN" } } });
+const adaMic = "webkitSpeechRecognition" in window || "SpeechRecognition" in window;
+const chips = (opsi, key, max = 0) => `<div class="chips" data-chips="${key}" data-max="${max}">${opsi.map(o => { const [v, e] = Array.isArray(o) ? o : [o, ""]; const on = S.d[key].includes(v); return `<button type="button" data-v="${esc(v)}" aria-pressed="${on}" ${max && !on && S.d[key].length >= max ? "disabled" : ""}>${e ? e + " " : ""}${esc(v)}</button>`; }).join("")}</div>`;
+const area = (k, label, ph = "", rows = 3, ket = "") => `<div><div class="lblr"><label class="lbl" for="f-${k}">${label}</label>${adaMic ? `<button type="button" class="mic" data-mic="${k}">${ic("mic", "s")}Dikte</button>` : ""}</div>${ket ? `<p class="ket">${ket}</p>` : ""}<textarea class="isian" id="f-${k}" data-f="${k}" rows="${rows}" placeholder="${esc(ph)}">${esc(S.d[k])}</textarea></div>`;
+const JUDUL = ["Mood awal", "Kartu obrolan", "Mood akhir", "Ringkasan cerita & insight", "Potensi & kekuatan", "Rencana tindak lanjut"];
+const pilihMood = (k, judul) => `<div class="mood">${[1, 2, 3, 4, 5].map(m => `<button data-act="mood" data-k="${k}" data-m="${m}" aria-pressed="${S.d[k] === m}"><span>${MOOD[m].e}</span>${MOOD[m].t}</button>`).join("")}</div>
+  <button class="tombol p2 lebar" style="margin-top:14px" data-act="modeAnak" data-k="${k}" data-j="${esc(judul)}">🧒 Serahkan ke ananda untuk memilih sendiri</button>`;
+const fmtDurasi = ms => { const d = Math.floor(ms / 1000); return `${String(Math.floor(d / 60)).padStart(2, "0")}:${String(d % 60).padStart(2, "0")}`; };
+VIEW.sesi = () => {
+  const s = siswaById(S.d.siswaId), st = S.step, jurnal = st >= 3;
+  const kep = `<div class="baris" style="justify-content:space-between;margin-bottom:12px"><span class="baris" style="gap:10px">${ava(s, 36)}<b>${esc(s.nama)}</b></span><button class="tombol kecil lite" data-act="tunda">Simpan & keluar</button></div>
+    <div class="lang">${JUDUL.map((_, i) => `<i class="${i <= st ? "on" : ""}"></i>`).join("")}</div>
+    <div class="tahap"><span>${jurnal ? `📝 Teacher Journal · ${st - 2} dari 3 · ±3 menit` : `💬 Conversation Deck · ${st + 1} dari 3`}</span><span class="waktu">⏱ <span id="jam">${fmtDurasi(Date.now() - S.mulai)}</span></span></div><h2 class="judulS">${JUDUL[st]}</h2>`;
+  let isi = "", bisa = true, lanjutT = "Lanjut";
+  if (st === 0) {
+    isi = `<p class="mut" style="margin:-8px 0 14px">“Hari ini kamu merasa bagaimana?”</p>${pilihMood("moodAwal", "Hari ini kamu merasa bagaimana?")}`;
+    bisa = !!S.d.moodAwal; lanjutT = "Lempar dadu";
+  } else if (st === 1) {
+    const lanj = pertanyaanLanjutan(s.id), k = S.kartu;
+    isi = `${lanj ? `<div class="lanjut" style="margin-bottom:14px"><b>Lanjutan obrolan lalu (${kapan(lanj.dari.tgl)})</b><p style="margin-top:6px;font-weight:700;font-style:italic">${esc(lanj.teks)}</p><button class="tombol kecil lite" style="margin-top:10px" data-act="pakaiLanjutan">Pakai sebagai pembuka</button></div>` : ""}
+      <div class="panggung"><div class="adegan" id="adegan" data-act="lempar" title="Lempar dadu"><div class="dadu" id="dadu" ${k.sisi >= 0 ? `style="transform:rotateX(${ROT[k.sisi][0] - 14}deg) rotateY(${ROT[k.sisi][1] + 16}deg)"` : ""}>
+        ${SISI.map((x, i) => x === "bebas" ? `<div class="sisi s${i + 1}" style="color:var(--navy)"><div><span class="e">🌟</span><b>BEBAS</b></div></div>` : `<div class="sisi s${i + 1}" style="color:${DEK[x].w}"><div><span class="e">${DEK[x].ik}</span><b>${DEK[x].n}</b></div></div>`).join("")}
+      </div></div><div class="bayang"></div>
+      <button class="tombol kn" data-act="lempar">🎲 ${k.sisi >= 0 ? "Lempar lagi" : "Lempar dadu"}</button></div>
+      <p class="petunjuk" style="margin-top:14px">atau pilih seri kartu:</p>
+      <div class="seri">${SERI.map(x => `<button data-act="seri" data-s="${x}" aria-pressed="${k.seri === x}" style="background:${DEK[x].w}"><span>${DEK[x].ik}</span>${DEK[x].n}</button>`).join("")}</div>
+      <div id="dek"></div>
+      <div class="tips" style="margin-top:12px">💡 <span>Jangan menyela. Biarkan siswa bercerita. Pahami, dukung, dampingi, doakan.</span></div>`;
+    lanjutT = "Selesai ngobrol";
+  } else if (st === 2) {
+    isi = `<p class="mut" style="margin:-8px 0 14px">“Setelah kita ngobrol, sekarang perasaanmu bagaimana?”</p>${pilihMood("moodAkhir", "Setelah ngobrol, sekarang perasaanmu bagaimana?")}
+      ${S.d.moodAkhir && S.d.moodAwal ? `<div class="perub" style="margin-top:16px"><span>${MOOD[S.d.moodAwal].e}</span>→<span>${MOOD[S.d.moodAkhir].e}</span><small style="font-weight:700;color:${S.d.moodAkhir > S.d.moodAwal ? "var(--m5)" : S.d.moodAkhir < S.d.moodAwal ? "var(--m1)" : "var(--redup)"}">${S.d.moodAkhir > S.d.moodAwal ? "Hati ananda membaik 💚" : S.d.moodAkhir < S.d.moodAwal ? "Perlu perhatian lebih" : "Tetap stabil"}</small></div>` : ""}`;
+    bisa = !!S.d.moodAkhir; lanjutT = "Isi jurnal";
+  } else if (st === 3) {
+    isi = `<div class="ruang"><div><span class="bag">A · Topik yang dibicarakan</span>${chips(TOPIK, "topik")}<input class="isian" style="margin-top:8px" data-f="topikLain" placeholder="Lainnya…" value="${esc(S.d.topikLain)}"></div>
+      <div><span class="bag">B · Ringkasan cerita hari ini</span>${area("catatan", "Hal-hal penting yang diceritakan siswa", "Tulis atau tekan Dikte lalu bicara…", 3)}<div style="margin-top:10px">${area("kutipan", "Kalimat ananda yang penting (apa adanya)", 'Contoh: "Aku takut salah kalau maju ke depan."', 2)}</div></div>
+      <div class="fakta"><span class="bag">C · Insight guru</span><p class="peringatan">Pisahkan yang saya lihat (fakta) dari yang saya rasakan (tafsiran)</p><div class="ruang">
+        ${area("fakta", "Yang saya lihat", "", 2, 'Contoh: "Menunduk saat ditanya", "Bercerita sambil tersenyum".')}
+        ${area("tafsir", "Yang saya rasakan", "", 2, 'Contoh: "Sepertinya ia sedang kurang percaya diri".')}</div></div></div>`;
+  } else if (st === 4) {
+    isi = `<div class="ruang"><div><span class="bag">D · Potensi & kekuatan siswa</span><p class="ket">Pilih maksimal 3</p>${chips(KEKUATAN, "kekuatan", 3)}</div>
+      <div><span class="bag">E · Sedang diperjuangkan / perlu dukungan</span>${chips(KEBUTUHAN, "kebutuhan")}</div></div>`;
+  } else if (st === 5) {
+    const a = S.d.alert;
+    isi = `<div class="ruang"><div><span class="bag">F · Rencana tindak lanjut</span>${chips(TINDAKAN, "tindakan")}</div>
+      <div><label class="lbl">Target / rencana berikutnya</label><input class="isian" data-f="target" placeholder="Contoh: Berani bertanya 1× di setiap pelajaran" value="${esc(S.d.target)}"><p class="ket" style="margin-top:6px">Target ini otomatis jadi pembuka obrolan berikutnya.</p></div>
+      <div><p class="lbl">Ingatkan saya</p><div class="chips">${FU.map(([t, n]) => `<button type="button" data-act="fu" data-v="${t}" aria-pressed="${S.d.fuPilih === t}">${t}${n ? `<small style="font-weight:600;opacity:.7"> · ${fmtPendek(tambahHari(tglLokal(), n))}</small>` : ""}</button>`).join("")}</div></div>
+      <div class="alertBox"><label class="saklar"><input type="checkbox" data-act="alertSaklar" ${S.d.adaAlert ? "checked" : ""}><span class="judulA">🚨 Buat Alert Card <small class="mut" style="font-weight:600">(jika diperlukan)</small></span></label>
+        ${S.d.adaAlert ? `<div class="ruang" style="margin-top:14px">
+          <div><label class="lbl">Masalah / isu</label><input class="isian" data-fa="isu" value="${esc(a.isu)}" placeholder="Contoh: Sering menyendiri saat istirahat"></div>
+          <div><p class="lbl">Prioritas</p><div class="pri">${PRIOR.map(([p, w]) => `<button type="button" data-act="prior" data-v="${p}" aria-pressed="${a.prioritas === p}"><i class="dot" style="background:${w}"></i>${p}</button>`).join("")}</div></div>
+          <div><p class="lbl">Perlu diketahui oleh</p><div class="chips" data-alertoleh="1">${PIHAK.map(p => `<button type="button" data-v="${p}" aria-pressed="${a.oleh.includes(p)}">${p}</button>`).join("")}</div></div>
+          <div><label class="lbl">Target penyelesaian</label><input class="isian" type="date" data-fa="target" value="${esc(a.target)}"></div>
+          <div><p class="lbl">Status</p><div class="pri">${STATUS.map(x => `<button type="button" data-act="astat" data-v="${x}" aria-pressed="${a.status === x}">${x}</button>`).join("")}</div></div></div>` : ""}</div>
+      <p class="mut" style="text-align:center">🔒 Jurnal ini bersifat rahasia dan hanya untuk pendampingan terbaik bagi siswa.</p></div>`;
+    bisa = !S.d.adaAlert || !!S.d.alert.isu.trim(); lanjutT = "Simpan jurnal";
+  }
+  const mk = st >= 2 ? S.d.moodAkhir : S.d.moodAwal;
+  const tint = mk && st !== 1 ? `style="background:linear-gradient(180deg,color-mix(in srgb,${MOOD[mk].w} 13%,#fff),#fff 240px)"` : "";
+  return `<section class="kartu kartuSesi" ${tint}>${kep}${isi}<div class="navS"><button class="balik" data-act="mundur">${st ? "Kembali" : "Batal"}</button><button class="tombol" data-act="maju" ${bisa ? "" : "disabled"}>${lanjutT}${ic("kanan", "s")}</button></div></section>`;
+};
+setInterval(() => { const j = document.getElementById("jam"); if (j && S) j.textContent = fmtDurasi(Date.now() - S.mulai); }, 1000);
+
+/* dadu & kartu */
+function lemparDadu() {
+  const ad = $("#adegan"), da = $("#dadu"); if (!ad || da.dataset.jalan) return;
+  const i = Math.floor(Math.random() * 6), putX = 720 + 360 * Math.floor(Math.random() * 2), putY = 720 + 360 * Math.floor(Math.random() * 2);
+  da.dataset.jalan = 1; getar([8, 40, 8, 40, 8]);
+  da.style.transform = `rotateX(${ROT[i][0] - 14 + putX}deg) rotateY(${ROT[i][1] + 16 + putY}deg)`;
+  ad.classList.remove("lempar"); void ad.offsetWidth; ad.classList.add("lempar");
+  setTimeout(() => {
+    S.kartu.sisi = i; getar([20, 30, 20]);
+    if (SISI[i] === "bebas") { S.kartu.seri = null; simpanDraf(); render(); toast("🌟 BEBAS! Ananda boleh memilih seri sendiri"); return; }
+    ambilKartu(SISI[i]); render(); toast(`🎲 Dadu berhenti di ${DEK[SISI[i]].n}`);
+    const dk = $("#dek"); dk && dk.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 1450);
+}
+function ambilKartu(seri) { const n = DEK[seri].k.length; let i; do i = Math.floor(Math.random() * n); while (n > 1 && seri === S.kartu.seri && i === S.kartu.idx); S.kartu = { ...S.kartu, seri, idx: i, balik: false, masuk: true }; simpanDraf(); }
+const HATI = { emosi: "❤️", hidup: "💚", pilih: "💙", skenario: "💜", harapan: "🧡" };
+function isiKartu(seri, i) {
+  const k = DEK[seri].k[i];
+  if (seri === "pilih") return `<span class="ht">Lebih suka…</span><div class="vs"><div><span>${k[0]}</span>${esc(k[1])}</div><i>atau</i><div><span>${k[2]}</span>${esc(k[3])}?</div></div><span class="ht">${HATI[seri]}</span>`;
+  return `<div class="ilus">${k[1]}</div><h3>${esc(k[0])}</h3><p>${esc(k[2])}</p><span class="ht">${HATI[seri]}</span>`;
+}
+function siapkanKartu() {
+  const el = $("#dek"); if (!el) return;
+  const k = S.kartu;
+  if (!k.seri) { el.innerHTML = `<p class="kosong">${k.sisi >= 0 ? "Ananda boleh memilih salah satu seri di atas 👆" : "Lempar dadu, atau pilih seri kartu di atas."}</p>`; return; }
+  const c = DEK[k.seri], q = teksKartu(k.seri, k.idx);
+  el.innerHTML = `<p class="petunjuk">👆 Ketuk untuk membuka · 👈 geser untuk kartu lain</p><div class="dek" style="color:${c.w}"><i class="blkg b2"></i><i class="blkg b1"></i><div class="geser ${k.masuk ? "masuk" : ""}" id="geser"><div class="kartuP ${k.balik ? "balik" : ""}">
+      <div class="muka dpn" style="border-color:${c.w}"><div><div style="font-size:30px">⭐</div><div class="logoK">ONE DAY<br><em>ONE STUDENT</em></div><span class="sr" style="background:${c.w}">${c.ik} ${c.n}</span><small>${c.d} · ketuk untuk membuka</small></div></div>
+      <div class="muka blk">${isiKartu(k.seri, k.idx)}</div></div></div></div>
+    <div class="baris" style="justify-content:center"><button class="tombol kecil lite" data-act="kartuLain">↻ Kartu lain</button>${k.balik ? `<button class="tombol kecil" data-act="pakaiKartu">${S.d.pertanyaan === q ? "✓ Dipakai" : "Pakai kartu ini"}</button>` : ""}</div>
+    ${k.balik ? `<div class="gali" style="margin-top:14px"><b>Kalimat penggali</b><ul>${GALI.map(g => `<li>${g}</li>`).join("")}</ul></div>` : ""}`;
+  S.kartu.masuk = false;
+  pasangGeser($("#geser"));
+}
+// Geser kartu: seret ke samping untuk kartu berikutnya, ketuk untuk membalik.
+function pasangGeser(g) {
+  let x0 = null, dx = 0;
+  g.addEventListener("pointerdown", e => { x0 = e.clientX; dx = 0; g.setPointerCapture(e.pointerId); g.style.transition = "none"; });
+  g.addEventListener("pointermove", e => { if (x0 === null) return; dx = e.clientX - x0; g.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; });
+  const lepas = () => {
+    if (x0 === null) return; x0 = null; g.style.transition = "";
+    if (Math.abs(dx) > 90) return buang(g, dx > 0 ? 1 : -1);
+    g.style.transform = ""; if (Math.abs(dx) < 6) balikKartu();
+  };
+  g.addEventListener("pointerup", lepas); g.addEventListener("pointercancel", lepas);
+}
+function buang(g, arah) { getar(15); g.classList.add("terbang"); g.style.transform = `translateX(${arah * 600}px) rotate(${arah * 30}deg)`; g.style.opacity = 0; setTimeout(() => { ambilKartu(S.kartu.seri); siapkanKartu(); }, 300); }
+function balikKartu() { getar(10); S.kartu.balik = !S.kartu.balik; $(".kartuP").classList.toggle("balik", S.kartu.balik); simpanDraf(); setTimeout(siapkanKartu, 620); }
+
+/* ringkasan otomatis — memuat semua isian jurnal */
+function ringkasan(x) {
+  const nm = panggil(siswaById(x.siswaId).nama), p = [];
+  p.push(x.moodAwal ? `<b>${esc(nm)}</b> datang dengan perasaan <b>${MOOD[x.moodAwal].t.toLowerCase()}</b> ${MOOD[x.moodAwal].e} dan selesai dengan perasaan <b>${MOOD[md(x)].t.toLowerCase()}</b> ${MOOD[md(x)].e}${md(x) > x.moodAwal ? " — hatinya membaik setelah ngobrol." : "."}${x.durasi ? ` Obrolan berlangsung ±${x.durasi} menit.` : ""}` : `<b>${esc(nm)}</b> dalam kondisi <b>${MOOD[md(x)].t.toLowerCase()}</b> ${MOOD[md(x)].e}.`);
+  if (x.pertanyaan) p.push(`Kartu obrolan${x.seri && DEK[x.seri] ? ` seri <b>${DEK[x.seri].n.toLowerCase()}</b>` : ""}: <i>“${esc(x.pertanyaan)}”</i>`);
+  const tp = [...(x.topik || []), ...(x.topikLain ? [x.topikLain] : [])];
+  if (x.catatan || tp.length) p.push(`${tp.length ? `Topik yang dibicarakan: <b>${esc(tp.join(", ").toLowerCase())}</b>. ` : ""}${x.catatan ? esc(x.catatan) : ""}${x.kutipan ? ` Ananda sempat berkata, <i>“${esc(x.kutipan)}”</i>` : ""}`);
+  if (x.fakta || x.tafsir) p.push(`${x.fakta ? `Yang terlihat: ${esc(x.fakta)} ` : ""}${x.tafsir ? `Yang guru rasakan: <i>${esc(x.tafsir)}</i>` : ""}`);
+  const keb = (x.kebutuhan || []).filter(k => k !== "Tidak ada hal khusus");
+  if ((x.kekuatan || []).length || keb.length) p.push(`${(x.kekuatan || []).length ? `Potensi & kekuatan: <b>${esc(x.kekuatan.join(", ").toLowerCase())}</b>. ` : ""}${keb.length ? `Sedang diperjuangkan: <b>${esc(keb.join(", ").toLowerCase())}</b>.` : ""}`);
+  if ((x.tindakan || []).length || x.target) p.push(`Rencana tindak lanjut: ${esc((x.tindakan || []).join(", ").toLowerCase())}${x.target ? `${(x.tindakan || []).length ? ". " : ""}Target: ${esc(x.target)}` : ""}${x.fu && x.fu.tgl ? ` (diingatkan ${fmtTgl(x.fu.tgl, { weekday: "long", day: "numeric", month: "short" })})` : ""}.`);
+  if (x.alert) p.push(`🚨 <b>Alert card</b>: ${esc(x.alert.isu)} — prioritas ${esc(x.alert.prioritas.toLowerCase())}${x.alert.oleh.length ? `, perlu diketahui ${esc(x.alert.oleh.join(", ").toLowerCase())}` : ""}${x.alert.target ? `, target ${fmtPendek(x.alert.target)}` : ""}. Status: ${x.alert.status}.`);
+  return p.map(t => `<p>${t}</p>`).join("");
+}
+VIEW.hasil = () => {
+  const x = db.sesi.find(s => s.id === V.sid), s = siswaById(x.siswaId), lanj = pertanyaanLanjutan(s.id);
+  return `<section class="kartu"><div class="baris" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px">
+    <div><span class="bag">Teacher Journal</span><h1 style="font-size:22px">Jurnal Percakapan</h1><p class="mut">Pertemuan ke-${sesiSiswa(s.id).filter(z => z.jenis === "lengkap").indexOf(x) + 1} · ${fmtTgl(x.tgl)}${x.durasi ? ` · ${x.durasi} menit` : ""}</p></div>
+    <div class="hari" style="gap:10px">${ava(s)}<div><b>${esc(s.nama)}</b><div class="mut">${x.moodAwal ? MOOD[x.moodAwal].e + " → " : ""}${MOOD[md(x)].e}</div></div></div></div>
+    <div class="ring">${ringkasan(x)}</div>
+    ${lanj ? `<div class="lanjut" style="margin-top:16px"><b>Pembuka obrolan berikutnya</b><p style="margin-top:6px;font-weight:700;font-style:italic">${esc(lanj.teks)}</p></div>` : ""}
+    <p class="mut" style="text-align:center;font-style:italic;margin-top:18px">🔒 Jurnal ini bersifat rahasia dan hanya untuk pendampingan terbaik bagi siswa.</p>
+    <div class="grid2 noprint" style="margin-top:18px"><button class="tombol lite" onclick="print()">${ic("cetak", "s")}Cetak / PDF</button><button class="tombol lite" data-act="apresiasi" data-id="${s.id}" ${(x.kekuatan || []).length ? "" : "disabled"}>${ic("hati", "s")}Kartu apresiasi</button></div>
+    <div class="grid2 noprint" style="margin-top:10px"><button class="tombol p2" data-act="profil" data-id="${s.id}">Perjalanan ${esc(panggil(s.nama))}</button><button class="tombol" data-go="beranda">Selesai</button></div></section>`;
+};
+
+/* ---------- Sapa cepat ---------- */
+VIEW.cepat = () => {
+  const s = siswaById(V.id), c = V.c;
+  return `<section class="kartu"><div class="baris" style="justify-content:space-between;margin-bottom:6px"><span class="baris" style="gap:10px">${ava(s, 36)}<b>${esc(s.nama)}</b></span><span class="chip b">${ic("kilat", "s")}Sapa cepat</span></div>
+    <h2 class="judulS">Bagaimana kabarmu hari ini?</h2>
+    <div class="mood">${[1, 2, 3, 4, 5].map(m => `<button data-act="cMood" data-m="${m}" aria-pressed="${c.mood === m}"><span>${MOOD[m].e}</span>${MOOD[m].t}</button>`).join("")}</div>
+    <div style="margin-top:16px"><label class="lbl">Satu catatan singkat</label><textarea class="isian" rows="2" data-c="catatan" placeholder="Contoh: Cerita senang karena adiknya lahir.">${esc(c.catatan)}</textarea></div>
+    <div style="margin-top:14px"><p class="lbl">Kekuatan yang terlihat (opsional)</p><div class="chips" data-cchips="kekuatan">${KEKUATAN.map(o => `<button type="button" data-v="${esc(o)}" aria-pressed="${c.kekuatan.includes(o)}">${esc(o)}</button>`).join("")}</div></div>
+    <div class="navS"><button class="balik" data-go="beranda">Batal</button><button class="tombol" data-act="cSimpan" ${c.mood ? "" : "disabled"}>${ic("centang", "s")}Simpan</button></div></section>`;
+};
+
+/* ---------- Pengaturan ---------- */
+VIEW.atur = () => `<section><h2 style="font-size:21px">Pengaturan</h2></section>
+  <section class="kartu ruang"><h2>Data kelas</h2>
+    <div class="grid2"><div><label class="lbl">Kelas</label><input class="isian" id="aKelas" value="${esc(db.kelas.nama)}" placeholder="mis. 5B"></div><div><label class="lbl">Nama wali kelas</label><input class="isian" id="aGuru" value="${esc(db.kelas.guru)}" placeholder="mis. Ustadz Deny"></div></div>
+    <div><label class="lbl">Sekolah</label><input class="isian" id="aSekolah" value="${esc(db.kelas.sekolah)}" placeholder="Nama sekolah"></div>
+    <div><label class="lbl">Daftar siswa</label><p class="ket">Satu nama per baris. Riwayat anak yang namanya tetap tidak akan hilang.</p><textarea class="isian" id="aSiswa" rows="8" placeholder="Aisyah Putri&#10;Muhammad Rafi&#10;…">${esc(db.siswa.map(s => s.nama).join("\n"))}</textarea></div>
+    <button class="tombol" data-act="simpanKelas">Simpan</button></section>
+  <section class="kartu ruang"><h2>${ic("gembok", "s")} Privasi & keamanan</h2>
+    <p class="mut">Jurnal ini bersifat rahasia. Semua catatan hanya tersimpan di perangkat ini dan tidak dikirim ke server mana pun. Pasang PIN agar orang lain yang memegang perangkat tidak bisa membukanya.</p>
+    <div class="baris">${db.pin ? `<span class="chip t">✓ PIN aktif</span><button class="tombol kecil lite" data-act="pinSet">Ganti PIN</button><button class="tombol kecil lite" data-act="pinHapus">Matikan PIN</button>` : `<button class="tombol kecil" data-act="pinSet">Pasang PIN 4 angka</button>`}</div></section>
+  <section class="kartu ruang"><h2>Cadangan</h2><p class="mut">Simpan file cadangan secara berkala, misalnya ke Google Drive pribadi, agar catatan tidak hilang saat ganti HP.</p>
+    <div class="baris"><button class="tombol kecil" data-act="ekspor">${ic("unduh", "s")}Unduh cadangan</button><label class="tombol kecil lite">Pulihkan dari file<input type="file" accept=".json,application/json" id="impor" hidden></label></div></section>
+  <section class="kartu ruang"><h2>Akun member</h2><p class="mut">Kamu masuk dengan akun Google member Digital Teacher Club. Keluar tidak menghapus catatan di perangkat ini.</p>
+    <div class="baris"><button class="tombol kecil lite" data-act="keluarMember">Keluar dari akun</button></div></section>
+  <section class="kartu ruang"><h2>Demo</h2><div class="baris"><button class="tombol kecil kn" data-act="contoh">Isi data contoh</button><button class="tombol kecil lite" style="color:var(--merah)" data-act="hapusSemua">Hapus semua data</button></div></section>${KAKI}`;
+
+/* ================= LAPISAN ================= */
+const lapis = h => { $("#lapis").innerHTML = h; };
+function modeAnak(k, judul) {
+  lapis(`<div class="anak"><button class="tutup" data-act="tutupLapis">Tutup</button><div><div style="font-size:15px;font-weight:700;color:var(--redup)">Halo, ${esc(panggil(siswaById(S.d.siswaId).nama))}! 👋</div>
+    <h2>${esc(judul)}</h2><div class="mood">${[1, 2, 3, 4, 5].map(m => `<button data-act="anakPilih" data-k="${k}" data-m="${m}"><span>${MOOD[m].e}</span>${MOOD[m].t}</button>`).join("")}</div></div></div>`);
+}
+function lembar(isi) { lapis(`<div class="lembar" data-act="tutupLuar"><div class="pn">${isi}</div></div>`); }
+function apresiasi(id) {
+  const s = siswaById(id), kek = hitung(sesiSiswa(id).flatMap(x => x.kekuatan || [])).slice(0, 3).map(x => x[0]);
+  const pesan = `Alhamdulillah, ananda ${panggil(s.nama)} menunjukkan sikap ${kek.join(", ").toLowerCase()} di kelas. Terima kasih Ayah Bunda atas doa dan pendampingannya di rumah.`;
+  lembar(`<h2>Kartu apresiasi</h2><p class="sub">Untuk dikirim ke orang tua. Hanya berisi kekuatan ananda.</p>
+    <label class="lbl" style="margin-top:14px">Pesan</label><textarea class="isian" id="apPesan" rows="3">${esc(pesan)}</textarea>
+    <canvas class="prev" id="apKanvas" width="1080" height="1350" style="margin-top:14px"></canvas>
+    <div class="grid2" style="margin-top:14px"><button class="tombol lite" data-act="tutupLapis">Tutup</button><button class="tombol" data-act="apBagikan">${ic("unduh", "s")}Simpan / Bagikan</button></div>`);
+  const gambar = () => gambarApresiasi($("#apKanvas"), s, kek, $("#apPesan").value);
+  $("#apPesan").addEventListener("input", gambar); document.fonts.ready.then(gambar); gambar();
+}
+function bungkus(x, t, maks) { const kata = t.split(/\s+/), b = []; let l = ""; for (const k of kata) { const c = l ? l + " " + k : k; if (x.measureText(c).width > maks && l) { b.push(l); l = k; } else l = c; } if (l) b.push(l); return b; }
+function gambarApresiasi(c, s, kek, pesan) {
+  const x = c.getContext("2d"), W = 1080, H = 1350, F = '"Plus Jakarta Sans", system-ui, sans-serif', FK = '"Baloo 2", "Plus Jakarta Sans", sans-serif';
+  x.fillStyle = "#1D2B5C"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "rgba(255,255,255,.08)"; for (let yy = 20; yy < H; yy += 36) for (let xx = 20; xx < W; xx += 36) { x.beginPath(); x.arc(xx, yy, 2.5, 0, 7); x.fill(); }
+  x.textAlign = "center"; x.font = `800 44px ${FK}`;
+  const a = "ONE DAY ", b = "ONE STUDENT", wa = x.measureText(a).width, wb = x.measureText(b).width, x0 = (W - wa - wb) / 2;
+  x.textAlign = "left"; x.fillStyle = "#fff"; x.fillText(a, x0, 100); x.fillStyle = "#F5B400"; x.fillText(b, x0 + wa, 100); x.textAlign = "center";
+  x.fillStyle = "#fff"; x.beginPath(); x.roundRect(70, 150, W - 140, H - 300, 44); x.fill();
+  x.strokeStyle = "#F5B400"; x.lineWidth = 8; x.beginPath(); x.roundRect(90, 170, W - 180, H - 340, 34); x.stroke();
+  x.font = "120px serif"; x.fillText("🌟", W / 2, 330);
+  x.fillStyle = "#6A7390"; x.font = `700 32px ${F}`; x.fillText("Kartu Apresiasi untuk Ananda", W / 2, 410);
+  x.fillStyle = "#1D2B5C"; let u = 80; x.font = `800 ${u}px ${FK}`; while (x.measureText(s.nama).width > W - 260 && u > 40) { u -= 4; x.font = `800 ${u}px ${FK}`; } x.fillText(s.nama, W / 2, 505);
+  let y = 595; x.font = `800 34px ${F}`;
+  const lebar = kek.map(k => x.measureText(k).width + 64), total = lebar.reduce((a, b) => a + b, 0) + (kek.length - 1) * 18; let xx = (W - total) / 2;
+  const warna = [["#DAF5F0", "#0F766E"], ["#FFF1C4", "#8A5A00"], ["#FFE3EC", "#B4235A"]];
+  kek.forEach((k, i) => { x.fillStyle = warna[i % 3][0]; x.beginPath(); x.roundRect(xx, y - 46, lebar[i], 66, 33); x.fill(); x.fillStyle = warna[i % 3][1]; x.fillText(k, xx + lebar[i] / 2, y); xx += lebar[i] + 18; });
+  x.fillStyle = "#17213A"; x.font = `600 36px ${F}`; y = 720; bungkus(x, pesan, W - 280).slice(0, 7).forEach(l => { x.fillText(l, W / 2, y); y += 54; });
+  x.fillStyle = "#6A7390"; x.font = `700 28px ${F}`; x.fillText(`${db.kelas.guru || "Wali kelas"}${db.kelas.nama ? " · Wali Kelas " + db.kelas.nama : ""}`, W / 2, H - 205);
+  x.font = `600 24px ${F}`; x.fillText(fmtTgl(tglLokal(), { day: "numeric", month: "long", year: "numeric" }) + (db.kelas.sekolah ? " · " + db.kelas.sekolah : ""), W / 2, H - 167);
+  x.fillStyle = "#B9C4E6"; x.font = `700 26px ${F}`; x.fillText("Setiap anak, cerita berharga", W / 2, H - 70);
+}
+function rapor(id) {
+  const s = siswaById(id), ss = sesiSiswa(id), nm = panggil(s.nama);
+  const kek = hitung(ss.flatMap(x => x.kekuatan || [])).slice(0, 3).map(x => x[0].toLowerCase());
+  const keb = hitung(ss.flatMap(x => x.kebutuhan || []).filter(k => k !== "Tidak ada hal khusus")).slice(0, 2).map(x => x[0].toLowerCase());
+  const naik = ss.filter(x => x.moodAwal && x.moodAkhir && x.moodAkhir > x.moodAwal).length, tg = [...ss].reverse().find(x => x.target);
+  const t = [`Selama semester ini, Ananda ${nm} menunjukkan perkembangan yang baik dalam keseharian di kelas.`,
+    kek.length ? `Kekuatan yang paling menonjol adalah sikap ${kek.join(", ")}.` : "",
+    keb.length ? `Ananda sedang terus belajar dalam hal ${keb.join(" dan ")}, dan kami mendampinginya dengan sabar.` : "",
+    naik >= 2 ? `Ananda semakin terbuka bercerita dan tampak lebih ceria setelah berdiskusi.` : "",
+    tg ? `Target yang sedang ananda perjuangkan: ${tg.target.trim().replace(/^./, c => c.toLowerCase()).replace(/[.\s]+$/, "")}.` : "",
+    `Semoga Allah senantiasa membimbing Ananda menjadi pribadi yang shalih/shalihah dan bermanfaat. Teruslah berkarya, Nak!`].filter(Boolean).join(" ");
+  lembar(`<h2>Draf catatan wali kelas</h2><p class="sub">Disusun dari ${ss.length} jurnal. Ini draf: baca dan sunting sebelum dipakai di rapor.</p>
+    <textarea class="isian" id="rpTeks" rows="9" style="margin-top:14px">${esc(t)}</textarea>
+    <div class="grid2" style="margin-top:14px"><button class="tombol lite" data-act="tutupLapis">Tutup</button><button class="tombol" data-act="rpSalin">Salin teks</button></div>`);
+}
+async function hashPin(p) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("odos:" + p)); return [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, "0")).join(""); }
+function layarPin(judul, cb) {
+  let isi = "";
+  const gambar = salah => lapis(`<div class="kunci"><div><div style="font-size:44px">⭐</div><h2>${judul}</h2>
+    <div class="pinT ${salah ? "goyang" : ""}">${[0, 1, 2, 3].map(i => `<i class="${i < isi.length ? "on" : ""}"></i>`).join("")}</div>
+    <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "⌫"].map(k => k === "" ? "<span></span>" : `<button data-pin="${k}">${k}</button>`).join("")}</div></div></div>`);
+  gambar();
+  $("#lapis").onclick = async e => {
+    const b = e.target.closest("[data-pin]"); if (!b) return;
+    const k = b.dataset.pin; isi = k === "⌫" ? isi.slice(0, -1) : (isi + k).slice(0, 4); getar(6);
+    if (isi.length === 4) { const ok = await cb(isi); if (ok === false) { isi = ""; getar([30, 40, 30]); gambar(true); return; } $("#lapis").onclick = null; return; }
+    gambar();
+  };
+}
+
+/* ================= PERAYAAN ================= */
+function konfeti(cv) {
+  const x = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, warna = ["#1D2B5C", "#F5B400", "#E5484D", "#3FA34D", "#2F7DE1", "#7C4DCC", "#F08A1C"];
+  const p = Array.from({ length: 150 }, () => ({ x: W / 2, y: H * .42, vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 4, r: Math.random() * 7 + 4, w: warna[Math.floor(Math.random() * 7)], a: Math.random() * 6, va: (Math.random() - .5) * .3 }));
+  let t = 0; (function lp() { x.clearRect(0, 0, W, H); p.forEach(q => { q.vy += .42; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.a += q.va; x.save(); x.translate(q.x, q.y); x.rotate(q.a); x.fillStyle = q.w; x.fillRect(-q.r / 2, -q.r / 4, q.r, q.r / 2); x.restore(); }); if (++t < 170) requestAnimationFrame(lp); })();
+}
+function rayakan(id, cepat, lalu) {
+  const s = siswaById(id), t = tanaman(id), n = beruntun();
+  getar([20, 60, 30]);
+  lapis(`<div class="rayakan"><canvas id="cvK"></canvas><div><div class="tumbuh">${t.e}</div><h2>${cepat ? "Terima kasih sudah menyapa" : "Tanaman"} ${esc(panggil(s.nama))}${cepat ? "!" : " tumbuh!"}</h2>
+    <p class="mut" style="margin-top:6px">${t.t} · ${sesiSiswa(id).length} obrolan${n ? ` · 🔥 ${n} hari beruntun` : ""}</p>
+    <button class="tombol" style="margin-top:22px" data-act="tutupRayakan">${cepat ? "Kembali ke beranda" : "Lihat jurnal"}</button></div></div>`);
+  konfeti($("#cvK")); window._lalu = lalu;
+}
+
+/* ================= DATA CONTOH (fiktif) ================= */
+function isiContoh() {
+  const nama = ["Aisyah Putri", "Muhammad Rafi", "Naura Salsabila", "Fathan Alfarizi", "Kenzo Pratama", "Hana Azzahra", "Zidan Maulana", "Alya Khairunnisa", "Bilal Ramadhan", "Syifa Nur Aini", "Umar Abdullah", "Keisha Amalia"];
+  db = { kelas: { nama: "5B", guru: "Ustadz Deny", sekolah: "SD Islam Contoh" }, siswa: nama.map(n => ({ id: uid(), nama: n })), sesi: [], pin: db.pin };
+  const pilih = (a, n) => [...a].sort(() => Math.random() - .5).slice(0, n);
+  const cat = ["Cerita senang karena tim futsalnya menang.", "Merasa kesal karena tidak diajak bermain saat istirahat.", "Bercerita tentang adiknya yang baru lahir.", "Khawatir nilai matematikanya turun.", "Senang karena sudah hafal surat An-Naba'.", "Ingin ikut lomba menggambar tingkat kota."];
+  const target = ["Berani bertanya 1× di setiap pelajaran", "Hafal surat Al-Mulk sebelum akhir bulan", "Datang sebelum bel masuk", "Mengajak Dafa bermain bersama", "Mengerjakan PR sebelum maghrib"];
+  db.siswa.forEach((s, i) => {
+    const jml = i === 11 ? 0 : i === 10 ? 1 : 2 + (i % 3);
+    for (let k = 0; k < jml; k++) {
+      const hari = 40 - k * 12 - (i % 5) * 2, tgl = tambahHari(tglLokal(), -Math.max(0, hari));
+      const awal = i === 1 ? 2 : 2 + ((i + k) % 3), akhir = i === 1 ? 2 : Math.min(5, awal + 1 + (k % 2));
+      const seri = SERI[(i + k) % 5], ki = k % DEK[seri].k.length, cepat = k % 3 === 2;
+      db.sesi.push({ id: uid(), siswaId: s.id, tgl, dibuat: Date.now() + k, jenis: cepat ? "cepat" : "lengkap", moodAwal: cepat ? 0 : awal, moodAkhir: akhir, durasi: cepat ? 0 : 6 + ((i + k) % 8), seri: cepat ? "" : seri, pertanyaan: cepat ? "" : teksKartu(seri, ki),
+        catatan: cat[(i + k) % cat.length], kutipan: k === 0 ? "Aku pengin dipercaya jadi ketua kelompok." : "", topik: i === 1 ? ["Teman", "Konflik"] : pilih(TOPIK.map(t => t[0]).filter(t => t !== "Konflik" && t !== "Keluarga"), 2), topikLain: "",
+        kekuatan: pilih(KEKUATAN.slice(0, 10), 2 + (k % 2)), kebutuhan: i === 1 ? ["Pertemanan", "Emosi"] : pilih(KEBUTUHAN.slice(0, 9), 1), fakta: k === 0 ? "Menatap mata saat bercerita, suara pelan di awal." : "", tafsir: k === 0 ? "Mulai nyaman, perlu waktu untuk terbuka." : "",
+        tindakan: ["Beri apresiasi", "Percakapan lanjutan"], target: target[(i + k) % target.length], fu: k === jml - 1 && i < 3 ? { tgl: tambahHari(tglLokal(), i - 1), selesai: false } : null,
+        alert: i === 1 && k === jml - 1 ? { isu: "Merasa dijauhi teman sekelompok", prioritas: "Sedang", oleh: ["Orang tua", "Guru BK"], target: tambahHari(tglLokal(), 7), status: "ON PROCESS" } : null });
+    }
+  });
+  simpan(); S = null; simpanDraf(); toast("Data contoh dimuat"); ke("beranda");
+}
+
+/* ================= INTERAKSI ================= */
+document.addEventListener("click", async e => {
+  const g = e.target.closest("[data-go]"); if (g) return ke(g.dataset.go);
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act, id = b.dataset.id;
+  if (a === "tutupLuar" && e.target !== b) return;
+  switch (a) {
+    case "contoh": if (!db.siswa.length || confirm("Ganti semua data dengan data contoh?")) isiContoh(); break;
+    case "profil": ke("profil", { id }); break;
+    case "mulai": if (S && S.d.siswaId !== id && !confirm(`Obrolan dengan ${siswaById(S.d.siswaId).nama} belum selesai. Tinggalkan dan mulai baru?`)) return; if (!S || S.d.siswaId !== id) S = sesiBaru(id); simpanDraf(); ke("sesi"); break;
+    case "lanjutDraf": ke("sesi"); break;
+    case "cepat": ke("cepat", { id, c: { mood: 0, catatan: "", kekuatan: [] } }); break;
+    case "tunda": simpanDraf(); toast("Disimpan, bisa dilanjutkan nanti"); ke("beranda"); break;
+    case "kocok": { const calon = siapaHariIni().slice(0, Math.min(4, db.siswa.length)), el = $("#hariIni"); if (!el) break;
+      const nm = el.querySelector(".nm"); nm.classList.add("kocok"); let i = 0;
+      const tk = setInterval(() => { nm.textContent = db.siswa[Math.floor(Math.random() * db.siswa.length)].nama; getar(5); if (++i > 14) { clearInterval(tk); V.pilih = calon[Math.floor(Math.random() * calon.length)].s.id; render(); const h = $("#hariIni"); h && h.classList.add("mendarat"); getar([10, 40, 20]); } }, 70); break; }
+    case "mood": S.d[b.dataset.k] = +b.dataset.m; simpanDraf(); getar(); render(); { const m = document.querySelector(`.mood [data-m="${b.dataset.m}"]`); m && m.classList.add("pop"); } break;
+    case "modeAnak": modeAnak(b.dataset.k, b.dataset.j); break;
+    case "anakPilih": S.d[b.dataset.k] = +b.dataset.m; simpanDraf(); getar([15, 40, 15]); lapis(`<div class="anak"><div><div class="terima">${MOOD[+b.dataset.m].e}</div><h2>Terima kasih sudah berbagi!</h2><p class="mut" style="margin-top:8px">Serahkan kembali ke Ustadz/Ustadzah ya.</p><button class="tombol" style="margin-top:22px" data-act="tutupLapis">Lanjut</button></div></div>`); render(); break;
+    case "tutupLapis": case "tutupLuar": lapis(""); break;
+    case "tutupRayakan": lapis(""); window._lalu && window._lalu(); break;
+    case "lempar": lemparDadu(); break;
+    case "seri": getar(); ambilKartu(b.dataset.s); render(); { const dk = $("#dek"); dk && dk.scrollIntoView({ behavior: "smooth", block: "center" }); } break;
+    case "kartuLain": buang($("#geser"), -1); break;
+    case "pakaiKartu": S.d.seri = S.kartu.seri; S.d.pertanyaan = teksKartu(S.kartu.seri, S.kartu.idx); simpanDraf(); getar(); siapkanKartu(); toast("Kartu dipakai sebagai pembuka"); break;
+    case "pakaiLanjutan": S.d.seri = ""; S.d.pertanyaan = pertanyaanLanjutan(S.d.siswaId).teks; simpanDraf(); toast("Pembuka lanjutan dipakai"); break;
+    case "fu": S.d.fuPilih = b.dataset.v; simpanDraf(); getar(); render(); break;
+    case "alertSaklar": S.d.adaAlert = b.checked; simpanDraf(); getar(); render(); break;
+    case "prior": S.d.alert.prioritas = b.dataset.v; simpanDraf(); getar(); render(); break;
+    case "astat": S.d.alert.status = b.dataset.v; simpanDraf(); getar(); render(); break;
+    case "status": { const x = db.sesi.find(s => s.id === b.dataset.sid); x.alert.status = STATUS[(STATUS.indexOf(x.alert.status) + 1) % 3]; simpan(); getar(); toast(`Status: ${x.alert.status}`); render(); break; }
+    case "mundur": if (S.step) { S.step--; simpanDraf(); ke("sesi", { arah: -1 }); } else if (confirm("Batalkan obrolan ini? Isian akan dihapus.")) { S = null; simpanDraf(); ke("beranda"); } break;
+    case "maju":
+      if (S.step < 5) { S.step++; simpanDraf(); getar(8); ke("sesi", { arah: 1 }); break; }
+      { const n = (FU.find(f => f[0] === S.d.fuPilih) || [])[1];
+        const x = { ...S.d, dibuat: Date.now(), durasi: Math.max(1, Math.round((Date.now() - S.mulai) / 60000)), fu: n ? { tgl: tambahHari(tglLokal(), n), selesai: false } : null, alert: S.d.adaAlert ? { ...S.d.alert, isu: S.d.alert.isu.trim() } : null };
+        delete x.fuPilih; delete x.adaAlert;
+        db.sesi.push(x); simpan(); S = null; simpanDraf(); rayakan(x.siswaId, false, () => ke("hasil", { sid: x.id })); }
+      break;
+    case "fuSelesai": { const x = db.sesi.find(s => s.id === b.dataset.sid); x.fu.selesai = true; simpan(); getar([10, 30, 10]); const it = b.closest(".item"); it.style.transition = "transform .35s,opacity .35s"; it.style.transform = "translateX(60px)"; it.style.opacity = 0; setTimeout(() => { toast("✓ Janji ditepati"); render(); }, 330); break; }
+    case "cMood": V.c.mood = +b.dataset.m; getar(); render(); { const m = document.querySelector(`.mood [data-m="${V.c.mood}"]`); m && m.classList.add("pop"); } break;
+    case "cSimpan": db.sesi.push({ id: uid(), siswaId: V.id, tgl: tglLokal(), dibuat: Date.now(), jenis: "cepat", moodAwal: 0, moodAkhir: V.c.mood, catatan: V.c.catatan, kekuatan: V.c.kekuatan, topik: [], kebutuhan: [], tindakan: [] }); simpan(); rayakan(V.id, true, () => ke("beranda")); break;
+    case "apresiasi": apresiasi(id); break;
+    case "apBagikan": $("#apKanvas").toBlob(async bl => { const f = new File([bl], "kartu-apresiasi.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Kartu apresiasi" }); } catch {} }
+      else { const u = URL.createObjectURL(bl), l = document.createElement("a"); l.href = u; l.download = f.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); } }, "image/png"); break;
+    case "rapor": rapor(id); break;
+    case "rpSalin": navigator.clipboard.writeText($("#rpTeks").value).then(() => toast("Teks disalin")); break;
+    case "simpanKelas": {
+      db.kelas = { nama: $("#aKelas").value.trim(), guru: $("#aGuru").value.trim(), sekolah: $("#aSekolah").value.trim() };
+      const nama = [...new Set($("#aSiswa").value.split("\n").map(s => s.trim()).filter(Boolean))];
+      const hilang = db.siswa.filter(s => !nama.includes(s.nama));
+      if (hilang.some(s => sesiSiswa(s.id).length) && !confirm(`${hilang.length} nama dihapus dari daftar. Riwayat mereka ikut terhapus. Lanjutkan?`)) return;
+      db.siswa = nama.map(n => db.siswa.find(s => s.nama === n) || { id: uid(), nama: n });
+      const ada = new Set(db.siswa.map(s => s.id)); db.sesi = db.sesi.filter(s => ada.has(s.siswaId));
+      simpan(); toast("Tersimpan"); render(); break;
+    }
+    case "pinSet": layarPin("Buat PIN baru", async p => { db.pin = await hashPin(p); simpan(); lapis(""); toast("PIN aktif"); render(); }); break;
+    case "pinHapus": db.pin = ""; simpan(); toast("PIN dimatikan"); render(); break;
+    case "ekspor": { const bl = new Blob([JSON.stringify({ app: "odos", versi: 3, dibuat: new Date().toISOString(), data: { ...db, pin: "" } }, null, 1)], { type: "application/json" });
+      const u = URL.createObjectURL(bl), l = document.createElement("a"); l.href = u; l.download = `odos-cadangan-${tglLokal()}.json`; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); break; }
+    case "keluarMember": fetch("/api/member/keluar", { method: "POST" }).finally(() => location.reload()); break;
+    case "hapusSemua": if (confirm("Hapus SEMUA data siswa dan jurnal di perangkat ini? Tidak bisa dibatalkan.")) { db = KOSONG(); S = null; simpan(); simpanDraf(); ke("beranda"); } break;
+  }
+});
+// Pilihan chip multi: diperbarui di tempat (tanpa render ulang) agar animasinya halus.
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-chips] button, [data-cchips] button, [data-alertoleh] button"); if (!c) return;
+  const w = c.parentElement, v = c.dataset.v; getar(8);
+  const a = w.dataset.cchips ? V.c[w.dataset.cchips] : w.dataset.alertoleh ? S.d.alert.oleh : S.d[w.dataset.chips], k = w.dataset.chips, max = +w.dataset.max || 0, i = a.indexOf(v);
+  if (i >= 0) a.splice(i, 1); else if (!max || a.length < max) { if (k === "kebutuhan" && v === "Tidak ada hal khusus") a.length = 0; else if (k === "kebutuhan") { const j = a.indexOf("Tidak ada hal khusus"); if (j >= 0) a.splice(j, 1); } a.push(v); }
+  w.querySelectorAll("button").forEach(x => { const on = a.includes(x.dataset.v); x.setAttribute("aria-pressed", on); x.disabled = !!max && !on && a.length >= max; });
+  if (a.includes(v)) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+  if (!w.dataset.cchips) simpanDraf();
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.f) { S.d[t.dataset.f] = t.value; simpanDraf(); }
+  if (t.dataset.fa) { S.d.alert[t.dataset.fa] = t.value; simpanDraf(); const m = $('[data-act="maju"]'); if (m && S.step === 5) m.disabled = !S.d.alert.isu.trim(); }
+  if (t.dataset.c) V.c[t.dataset.c] = t.value;
+  if (t.id === "cariSiswa") { V.q = t.value; const pos = t.selectionStart; render(); const n = $("#cariSiswa"); n.focus(); n.setSelectionRange(pos, pos); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id !== "impor" || !e.target.files[0]) return;
+  e.target.files[0].text().then(t => { const j = JSON.parse(t); if (j.app !== "odos" || !j.data) throw 0;
+    if (!confirm(`Pulihkan cadangan berisi ${j.data.siswa.length} siswa dan ${j.data.sesi.length} jurnal? Data sekarang akan diganti.`)) return;
+    db = { ...KOSONG(), ...j.data, pin: db.pin }; simpan(); toast("Cadangan dipulihkan"); ke("beranda"); }).catch(() => alert("File cadangan tidak dikenali."));
+});
+
+/* dikte suara (Chrome/Android, bahasa Indonesia) */
+let rek = null;
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-mic]"); if (!m) return;
+  if (rek) { rek.stop(); return; }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition, k = m.dataset.mic, ta = document.querySelector(`[data-f="${k}"]`);
+  rek = new R(); rek.lang = "id-ID"; rek.continuous = true; rek.interimResults = false;
+  const awal = ta.value; let hasil = "";
+  rek.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) hasil += ev.results[i][0].transcript + " ";
+    ta.value = (awal ? awal.replace(/\s*$/, " ") : "") + hasil.trim(); S.d[k] = ta.value; simpanDraf(); };
+  rek.onend = () => { rek = null; document.querySelectorAll(".mic").forEach(x => x.classList.remove("on")); };
+  rek.onerror = ev => { if (ev.error === "not-allowed") toast("Izinkan mikrofon untuk dikte"); };
+  m.classList.add("on"); rek.start();
+});
+
+/* ================= MULAI ================= */
+ke("beranda");
+if (db.pin && !sessionStorage.getItem("odos_buka")) layarPin("Masukkan PIN", async p => { if (await hashPin(p) !== db.pin) return false; sessionStorage.setItem("odos_buka", "1"); lapis(""); });
+</script>
+</body>
+</html>

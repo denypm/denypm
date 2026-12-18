@@ -162,6 +162,7 @@ const IKON = {
   paket: '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
   live: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   rekaman: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+  member: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   riwayat: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
 };
 const BAGIAN = [
@@ -187,6 +188,7 @@ const BAGIAN = [
   { id: "live", judul: "Jadwal live", ket: "Live praktik untuk komunitas. Urutkan dari yang terdekat.", grup: [{ k: "live", t: "list", label: "Live", baru: { hari: "Sab", tgl: 1, bln: "Jan", judul: "", jenis: "AI untuk mengajar", jam: "19.30 WIB · 60 menit", akses: "Member" },
     fields: [["judul", "Judul", "area"], ["hari", "Hari (singkat)"], ["tgl", "Tanggal", "num"], ["bln", "Bulan (singkat)"], ["jenis", "Jenis"], ["jam", "Jam & durasi"], ["akses", "Akses", ["Gratis", "Member", "Eksklusif"]]] }] },
   { id: "rekaman", judul: "Rekaman", ket: "Rekaman live untuk member.", grup: [{ k: "rekaman", t: "list", label: "Rekaman", baru: { judul: "", durasi: "" }, fields: [["judul", "Judul"], ["durasi", "Durasi", "text", "Contoh: 58 menit"]] }] },
+  { id: "member", judul: "Member ODOS", ket: "Email Google yang boleh membuka One Day One Student (/odos/). Satu baris satu email. Email admin selalu boleh. Daftar ini tidak tampil di situs." },
   { id: "riwayat", judul: "Riwayat", ket: "Setiap simpan, versi sebelumnya disimpan 90 hari. Pilih versi untuk dipulihkan." },
 ];
 
@@ -246,6 +248,16 @@ async function gambar() {
   $("#judul").textContent = b.judul;
   let isi = `<div class="kepala"><p>${esc(b.ket)}</p></div>`;
   if (b.id === "profil") isi += ringkasan();
+  if (b.id === "member") {
+    isi += `<section class="kartu" id="mem"><p>Memuat…</p></section>`;
+    $("#panel").innerHTML = isi;
+    try {
+      const v = await api("/api/admin/member");
+      $("#mem").innerHTML = `<div class="medan"><label class="lebar" for="memEmail">Email member <small>(satu baris = satu email · ${v.email.length} terdaftar)</small><textarea id="memEmail" rows="12" placeholder="guru@gmail.com">${esc(v.email.join("\n"))}</textarea></label></div>
+        <button class="btn p" type="button" id="memSimpan" style="margin-top:12px">Simpan daftar member</button>`;
+    } catch (e) { $("#mem").innerHTML = `<p class="galat">${esc(e.message)}</p>`; }
+    return;
+  }
   if (b.id === "riwayat") {
     isi += `<section class="kartu" id="riw"><p>Memuat…</p></section>`;
     $("#panel").innerHTML = isi;
@@ -279,6 +291,14 @@ document.addEventListener("change", e => { if (e.target.matches("select[data-p]"
 
 document.addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "memSimpan") {
+    t.disabled = true;
+    try {
+      const v = await api("/api/admin/member", { method: "PUT", body: JSON.stringify({ email: $("#memEmail").value.split(/[\s,;]+/) }) });
+      $("#memEmail").value = v.email.join("\n"); toast(`Tersimpan: ${v.email.length} member`);
+    } catch (err) { toast(err.message); }
+    t.disabled = false; return;
+  }
   if (t.dataset.tab) { aktif = t.dataset.tab; history.replaceState(null, "", "#" + aktif); await gambar(); scrollTo(0, 0); return; }
   const ubahDaftar = (jalur, fn) => { const arr = ambil(jalur) || []; fn(arr); setel(jalur, arr); tandai(); gambar(); };
   if (t.dataset.tambah) {

@@ -189,3 +189,36 @@ export async function bacaKonten(env, request) {
   const r = await env.ASSETS.fetch(new URL("/data/konten.json", request.url));
   return r.ok ? r.json() : {};
 }
+
+/* ---------------- Member: fitur eksklusif (One Day One Student di /odos/) ----------------
+   Daftar email member disimpan di KV kunci "member:daftar" (TIDAK ikut /api/konten yang publik),
+   diatur dari panel admin. Email di ADMIN_EMAIL selalu boleh masuk. */
+export const COOKIE_MEMBER = "dpm_member";
+const UMUR_MEMBER = 30 * 24 * 3600; // 30 hari
+export const KUNCI_MEMBER = "member:daftar";
+export const rapikanEmail = arr => [...new Set((Array.isArray(arr) ? arr : []).map(x => String(x).trim().toLowerCase()).filter(x => x.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)))].slice(0, 3000);
+export async function daftarMember(env) {
+  const v = env.KONTEN && (await env.KONTEN.get(KUNCI_MEMBER, "json"));
+  return Array.isArray(v) ? v : [];
+}
+export async function bolehMember(env, email) {
+  email = String(email || "").toLowerCase();
+  return Boolean(email) && (emailAdmin(env).includes(email) || (await daftarMember(env)).includes(email));
+}
+export async function buatCookieMember(env, email) {
+  const exp = Math.floor(Date.now() / 1000) + UMUR_MEMBER, w = b64u(email);
+  const sig = await hmac(env.SESSION_SECRET, `member.${exp}.${w}`);
+  return `${COOKIE_MEMBER}=${exp}.${w}.${sig}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${UMUR_MEMBER}`;
+}
+export const hapusCookieMember = () => `${COOKIE_MEMBER}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+// Mengembalikan email member bila sesi sah dan email masih terdaftar, atau false.
+export async function memberMasuk(request, env) {
+  if (!env.SESSION_SECRET) return false;
+  const raw = request.headers.get("cookie") || "";
+  const m = raw.match(new RegExp(`(?:^|;\\s*)${COOKIE_MEMBER}=(\\d+)\\.([A-Za-z0-9_-]+)\\.([a-f0-9]{64})`));
+  if (!m || !(Number(m[1]) > Date.now() / 1000)) return false;
+  if (!(await samaAman(m[3], await hmac(env.SESSION_SECRET, `member.${m[1]}.${m[2]}`)))) return false;
+  const email = unb64u(m[2]);
+  // Member yang dihapus dari daftar langsung kehilangan akses.
+  return (await bolehMember(env, email)) ? email : false;
+}
