@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/img/dtc-ikon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@700&family=Abril+Fatface&family=Alfa+Slab+One&family=Special+Elite&family=Playfair+Display:wght@700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@700&family=Abril+Fatface&family=Alfa+Slab+One&family=Special+Elite&family=Playfair+Display:wght@700&family=Pinyon+Script&family=Permanent+Marker&family=Bebas+Neue&family=Shrikhand&family=Space+Mono:wght@400;700&display=swap">
 <style>
 :root{--bg:#0E1528;--panel:#17213A;--line:#2A3657;--ink:#F3F5FA;--muted:#9AA5C4;--b:#2F66D0;--b2:#6EA8FF;--y:#F5B400;--r:#FF5A5F;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -288,7 +288,7 @@ function miniPolos() {
 
 function isiPilihan() {
   const retro = !!temaAktif();
-  $("pilTata").innerHTML = Object.entries(TATA).map(([k, t]) => { const mati = retro && !RETRO.tata.includes(k); return `<button type="button" data-k="${k}" aria-pressed="${atur.tata === k}"${mati ? ` disabled title="Bingkai bertema hanya untuk 1 Foto dan Grid 2×2"` : ""}>${ikonTata(t)}${t.nama}</button>`; }).join("");
+  $("pilTata").innerHTML = Object.entries(TATA).map(([k, t]) => { const mati = retro && !RETRO.tata.includes(k); return `<button type="button" data-k="${k}" aria-pressed="${atur.tata === k}"${mati ? ` disabled title="Tata letak ini belum tersedia untuk bingkai ini"` : ""}>${ikonTata(t)}${t.nama}</button>`; }).join("");
   $("pilBingkai").innerHTML = [["polos", "Polos", miniPolos()], ...Object.entries(RETRO.TEMA).map(([k, t]) => [k, t.nama, gambarMini[k]])].map(([k, n, src]) => `<button type="button" data-k="${k}" aria-pressed="${atur.bingkai === k}">${src ? `<img src="${src}" alt="">` : `<span class="ph"></span>`}${n}</button>`).join("");
   $("pilWarna").hidden = retro;
   $("pilFilter").innerHTML = Object.entries(FILTER).map(([k, f]) => `<button type="button" data-k="${k}" aria-pressed="${atur.filter === k}">${f.nama}</button>`).join("");

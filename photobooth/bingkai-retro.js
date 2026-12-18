@@ -38,7 +38,7 @@ function muatTeks(x, t, maks, u, f) { do { x.font = f.replace("@", u + "px"); u 
 
 TEMA.koran = {
   nama: "Koran", ukuran: { tunggal: [1200, 1560], grid: [1200, 1560] },
-  slotKoran(tata) { const X = 80, Y = 372, w = 1040, h = 640; if (tata !== "grid") return [[X, Y, w, h]]; const g = 14, sw = (w - g) / 2, sh = (h - g) / 2; return [[X, Y, sw, sh], [X + sw + g, Y, sw, sh], [X, Y + sh + g, sw, sh], [X + sw + g, Y + sh + g, sw, sh]].map(a => a.map(Math.round)); },
+  slotKoran(tata) { return bagi([80, 372, 1040, 640], tata, 14); },
   gambar(x, L, foto, K = KORAN) {
     const W = 1200, H = 1560, merah = "#B8322A", tinta = "#1E1A17", rnd = acakBenih(21);
     x.fillStyle = "#F4EFE3"; x.fillRect(0, 0, W, H);
@@ -107,7 +107,19 @@ TEMA.koran = {
 
 /* Bingkai retro-vintage untuk Gelar Karya Jenjang 5. Butuh bingkai.js + koran.js (helper). */
 const FA = '"Abril Fatface", Georgia, serif', FAS = '"Alfa Slab One", Georgia, serif', FE = '"Special Elite", "Courier New", monospace', FPD = '"Playfair Display", Georgia, serif', FPS = '"Pinyon Script", cursive';
-function bagi(area, tata, g = 14) { const [X, Y, w, h] = area; if (tata !== "grid") return [area]; const sw = (w - g) / 2, sh = (h - g) / 2; return [[X, Y, sw, sh], [X + sw + g, Y, sw, sh], [X, Y + sh + g, sw, sh], [X + sw + g, Y + sh + g, sw, sh]].map(a => a.map(Math.round)); }
+// Pola pembagian area foto untuk setiap tata letak: [kolom, baris, sel[[x0,y0,x1,y1]]] dalam satuan sel.
+const kol = k => Array.from({ length: k }, (_, i) => [i, 0, i + 1, 1]);
+const POLA = {
+  tunggal: [1, 1, [[0, 0, 1, 1]]], lanskap: [1, 1, [[0, 0, 1, 1]]],
+  strip2: [2, 1, kol(2)], duo: [2, 1, kol(2)], strip3: [3, 1, kol(3)], strip4: [4, 1, kol(4)],
+  grid: [2, 2, [[0, 0, 1, 1], [1, 0, 2, 1], [0, 1, 1, 2], [1, 1, 2, 2]]],
+  grid6: [3, 2, [0, 1].flatMap(b => [0, 1, 2].map(k => [k, b, k + 1, b + 1]))],
+  besar3: [2, 2, [[0, 0, 2, 1], [0, 1, 1, 2], [1, 1, 2, 2]]],
+};
+function bagi(area, tata, g = 14) {
+  const [X, Y, w, h] = area, [k, b, sel] = POLA[tata] || POLA.tunggal, cw = (w - g * (k - 1)) / k, ch = (h - g * (b - 1)) / b;
+  return sel.map(([a, c, d, e]) => [X + a * (cw + g), Y + c * (ch + g), (d - a) * cw + (d - a - 1) * g, (e - c) * ch + (e - c - 1) * g].map(Math.round));
+}
 function butir(x, W, H, n, warna, rnd) { for (let i = 0; i < n; i++) { x.fillStyle = warna.replace("A", (rnd() * .08).toFixed(3)); x.fillRect(rnd() * W, rnd() * H, 2, 2); } }
 function vintage(x, X, Y, w, h, kuat, rnd) {
   x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip();
@@ -266,13 +278,160 @@ TEMA.piagam = {
   },
 };
 
+/* ---------- Tema baru: Scrapbook Gen Z + gaya musik (poster konser, sampul album, kaset) ---------- */
+const FPM = '"Permanent Marker", "Caveat", cursive', FBN = '"Bebas Neue", "Oswald", sans-serif', FSH = '"Shrikhand", Georgia, serif', FSM = '"Space Mono", "Courier New", monospace';
+function kilau(x, cx, cy, r, warna) { x.fillStyle = warna; x.beginPath(); x.moveTo(cx, cy - r); x.quadraticCurveTo(cx, cy, cx + r, cy); x.quadraticCurveTo(cx, cy, cx, cy + r); x.quadraticCurveTo(cx, cy, cx - r, cy); x.quadraticCurveTo(cx, cy, cx, cy - r); x.fill(); }
+function hati(x, cx, cy, s) { x.beginPath(); x.moveTo(cx, cy + s * .9); x.bezierCurveTo(cx - s * 1.4, cy, cx - s * .9, cy - s * 1.1, cx, cy - s * .45); x.bezierCurveTo(cx + s * .9, cy - s * 1.1, cx + s * 1.4, cy, cx, cy + s * .9); x.closePath(); }
+function selotip(x, cx, cy, w, h, rot, warna) {
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.fillStyle = warna; x.beginPath(); x.moveTo(-w / 2, -h / 2);
+  for (let i = 0; i <= 6; i++) x.lineTo(-w / 2 + (i % 2 ? 5 : 0), -h / 2 + i * h / 6); x.lineTo(w / 2, h / 2);
+  for (let i = 6; i >= 0; i--) x.lineTo(w / 2 - (i % 2 ? 5 : 0), -h / 2 + i * h / 6); x.closePath(); x.fill();
+  x.clip(); x.fillStyle = "rgba(255,255,255,.35)"; for (let k = -w; k < w; k += 22) { x.beginPath(); x.moveTo(k, -h / 2); x.lineTo(k + 10, -h / 2); x.lineTo(k + 10 + h, h / 2); x.lineTo(k + h, h / 2); x.closePath(); x.fill(); }
+  x.restore();
+}
+function pil(x, t, cx, cy, rot, bg, fg, u, f) { x.save(); x.translate(cx, cy); x.rotate(rot); x.font = f.replace("@", u + "px"); const w = x.measureText(t).width + u * 1.2, h = u * 1.7; x.fillStyle = bg; kotakBulat(x, -w / 2, -h / 2, w, h, h / 2); x.fill(); x.fillStyle = fg; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, 0, 2); x.restore(); x.textBaseline = "alphabetic"; }
+
+/* 5. Scrapbook Gen Z */
+TEMA.scrapbook = {
+  nama: "Scrapbook Gen Z", area: [130, 330, 940, 740],
+  gambar(x, L, foto) {
+    const W = 1200, H = 1560, rnd = acakBenih(71), ink = "#1F1B2E", pink = "#FF9EC4", kuning = "#FFE066", ungu = "#C3B1FF", hijau = "#9BE7BE", biru = "#8ECDFF";
+    x.fillStyle = "#FBF7EE"; x.fillRect(0, 0, W, H);
+    for (let i = 0; i <= W; i += 40) garis(x, i, 0, i, H, 1.5, "rgba(124,160,220,.28)");
+    for (let j = 0; j <= H; j += 40) garis(x, 0, j, W, j, 1.5, "rgba(124,160,220,.28)");
+    butir(x, W, H, 5000, "rgba(80,60,40,A)", rnd);
+    const kertas = (cx, cy, w, h, r, c) => { x.save(); x.translate(cx, cy); x.rotate(r); x.fillStyle = c; x.shadowColor = "rgba(0,0,0,.12)"; x.shadowBlur = 10; x.shadowOffsetY = 4; x.beginPath(); x.moveTo(-w / 2, -h / 2); for (let i = 0; i <= 24; i++) x.lineTo(-w / 2 + i * w / 24, -h / 2 + (rnd() - .5) * 12); for (let i = 24; i >= 0; i--) x.lineTo(-w / 2 + i * w / 24, h / 2 + (rnd() - .5) * 12); x.closePath(); x.fill(); x.restore(); };
+    kertas(360, 720, 720, 860, -.05, pink); kertas(860, 760, 640, 820, .06, ungu); kertas(980, 1370, 360, 300, -.08, kuning);
+    // judul
+    x.save(); x.translate(560, 170); x.rotate(-.035); x.textAlign = "center";
+    muatTeks(x, "core memory", 860, 150, `400 @ ${FPM}`); x.fillStyle = pink; x.fillText("core memory", 6, 8); x.fillStyle = ink; x.fillText("core memory", 0, 0);
+    x.restore();
+    pil(x, "unlocked ✦", 900, 240, .08, ink, kuning, 34, `400 @ ${FPM}`);
+    selotip(x, 250, 70, 380, 56, -.06, hijau); x.fillStyle = ink; x.save(); x.translate(250, 72); x.rotate(-.06); x.textAlign = "center"; x.textBaseline = "middle"; muatTeks(x, "GELAR KARYA JENJANG 5", 340, 28, `400 @ ${FBN}`); x.fillText("GELAR KARYA JENJANG 5", 0, 2); x.restore(); x.textBaseline = "alphabetic";
+    // polaroid
+    const [aX, aY, aW, aH] = this.area;
+    x.save(); x.shadowColor = "rgba(30,20,40,.25)"; x.shadowBlur = 24; x.shadowOffsetY = 10; x.fillStyle = "#FFF"; x.fillRect(aX - 26, aY - 26, aW + 52, aH + 150); x.restore();
+    bagi(this.area, L.tata, 12).forEach(([X, Y, w, h], i) => gambarCover(x, foto[i], X, Y, w, h));
+    x.fillStyle = ink; x.save(); x.translate(600, aY + aH + 80); x.rotate(-.015); x.textAlign = "center"; muatTeks(x, "kita & karya kita ♡", 800, 58, `700 @ ${FT}`); x.fillText("kita & karya kita ♡", 0, 0); x.restore();
+    selotip(x, aX - 6, aY - 10, 210, 58, -.7, biru); selotip(x, aX + aW + 6, aY - 10, 210, 58, .7, pink);
+    // stiker
+    x.fillStyle = "#FFF"; bintang(x, 1080, 330, 86); x.fill(); x.fillStyle = kuning; bintang(x, 1080, 330, 70); x.fill(); x.strokeStyle = ink; x.lineWidth = 3; x.stroke();
+    x.fillStyle = "#FFF"; x.beginPath(); x.arc(110, 1060, 74, 0, 7); x.fill(); x.fillStyle = kuning; x.beginPath(); x.arc(110, 1060, 62, 0, 7); x.fill(); x.strokeStyle = ink; x.lineWidth = 3; x.stroke();
+    x.fillStyle = ink; [[-22], [22]].forEach(([d]) => { x.beginPath(); x.ellipse(110 + d, 1042, 7, 11, 0, 0, 7); x.fill(); }); x.lineWidth = 5; x.beginPath(); x.arc(110, 1064, 30, .2, Math.PI - .2); x.stroke();
+    x.fillStyle = "#FFF"; hati(x, 1090, 1110, 62); x.fill(); x.fillStyle = "#FF5C8A"; hati(x, 1090, 1110, 50); x.fill();
+    [[70, 300, 26], [1140, 520, 22], [60, 760, 20], [640, 300, 0], [1120, 900, 18], [560, 1260, 16]].forEach(([a, b, r]) => r && kilau(x, a, b, r, ink));
+    // label & catatan
+    pil(x, "main character era ✦", 320, 1320, -.05, ink, "#FFF", 36, `400 @ ${FPM}`);
+    pil(x, "bestie sekelas ♡", 300, 1400, .04, hijau, ink, 32, `400 @ ${FPM}`);
+    x.save(); x.translate(980, 1360); x.rotate(-.08); x.fillStyle = ink; x.textAlign = "center"; x.font = `400 40px ${FPM}`; x.fillText("no cap,", 0, -30); x.fillText("kita keren!", 0, 24); x.font = `700 30px ${FT}`; x.fillText("— jenjang 5", 20, 80); x.restore();
+    // tiket
+    const tx = 80, ty = 1444, tw = 620, th = 92;
+    x.save(); x.translate(tx + tw / 2, ty + th / 2); x.rotate(.02); x.translate(-tx - tw / 2, -ty - th / 2);
+    x.fillStyle = "#FFF"; kotakBulat(x, tx, ty, tw, th, 10); x.fill(); x.strokeStyle = ink; x.lineWidth = 3; x.stroke();
+    x.setLineDash([6, 6]); garis(x, tx + 150, ty + 10, tx + 150, ty + th - 10, 2, ink); x.setLineDash([]);
+    x.fillStyle = ink; x.textAlign = "center"; x.font = `400 34px ${FBN}`; x.fillText("ADMIT", tx + 75, ty + 44); x.fillText("ONE", tx + 75, ty + 76);
+    x.textAlign = "left"; muatTeks(x, "GELAR KARYA · 18–19 DES 2026", 440, 38, `400 @ ${FBN}`); x.fillText("GELAR KARYA · 18–19 DES 2026", tx + 172, ty + 46);
+    x.font = `400 16px ${FSM}`; x.fillText("SDIT INSAN KAMIL SIDOARJO", tx + 172, ty + 74); x.restore();
+  },
+};
+
+/* 6. Poster konser (indie gig poster) */
+TEMA.konser = {
+  nama: "Poster Konser", area: [90, 440, 1020, 680],
+  gambar(x, L, foto) {
+    const W = 1200, H = 1560, rnd = acakBenih(81), hit = "#0F0F12", lime = "#D7FF3A", merah = "#FF3B2F", putih = "#F4F1EA";
+    x.fillStyle = hit; x.fillRect(0, 0, W, H);
+    for (let yy = 0; yy < H; yy += 18) for (let xx = (yy / 18 % 2) * 9; xx < W; xx += 18) { const d = Math.hypot(xx - 1050, yy - 160) / 760, r = (1 - d) * 8; if (r > .6) { x.fillStyle = merah; x.beginPath(); x.arc(xx, yy, r, 0, 7); x.fill(); } }
+    butir(x, W, H, 9000, "rgba(255,255,255,A)", rnd);
+    x.fillStyle = putih; x.font = `400 30px ${FBN}`; x.textAlign = "left"; x.fillText("SDIT INSAN KAMIL SIDOARJO PRESENTS", 70, 84); x.textAlign = "right"; x.fillText("VOL. 05", 1130, 84);
+    garis(x, 70, 100, 1130, 100, 3, putih);
+    x.textAlign = "left"; muatTeks(x, "GELAR KARYA", 1060, 250, `400 @ ${FBN}`); x.fillStyle = lime; x.fillText("GELAR KARYA", 66, 320);
+    x.fillStyle = lime; x.fillRect(70, 344, 1060, 66); x.fillStyle = hit; x.font = `400 52px ${FBN}`; x.fillText("LIVE!", 88, 395); x.textAlign = "right"; x.fillText("JENJANG 5 · TUR KARYA 2026", 1112, 395);
+    const [aX, aY, aW, aH] = this.area;
+    x.fillStyle = putih; x.fillRect(aX - 12, aY - 12, aW + 24, aH + 24);
+    bagi(this.area, L.tata, 10).forEach(([X, Y, w, h], i) => gambarCover(x, foto[i], X, Y, w, h));
+    // stempel SOLD OUT
+    x.save(); x.translate(985, 1050); x.rotate(-.18); x.strokeStyle = merah; x.lineWidth = 8; kotakBulat(x, -150, -52, 300, 104, 12); x.stroke(); x.lineWidth = 3; kotakBulat(x, -138, -40, 276, 80, 8); x.stroke();
+    x.fillStyle = merah; x.textAlign = "center"; x.font = `400 70px ${FBN}`; x.fillText("SOLD OUT", 0, 26); x.restore();
+    x.fillStyle = putih; x.textAlign = "left"; x.font = `italic 400 30px ${FS}`; x.fillText("feat.", 70, 1200);
+    muatTeks(x, "SISWA-SISWI HEBAT JENJANG 5", 990, 86, `400 @ ${FBN}`); x.fillText("SISWA-SISWI HEBAT JENJANG 5", 140, 1204);
+    const baris = [["JUM 18.12", "SIDOARJO, JAWA TIMUR"], ["SAB 19.12", "SIDOARJO, JAWA TIMUR"]];
+    baris.forEach(([a, b], i) => { const y = 1278 + i * 76; garis(x, 70, y - 54, 1130, y - 54, 2, "rgba(244,241,234,.35)"); x.fillStyle = lime; x.font = `400 54px ${FBN}`; x.textAlign = "left"; x.fillText(a, 70, y); x.fillStyle = putih; x.font = `400 44px ${FBN}`; x.fillText(b, 330, y); x.fillStyle = merah; x.textAlign = "right"; x.fillText("SOLD OUT", 1130, y); });
+    garis(x, 70, 1376, 1130, 1376, 2, "rgba(244,241,234,.35)");
+    for (let i = 0, xx = 70; xx < 380; i++) { const w = [3, 6, 2, 4, 8][Math.floor(rnd() * 5)]; x.fillStyle = putih; x.fillRect(xx, 1410, w, 90); xx += w + [3, 5, 2][i % 3]; }
+    x.fillStyle = putih; x.textAlign = "right"; x.font = `400 34px ${FBN}`; x.fillText("SEMUA UMUR · MASUK GRATIS", 1130, 1446); x.font = `400 20px ${FSM}`; x.fillText("bawa senyum terbaikmu", 1130, 1490);
+  },
+};
+
+/* 7. Sampul album pop */
+TEMA.album = {
+  nama: "Sampul Album", area: [150, 260, 900, 780],
+  gambar(x, L, foto) {
+    const W = 1200, H = 1560, rnd = acakBenih(91), ink = "#2A1F45", pink = "#FF6FAE";
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#C9B6FF"); g.addColorStop(.5, "#FFB8D9"); g.addColorStop(1, "#A8E1FF"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(255,255,255,${.2 + rnd() * .5})`; x.beginPath(); x.arc(rnd() * W, rnd() * H, 2 + rnd() * 5, 0, 7); x.fill(); }
+    [[90, 120, 34], [1110, 110, 28], [1120, 640, 40], [70, 760, 30], [1100, 1150, 24], [100, 1500, 26], [620, 1520, 18]].forEach(([a, b, r]) => kilau(x, a, b, r, "#FFF"));
+    x.textAlign = "center"; muatTeks(x, "Gelar Karya", 1000, 150, `400 @ ${FSH}`); x.fillStyle = pink; x.fillText("Gelar Karya", 606, 176); x.fillStyle = "#FFF"; x.fillText("Gelar Karya", 600, 170);
+    x.fillStyle = ink; x.font = `600 26px ${FO}`; x.fillText("T H E   A L B U M   ·   J E N J A N G   5   ·   2 0 2 6", 600, 226);
+    const [aX, aY, aW, aH] = this.area;
+    x.save(); x.shadowColor = "rgba(60,30,90,.35)"; x.shadowBlur = 30; x.shadowOffsetY = 12; x.fillStyle = "#FFF"; x.fillRect(aX - 16, aY - 16, aW + 32, aH + 32); x.restore();
+    bagi(this.area, L.tata, 10).forEach(([X, Y, w, h], i) => gambarCover(x, foto[i], X, Y, w, h));
+    // label "advisory"
+    const lx = 870, ly = 960, lw = 230, lh = 118; x.fillStyle = "#000"; x.fillRect(lx, ly, lw, lh); x.fillStyle = "#FFF"; x.fillRect(lx + 8, ly + 8, lw - 16, lh - 16); x.fillStyle = "#000"; x.fillRect(lx + 12, ly + 40, lw - 24, 40);
+    x.textAlign = "center"; x.font = `700 22px ${FO}`; x.fillText("KARYA ANAK", lx + lw / 2, ly + 33); x.fillStyle = "#FFF"; x.font = `700 32px ${FO}`; x.fillText("HEBAT", lx + lw / 2, ly + 73); x.fillStyle = "#000"; x.font = `600 15px ${FO}`; x.fillText("DIJAMIN BIKIN BANGGA", lx + lw / 2, ly + 102);
+    // gelang manik-manik
+    const teks = "GELAR KARYA ♡ 2026".split(""), y = 1130, wM = 50; let xx = 600 - (teks.length * wM) / 2 + wM / 2;
+    x.strokeStyle = ink; x.lineWidth = 3; x.beginPath(); x.moveTo(110, y); x.quadraticCurveTo(600, y + 30, 1090, y); x.stroke();
+    const warnaM = ["#FF6FAE", "#8FD3FF", "#FFD966", "#B69CFF", "#9BE7BE"];
+    teks.forEach((h, i) => { const yy = y + 10 * (1 - ((xx - 600) / 500) ** 2); if (h === " ") { x.fillStyle = warnaM[i % 5]; x.beginPath(); x.arc(xx, yy, 14, 0, 7); x.fill(); } else { x.fillStyle = "#FFF"; kotakBulat(x, xx - 22, yy - 22, 44, 44, 10); x.fill(); x.strokeStyle = "rgba(42,31,69,.25)"; x.lineWidth = 2; x.stroke(); x.fillStyle = h === "♡" ? pink : ink; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `700 26px ${FO}`; x.fillText(h, xx, yy + 1); x.textBaseline = "alphabetic"; } xx += wM; });
+    // tracklist
+    x.fillStyle = ink; x.textAlign = "left"; x.font = `400 40px ${FSH}`; x.fillText("tracklist", 110, 1236);
+    const lagu = [["Hari Pertama Pameran", "3:18"], ["Karya Kita", "2:45"], ["Bestie Sekelas", "3:02"], ["Terima Kasih Ayah Bunda", "4:19"], ["Ustadzah Favorit", "2:58"], ["Mimpi Setinggi Langit", "3:33"]];
+    lagu.forEach(([t, d], i) => { const X = i < 3 ? 110 : 620, Y = 1292 + (i % 3) * 52; x.fillStyle = pink; x.font = `700 28px ${FO}`; x.textAlign = "left"; x.fillText(String(i + 1).padStart(2, "0"), X, Y); x.fillStyle = ink; muatTeks(x, t, 360, 28, `500 @ ${FO}`); x.fillText(t, X + 48, Y); x.font = `400 22px ${FSM}`; x.textAlign = "right"; x.fillText(d, X + 470, Y); });
+    x.fillStyle = ink; x.textAlign = "center"; x.font = `500 22px ${FO}`; x.fillText("SDIT INSAN KAMIL SIDOARJO · 18–19 DESEMBER 2026", 600, 1500);
+  },
+};
+
+/* 8. Kaset indie lo-fi */
+TEMA.kaset = {
+  nama: "Kaset Indie", area: [90, 260, 1020, 680],
+  gambar(x, L, foto) {
+    const W = 1200, H = 1560, rnd = acakBenih(101), ink = "#2B2A2E", warna = ["#C1502E", "#D9A441", "#7E9C7A", "#2F3E5C"];
+    x.fillStyle = "#EDE6D6"; x.fillRect(0, 0, W, H); butir(x, W, H, 10000, "rgba(70,50,30,A)", rnd);
+    warna.forEach((c, i) => { x.fillStyle = c; x.fillRect(0, 40 + i * 16, W, 12); });
+    x.fillStyle = ink; x.textAlign = "left"; muatTeks(x, "GELAR KARYA", 760, 96, `700 @ ${FSM}`); x.fillText("GELAR KARYA", 86, 214);
+    x.textAlign = "right"; x.font = `700 30px ${FSM}`; x.fillText("C-60", 1114, 170); x.font = `400 22px ${FSM}`; x.fillText("STEREO · JENJANG 5", 1114, 206);
+    const [aX, aY, aW, aH] = this.area;
+    bagi(this.area, L.tata, 10).forEach(([X, Y, w, h], i) => { gambarCover(x, foto[i], X, Y, w, h); vintage(x, X, Y, w, h, .16, rnd); });
+    x.strokeStyle = ink; x.lineWidth = 4; x.strokeRect(aX, aY, aW, aH);
+    x.fillStyle = ink; x.font = `400 22px ${FSM}`; x.textAlign = "left"; x.fillText("SIDE A: JUMAT 18.12", 90, 990); x.textAlign = "right"; x.fillText("SIDE B: SABTU 19.12", 1110, 990);
+    // kaset
+    const kx = 150, ky = 1030, kw = 900, kh = 440;
+    x.save(); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 20; x.shadowOffsetY = 8; x.fillStyle = ink; kotakBulat(x, kx, ky, kw, kh, 30); x.fill(); x.restore();
+    [[kx + 24, ky + 24], [kx + kw - 24, ky + 24], [kx + 24, ky + kh - 24], [kx + kw - 24, ky + kh - 24]].forEach(([a, b]) => { x.fillStyle = "#8C8A86"; x.beginPath(); x.arc(a, b, 9, 0, 7); x.fill(); });
+    x.fillStyle = "#F6EFDD"; kotakBulat(x, kx + 50, ky + 40, kw - 100, 300, 14); x.fill();
+    warna.forEach((c, i) => { x.fillStyle = c; x.fillRect(kx + 50, ky + 260 + i * 14, kw - 100, 10); });
+    x.fillStyle = "#2F3E5C"; x.textAlign = "left"; muatTeks(x, "Gelar Karya Jenjang 5 — mixtape", 700, 52, `700 @ ${FT}`); x.fillText("Gelar Karya Jenjang 5 — mixtape", kx + 80, ky + 100);
+    [ky + 130, ky + 178].forEach(y => garis(x, kx + 80, y, kx + kw - 80, y, 1.5, "rgba(47,62,92,.35)"));
+    x.font = `700 36px ${FT}`; x.fillText("SDIT Insan Kamil Sidoarjo · Des 2026", kx + 80, ky + 168);
+    // jendela pita + gulungan
+    const jx = kx + 230, jy = ky + 180, jw = kw - 460, jh = 110;
+    x.fillStyle = "#3D3B40"; kotakBulat(x, jx, jy, jw, jh, jh / 2); x.fill(); x.fillStyle = "#6B4A33"; x.fillRect(jx + 110, jy + 30, jw - 220, jh - 60);
+    [jx + 55, jx + jw - 55].forEach(cx => { x.fillStyle = "#F6EFDD"; x.beginPath(); x.arc(cx, jy + jh / 2, 40, 0, 7); x.fill(); x.fillStyle = "#3D3B40"; x.beginPath(); x.arc(cx, jy + jh / 2, 18, 0, 7); x.fill(); x.fillStyle = "#F6EFDD"; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; x.fillRect(cx + Math.cos(a) * 14 - 3, jy + jh / 2 + Math.sin(a) * 14 - 3, 6, 6); } });
+    x.fillStyle = "#3D3B40"; x.beginPath(); x.moveTo(kx + 200, ky + kh); x.lineTo(kx + 250, ky + kh - 80); x.lineTo(kx + kw - 250, ky + kh - 80); x.lineTo(kx + kw - 200, ky + kh); x.closePath(); x.fill();
+    [kx + 330, kx + 450, kx + kw - 450, kx + kw - 330].forEach(a => { x.fillStyle = ink; x.beginPath(); x.arc(a, ky + kh - 40, 12, 0, 7); x.fill(); });
+    x.fillStyle = ink; x.textAlign = "center"; x.font = `400 20px ${FSM}`; x.fillText("RECORDED LIVE · SDIT INSAN KAMIL SIDOARJO", 600, 1520);
+  },
+};
+for (const k of ["scrapbook", "konser", "album", "kaset"]) TEMA[k].slot = t => bagi(TEMA[k].area, t, k === "scrapbook" ? 12 : 10);
+
 TEMA.koran.slot = t => TEMA.koran.slotKoran(t);
 TEMA.majalah.slot = t => bagi([60, 395, 1080, 790], t, 14);
 TEMA.bioskop.slot = t => bagi([110, 440, 980, 660], t, 10);
 TEMA.kartupos.slot = t => bagi([100, 320, 1000, 660], t, 10);
 TEMA.piagam.slot = t => bagi([170, 326, 860, 560], t, 10);
-const FONT = ['700 40px Oswald', '600 40px Oswald', '500 20px Oswald', '400 20px Oswald', '400 16px "PT Serif"', '700 40px "PT Serif"', 'italic 400 20px "PT Serif"', 'italic 700 20px "PT Serif"', '700 40px Caveat', '400 40px "Abril Fatface"', '400 40px "Alfa Slab One"', '400 40px "Special Elite"', '700 40px "Playfair Display"', '400 40px "Pinyon Script"'];
+const FONT = ['400 40px "Permanent Marker"', '400 40px "Bebas Neue"', '400 40px Shrikhand', '400 20px "Space Mono"', '700 40px "Space Mono"', '700 40px Oswald', '600 40px Oswald', '500 20px Oswald', '400 20px Oswald', '400 16px "PT Serif"', '700 40px "PT Serif"', 'italic 400 20px "PT Serif"', 'italic 700 20px "PT Serif"', '700 40px Caveat', '400 40px "Abril Fatface"', '400 40px "Alfa Slab One"', '400 40px "Special Elite"', '700 40px "Playfair Display"', '400 40px "Pinyon Script"'];
 let fontSiap;
 const siapFont = () => fontSiap ||= Promise.race([Promise.all(FONT.map(f => document.fonts.load(f))).catch(() => {}), new Promise(r => setTimeout(r, 6000))]);
-window.BINGKAI_RETRO = { TEMA, W: 1200, H: 1560, tata: ["tunggal", "grid"], siapFont };
+window.BINGKAI_RETRO = { TEMA, W: 1200, H: 1560, tata: Object.keys(POLA), siapFont };
 })();
