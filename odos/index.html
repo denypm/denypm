@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Baloo+2:wght@700;800&display=swap">
 <style>
 /* One Day One Student (ODOS) — Conversation Deck (kartu obrolan + dadu) & Teacher Journal.
-   Fitur Eksklusif GuruSiap. Semua data tersimpan di perangkat guru (localStorage), tidak dikirim ke server. */
+   Fitur gratis Digital Teacher Club. Semua data tersimpan di perangkat guru (localStorage), tidak dikirim ke server. */
 :root{
   --ink:#17213A;--redup:#6A7390;--latar:#F3F5FA;--line:#E6EAF2;
   --navy:#1D2B5C;--navy2:#2A3F80;--pri:#2F66D0;--pri-l:#EAF1FF;--amber:#F5B400;--merah:#D92D20;
@@ -246,9 +246,9 @@ canvas.prev{width:100%;border-radius:16px;box-shadow:var(--sh)}
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="dtc" href="/ruang#member" title="Kembali ke Ruang GuruSiap" aria-label="Kembali ke Ruang GuruSiap"><img src="/img/dtc-putih.svg" alt="DTC" width="22" height="24"></a>
+  <a class="dtc" href="/ruang#club" title="Kembali ke Ruang GuruSiap" aria-label="Kembali ke Ruang GuruSiap"><img src="/img/dtc-putih.svg" alt="DTC" width="22" height="24"></a>
   <div style="flex:1"><b>ONE DAY <em>ONE STUDENT</em></b><small id="infoKelas">Berakhlak · Adaptif · Interaktif · Kreatif</small></div>
-  <span class="chip k">★ Eksklusif</span>
+  <span class="chip t">Gratis · DTC</span>
 </div></header>
 <main id="app"></main>
 <nav class="nav"><div class="in">
@@ -681,8 +681,6 @@ VIEW.atur = () => `<section><h2 style="font-size:21px">Pengaturan</h2></section>
     <div class="baris">${db.pin ? `<span class="chip t">✓ PIN aktif</span><button class="tombol kecil lite" data-act="pinSet">Ganti PIN</button><button class="tombol kecil lite" data-act="pinHapus">Matikan PIN</button>` : `<button class="tombol kecil" data-act="pinSet">Pasang PIN 4 angka</button>`}</div></section>
   <section class="kartu ruang"><h2>Cadangan</h2><p class="mut">Simpan file cadangan secara berkala, misalnya ke Google Drive pribadi, agar catatan tidak hilang saat ganti HP.</p>
     <div class="baris"><button class="tombol kecil" data-act="ekspor">${ic("unduh", "s")}Unduh cadangan</button><label class="tombol kecil lite">Pulihkan dari file<input type="file" accept=".json,application/json" id="impor" hidden></label></div></section>
-  <section class="kartu ruang"><h2>Akun member</h2><p class="mut">Kamu masuk dengan akun Google member Digital Teacher Club. Keluar tidak menghapus catatan di perangkat ini.</p>
-    <div class="baris"><button class="tombol kecil lite" data-act="keluarMember">Keluar dari akun</button></div></section>
   <section class="kartu ruang"><h2>Demo</h2><div class="baris"><button class="tombol kecil kn" data-act="contoh">Isi data contoh</button><button class="tombol kecil lite" style="color:var(--merah)" data-act="hapusSemua">Hapus semua data</button></div></section>${KAKI}`;
 
 /* ================= LAPISAN ================= */
@@ -853,7 +851,6 @@ document.addEventListener("click", async e => {
     case "pinHapus": db.pin = ""; simpan(); toast("PIN dimatikan"); render(); break;
     case "ekspor": { const bl = new Blob([JSON.stringify({ app: "odos", versi: 3, dibuat: new Date().toISOString(), data: { ...db, pin: "" } }, null, 1)], { type: "application/json" });
       const u = URL.createObjectURL(bl), l = document.createElement("a"); l.href = u; l.download = `odos-cadangan-${tglLokal()}.json`; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); break; }
-    case "keluarMember": fetch("/api/member/keluar", { method: "POST" }).finally(() => location.reload()); break;
     case "hapusSemua": if (confirm("Hapus SEMUA data siswa dan jurnal di perangkat ini? Tidak bisa dibatalkan.")) { db = KOSONG(); S = null; simpan(); simpanDraf(); ke("beranda"); } break;
   }
 });

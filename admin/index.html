@@ -182,13 +182,11 @@ const BAGIAN = [
     fields: [["nama", "Nama layanan"], ["ket", "Keterangan", "area"]] }] },
   { id: "akun", judul: "Akun & produk", ket: "TikTok, Instagram, Lynk, dan lainnya.", grup: [{ k: "akun", t: "list", label: "Akun", baru: { nama: "", ket: "", url: "" },
     fields: [["nama", "Nama"], ["ket", "Keterangan"], ["url", "Link", "url"]] }] },
-  { id: "paket", judul: "Paket member", ket: "Premium & Eksklusif. Dipakai di halaman utama dan Ruang GuruSiap.", grup: [{ k: "paket", t: "list", label: "Paket", maks: 4, baru: { id: "", nama: "", bulan: 0, tahun: 0, kredit: 0, untuk: "", poin: [] },
-    fields: [["nama", "Nama paket"], ["id", "Kode", "text", "Huruf kecil tanpa spasi, contoh: premium"], ["bulan", "Harga per bulan (Rp)", "num"], ["tahun", "Harga per tahun (Rp)", "num"], ["kredit", "Kredit per bulan", "num"], ["untuk", "Untuk siapa", "area"], ["poin", "Keuntungan", "teks"]] },
+  { id: "paket", judul: "Kredit GuruSiap", ket: "Paket kredit sekali beli di aplikasi GuruSiap. Tampil di Ruang GuruSiap. Club DTC sendiri gratis.", grup: [
     { k: "paketKredit", t: "list", label: "Paket kredit sekali beli", judul: "Paket kredit", baru: { nama: "", harga: 0 }, fields: [["nama", "Nama"], ["harga", "Harga (Rp)", "num"]] }] },
-  { id: "live", judul: "Jadwal live", ket: "Live praktik untuk komunitas. Urutkan dari yang terdekat.", grup: [{ k: "live", t: "list", label: "Live", baru: { hari: "Sab", tgl: 1, bln: "Jan", judul: "", jenis: "AI untuk mengajar", jam: "19.30 WIB · 60 menit", akses: "Member" },
-    fields: [["judul", "Judul", "area"], ["hari", "Hari (singkat)"], ["tgl", "Tanggal", "num"], ["bln", "Bulan (singkat)"], ["jenis", "Jenis"], ["jam", "Jam & durasi"], ["akses", "Akses", ["Gratis", "Member", "Eksklusif"]]] }] },
-  { id: "rekaman", judul: "Rekaman", ket: "Rekaman live untuk member.", grup: [{ k: "rekaman", t: "list", label: "Rekaman", baru: { judul: "", durasi: "" }, fields: [["judul", "Judul"], ["durasi", "Durasi", "text", "Contoh: 58 menit"]] }] },
-  { id: "member", judul: "Member ODOS", ket: "Email Google yang boleh membuka One Day One Student (/odos/). Satu baris satu email. Email admin selalu boleh. Daftar ini tidak tampil di situs." },
+  { id: "live", judul: "Jadwal live", ket: "Live praktik club, gratis untuk semua guru. Urutkan dari yang terdekat.", grup: [{ k: "live", t: "list", label: "Live", baru: { hari: "Sab", tgl: 1, bln: "Jan", judul: "", jenis: "AI untuk mengajar", jam: "19.30 WIB · 60 menit", akses: "Gratis" },
+    fields: [["judul", "Judul", "area"], ["hari", "Hari (singkat)"], ["tgl", "Tanggal", "num"], ["bln", "Bulan (singkat)"], ["jenis", "Jenis"], ["jam", "Jam & durasi"]] }] },
+  { id: "rekaman", judul: "Rekaman", ket: "Rekaman live untuk club. Rekaman baru tampil di situs kalau linknya diisi (YouTube, Drive, dll).", grup: [{ k: "rekaman", t: "list", label: "Rekaman", baru: { judul: "", durasi: "", url: "" }, fields: [["judul", "Judul"], ["durasi", "Durasi", "text", "Contoh: 58 menit"], ["url", "Link tonton", "url"]] }] },
   { id: "riwayat", judul: "Riwayat", ket: "Setiap simpan, versi sebelumnya disimpan 90 hari. Pilih versi untuk dipulihkan." },
 ];
 
@@ -248,16 +246,6 @@ async function gambar() {
   $("#judul").textContent = b.judul;
   let isi = `<div class="kepala"><p>${esc(b.ket)}</p></div>`;
   if (b.id === "profil") isi += ringkasan();
-  if (b.id === "member") {
-    isi += `<section class="kartu" id="mem"><p>Memuat…</p></section>`;
-    $("#panel").innerHTML = isi;
-    try {
-      const v = await api("/api/admin/member");
-      $("#mem").innerHTML = `<div class="medan"><label class="lebar" for="memEmail">Email member <small>(satu baris = satu email · ${v.email.length} terdaftar)</small><textarea id="memEmail" rows="12" placeholder="guru@gmail.com">${esc(v.email.join("\n"))}</textarea></label></div>
-        <button class="btn p" type="button" id="memSimpan" style="margin-top:12px">Simpan daftar member</button>`;
-    } catch (e) { $("#mem").innerHTML = `<p class="galat">${esc(e.message)}</p>`; }
-    return;
-  }
   if (b.id === "riwayat") {
     isi += `<section class="kartu" id="riw"><p>Memuat…</p></section>`;
     $("#panel").innerHTML = isi;
@@ -291,14 +279,6 @@ document.addEventListener("change", e => { if (e.target.matches("select[data-p]"
 
 document.addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.id === "memSimpan") {
-    t.disabled = true;
-    try {
-      const v = await api("/api/admin/member", { method: "PUT", body: JSON.stringify({ email: $("#memEmail").value.split(/[\s,;]+/) }) });
-      $("#memEmail").value = v.email.join("\n"); toast(`Tersimpan: ${v.email.length} member`);
-    } catch (err) { toast(err.message); }
-    t.disabled = false; return;
-  }
   if (t.dataset.tab) { aktif = t.dataset.tab; history.replaceState(null, "", "#" + aktif); await gambar(); scrollTo(0, 0); return; }
   const ubahDaftar = (jalur, fn) => { const arr = ambil(jalur) || []; fn(arr); setel(jalur, arr); tandai(); gambar(); };
   if (t.dataset.tambah) {
