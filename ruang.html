@@ -770,8 +770,25 @@ const sh = (j, go, sub = "") => `<div class="sh"><h2>${j}${sub ? `<small>${sub}<
 const kartuPerangkat = p => `<button class="alat${p.lebar ? " lebar" : ""}" data-dok="${p.id}">${p.lebar ? `<span class="kotak" style="background:${p.warna}">${ic(p.ik)}</span><span><b>${esc(p.nama)}</b><small>${esc(p.ket)}</small></span><span class="chip b">${esc(p.kredit)}</span>` : `<span class="tp"><span class="kotak" style="background:${p.warna}">${ic(p.ik)}</span><span class="chip b">${esc(p.kredit)}</span></span><span><b>${esc(p.nama)}</b><small>${esc(p.ket)}</small></span>`}</button>`;
 const kartuAlat = a => `<button class="tool" data-tool="${a.id}"><span class="kotak" style="background:${a.w}">${ic(a.ik)}</span><b>${esc(a.nama)}</b><span class="chip t">Gratis</span></button>`;
 const akses = a => `<span class="chip ${a === "Gratis" ? "t" : a === "Eksklusif" ? "k" : "b"}">${a}</span>`;
-const liveIsi = i => { const l = DATA.live[i]; return `<div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip h">● LIVE</span>${akses("Gratis")}</div><h3>${esc(l.judul)}</h3><p class="w">${esc(l.jenis)} · ${l.hari}, ${l.tgl} ${l.bln} · ${esc(l.jam)}</p></div>${ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), "Ikut", "tombol kecil biru")}`; };
-const jadwal = () => `<div class="dates" role="group" aria-label="Tanggal live">${DATA.live.map((l, i) => `<button class="date" data-date="${i}" aria-pressed="${i === 0}"><small>${l.hari}</small><b>${l.tgl}</b><small>${l.bln}</small></button>`).join("")}</div><div class="kartu live mx">${liveIsi(0)}</div>`;
+/* Jadwal live: hanya yang belum selesai, urut dari yang terdekat. Waktu dihitung dalam WIB. */
+const BLN = { jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, may: 4, jun: 5, jul: 6, agu: 7, agt: 7, aug: 7, sep: 8, okt: 9, oct: 9, nov: 10, des: 11, dec: 11 };
+function waktuLive(l, kini = Date.now()) {
+  const m = BLN[String(l.bln || "").trim().slice(0, 3).toLowerCase()], d = +l.tgl; if (m === undefined || !d) return null;
+  const j = String(l.jam || "").match(/(\d{1,2})[.:](\d{2})/), hh = j ? +j[1] : 19, mm = j ? +j[2] : 30;
+  const dur = (+(String(l.jam || "").match(/(\d+)\s*menit/) || [])[1] || 90) * 60000;
+  const y0 = new Date(kini + 7 * 3600000).getUTCFullYear();
+  const mulai = l.thn ? Date.UTC(+l.thn, m, d, hh - 7, mm) : [y0 - 1, y0, y0 + 1].map(y => Date.UTC(y, m, d, hh - 7, mm)).sort((a, b) => Math.abs(a - kini) - Math.abs(b - kini))[0];
+  return { mulai, selesai: mulai + dur };
+}
+function rapikanLive(daftar, kini = Date.now()) {
+  return (daftar || []).map(l => ({ ...l, _w: waktuLive(l, kini) })).filter(l => l._w && l._w.selesai > kini).sort((a, b) => a._w.mulai - b._w.mulai);
+}
+DATA.live = rapikanLive(DATA.live);
+const tglWIB = t => new Date(t + 7 * 3600000).toISOString().slice(0, 10);
+const statusLive = l => { const k = Date.now(); if (!l._w) return ""; if (k >= l._w.mulai) return `<span class="chip h">● LIVE SEKARANG</span>`; if (tglWIB(k) === tglWIB(l._w.mulai)) return `<span class="chip h">Hari ini</span>`; return ""; };
+const liveKosong = () => `<div><h3>Jadwal live berikutnya segera diumumkan</h3><p class="w">Info jadwal dikirim lewat grup WhatsApp club.</p></div>${ext(linkGrup(), "Gabung grup", "tombol kecil biru")}`;
+const liveIsi = i => { const l = DATA.live[i]; if (!l) return liveKosong(); return `<div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${statusLive(l)}${akses("Gratis")}</div><h3>${esc(l.judul)}</h3><p class="w">${esc(l.jenis)} · ${l.hari}, ${l.tgl} ${l.bln} · ${esc(l.jam)}</p></div>${ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), "Ikut", "tombol kecil biru")}`; };
+const jadwal = () => !DATA.live.length ? `<div class="kartu live mx">${liveKosong()}</div>` : `<div class="dates" role="group" aria-label="Tanggal live">${DATA.live.map((l, i) => `<button class="date" data-date="${i}" aria-pressed="${i === 0}"><small>${l.hari}</small><b>${l.tgl}</b><small>${l.bln}</small></button>`).join("")}</div><div class="kartu live mx">${liveIsi(0)}</div>`;
 const linkGrup = () => DATA.grupInfo || wa("Halo Kak Deny, saya mau gabung Digital Teacher Club (gratis).");
 const kartuKlub = () => `<section class="club"><div class="top"><span class="dtc-t"><img src="img/dtc-putih.svg" alt="Logo DTC"></span><div><small>KOMUNITAS GURU · GRATIS</small><h3>Digital Teacher Club</h3></div></div>
   <p>Tempat guru belajar bareng: praktik pakai AI, berbagi alat kelas, dan saling bantu urusan administrasi. Terbuka untuk semua guru.</p>
@@ -1668,12 +1685,15 @@ function wire(root) {
 document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => { tutup(); b.dataset.nav === cur ? scrollTo({ top: 0, behavior: "smooth" }) : buka(b.dataset.nav); }));
 wire(document.querySelector(".side"));
 /* panel kanan di laptop lebar */
+function isiRail() {
 $("#rail").innerHTML = `<section><div class="rh"><h3>Hari ini</h3></div><p style="font-size:13.5px;color:var(--redup);font-weight:600">${tglHariIni()}</p></section>
   <section>${kartuOdos()}</section>
   <section><div class="rh"><h3>Live terdekat</h3><button class="link" data-go="club" data-to="live-k">Semua</button></div>
-    ${DATA.live.map(l => ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), `<span class="dt"><b>${l.tgl}</b><small>${l.bln}</small></span><span><span class="t">${esc(l.judul)}</span><span class="m">${l.hari} · ${esc(l.jam.split(" · ")[0])} · Gratis</span></span><span class="pill">Ikut</span>`, "ritem")).join("")}</section>
+    ${DATA.live.length ? "" : `<p style="font-size:13.5px;color:var(--redup);font-weight:600">Jadwal berikutnya segera diumumkan.</p>`}${DATA.live.map(l => ext(wa(`Halo Kak Deny, saya mau ikut live GuruSiap "${l.judul}".`), `<span class="dt"><b>${l.tgl}</b><small>${l.bln}</small></span><span><span class="t">${esc(l.judul)}</span><span class="m">${l.hari} · ${esc(l.jam.split(" · ")[0])} · Gratis</span></span><span class="pill">Ikut</span>`, "ritem")).join("")}</section>
   <section class="kartu" style="background:var(--latar);box-shadow:none"><b>Butuh bantuan?</b><p style="font-size:13.5px;color:var(--redup)">Tanya cara pakai alat atau perangkat ajar.</p>${ext(wa("Halo Kak Deny, saya butuh bantuan memakai GuruSiap."), `${ic("chat", "s")}Chat WhatsApp`, "tombol garis kecil")}</section>`;
 wire($("#rail"));
+}
+isiRail();
 $("#home-btn").addEventListener("click", () => buka("beranda"));
 $("#btn-menu").addEventListener("click", menu);
 $("#btn-cari").addEventListener("click", () => { if (cur === "beranda") { scrollTo(0, 0); $("#q").focus(); } else buka("beranda", { focus: true }); });
@@ -2260,6 +2280,10 @@ try {
   if (K.umum?.pengguna) DATA.pengguna = K.umum.pengguna;
   if (K.umum?.grupInfo) DATA.grupInfo = K.umum.grupInfo;
   for (const k of ["paketKredit", "live", "rekaman"]) if (Array.isArray(K[k]) && K[k].length) DATA[k] = K[k];
+} catch {}
+try {
+  DATA.live = rapikanLive(DATA.live);
+  isiRail();
 } catch {}
 render(location.hash.slice(1) || "beranda");
 })();
